@@ -1,0 +1,196 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowDown, Pause, Play, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useVisibleFlag } from "@/hooks/useVisibleFlag";
+import { EASE_OUT } from "@/components/common/Reveal";
+import { ButtonLink } from "@/components/common/Button";
+import { img, type ImageKey } from "@/config/images";
+import imageLoader from "@/lib/imageLoader";
+import { SafeImage } from "@/components/common/SafeImage";
+import { HeroSearch } from "./HeroSearch";
+import { FloatingPlanner } from "./FloatingPlanner";
+
+const SLIDES: { key: ImageKey; place: string; focal?: string }[] = [
+  { key: "hero-taj-sunset", place: "Taj Mahal, Agra", focal: "50% 50%" },
+  { key: "hero-red-fort", place: "Red Fort, Delhi", focal: "50% 40%" },
+  { key: "hero-humayun", place: "Humayun's Tomb, Delhi", focal: "50% 45%" },
+  { key: "hero-amber", place: "Amber Fort, Jaipur", focal: "50% 55%" },
+];
+const SLIDE_MS = 7000;
+
+function Words({ text, delay = 0, className }: { text: string; delay?: number; className?: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <span className={className} aria-hidden>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+          <motion.span
+            className="inline-block"
+            initial={{ y: reduce ? 0 : "110%", opacity: reduce ? 0 : 1 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: reduce ? 0.3 : 0.95, delay: reduce ? 0 : delay + i * 0.09, ease: EASE_OUT }}
+          >
+            {w}
+            {i < text.split(" ").length - 1 ? " " : ""}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function Hero() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [inView, setInView] = useState(true);
+  useVisibleFlag(ref);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !inView || reduce) return;
+    const t = setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), SLIDE_MS);
+    return () => clearInterval(t);
+  }, [playing, inView, reduce]);
+
+  // Fetch and decode the next slide ahead of the cross-fade, so the swap never waits on the network or a large decode on the main thread.
+  useEffect(() => {
+    if (!playing || !inView || reduce) return;
+    const next = SLIDES[(index + 1) % SLIDES.length];
+    const el = new Image();
+    el.src = imageLoader({ src: img(next.key).src, width: Math.ceil(window.innerWidth * Math.min(window.devicePixelRatio || 1, 2)) });
+    el.decode?.().catch(() => {});
+  }, [index, playing, inView, reduce]);
+
+  const slide = SLIDES[index];
+
+  return (
+    <section ref={ref} data-theme="dark" aria-labelledby="hero-title" className="vt-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#0b0d12] text-white">
+      {/* Cinematic image layer */}
+      <div className="parallax-hero absolute inset-x-0 -top-[8%] bottom-[-8%] -z-20 will-change-transform lg:left-[22%]">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={slide.key}
+            className="absolute inset-0 animate-kenburns"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.6, ease: "easeInOut" }}
+          >
+            <SafeImage name={slide.key} focal={slide.focal} priority={index === 0} sizes="100vw" alt="" />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Blends the left edge of the photo into the page colour. A static overlay replaces a costly mask on the moving layer. */}
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-[52%] bg-[linear-gradient(90deg,#0b0d12_0%,#0b0d12_42%,transparent_100%)] lg:block" />
+      {/* Legibility + atmosphere */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-black/35 lg:hidden" />
+      <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(11,13,18,0.78)_0%,rgba(11,13,18,0.4)_42%,transparent_72%)] lg:block" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,13,18,0.62)_0%,rgba(11,13,18,0.18)_38%,rgba(11,13,18,0.55)_72%,var(--bg)_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_20%_90%,color-mix(in_oklab,var(--gold)_18%,transparent),transparent_70%)] mix-blend-screen" />
+
+      {/* Planner card: pinned to the right edge of the first screen, beside the scrollbar */}
+      <motion.div
+        initial={{ opacity: 0, y: reduce ? 0 : 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.8, ease: EASE_OUT }}
+        className="absolute right-4 top-[max(7rem,calc(50svh-8.5rem))] z-10 hidden w-[min(22vw,340px)] lg:block xl:right-8"
+      >
+        <FloatingPlanner />
+      </motion.div>
+
+      <div className="container-x relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 sm:pb-14 lg:pt-40">
+        <div className="grid items-end gap-10">
+          <div>
+            <motion.p
+              initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: EASE_OUT }}
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-white/90"
+            >
+              <Sparkles aria-hidden className="size-3.5 text-gold" /> AI-planned journeys across India
+            </motion.p>
+
+            <h1 id="hero-title" className="font-display text-display text-balance text-white">
+              <span className="sr-only">Imagine India. We&apos;ll Design the Journey.</span>
+              <Words text="Imagine India." delay={0.1} />
+              <br />
+              <Words text="We'll Design the Journey." delay={0.35} className="italic text-gradient [text-shadow:none]" />
+            </h1>
+
+            <p className="mt-7 max-w-[52ch] text-lg text-white/80 sm:text-xl">
+              Explore extraordinary journeys across India, intelligently designed around your interests, travel style, and budget.
+            </p>
+
+            <motion.div
+              initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7, ease: EASE_OUT }}
+              className="mt-9 flex flex-wrap items-center gap-3"
+            >
+              <ButtonLink href="/ai-trip-planner/" size="lg">
+                <Sparkles aria-hidden className="size-5" /> Plan My Trip
+              </ButtonLink>
+              <ButtonLink href="/tours/" size="lg" variant="glass" className="!text-white border-white/20 bg-black/25 hover:bg-white/15">
+                Explore Tours
+              </ButtonLink>
+            </motion.div>
+          </div>
+
+        </div>
+
+        <div className="mt-6 flex items-center justify-between gap-4 text-sm text-white/70">
+          <div className="flex items-center gap-3">
+            {!reduce && (
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? "Pause background slideshow" : "Play background slideshow"}
+                className="grid size-11 place-items-center rounded-full border border-white/20 bg-black/30 transition-colors hover:bg-white/15"
+              >
+                {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
+              </button>
+            )}
+            <ul className="flex items-center gap-2" aria-label="Background photos">
+              {SLIDES.map((s, i) => (
+                <li key={s.key}>
+                  <button
+                    type="button"
+                    onClick={() => setIndex(i)}
+                    aria-label={`Show ${s.place}`}
+                    aria-current={i === index}
+                    className="group grid h-11 place-items-center px-1"
+                  >
+                    <span className={`block h-1 rounded-full transition-all duration-500 ${i === index ? "w-10 bg-gold" : "w-5 bg-white/40 group-hover:bg-white/70"}`} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <span className="hidden sm:inline" aria-live="off">
+              {slide.place}
+            </span>
+          </div>
+          <a href="#featured" className="hidden items-center gap-2 transition-colors hover:text-white sm:inline-flex">
+            Scroll <ArrowDown aria-hidden className="size-4 animate-float" />
+          </a>
+        </div>
+      </div>
+
+      {/* Sits just below the first screen: visible once the visitor scrolls */}
+      <div className="container-x relative pb-14 sm:pb-20">
+        <HeroSearch />
+      </div>
+    </section>
+  );
+}
