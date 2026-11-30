@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+/* ───────── Design tokens (see DESIGN.md) ───────── */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --logo-on-dark: block;
+  --logo-on-light: none;
+  --bg: #0b0d12;
+  --surface: #12151d;
+  --surface-2: #1a1e29;
+  --border: rgba(246, 241, 231, 0.1);
+  --border-strong: rgba(246, 241, 231, 0.2);
+  --fg: #f6f1e7;
+  --fg-muted: #a7aab4;
+  --gold: #d9b873;
+  --gold-fg: #14100a;
+  --rose: #d9707a;
+  --indigo: #7a80ee;
+  --emerald: #4fa391;
+  --danger: #f0707a;
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  --shadow-3: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 32px 80px -20px rgba(0, 0, 0, 0.8);
+  --glass: rgba(18, 21, 29, 0.62);
+  --scrim: rgba(11, 13, 18, 0.72);
+}
+
+[data-theme="light"] {
+  --logo-on-dark: none;
+  --logo-on-light: block;
+  color-scheme: light;
+  --bg: #faf6ee;
+  --surface: #ffffff;
+  --surface-2: #f2ecdf;
+  --border: rgba(11, 13, 18, 0.1);
+  --border-strong: rgba(11, 13, 18, 0.22);
+  --fg: #14161c;
+  --fg-muted: #4a4e5a;
+  --gold: #8a6a2b;
+  --gold-fg: #ffffff;
+  --rose: #b14753;
+  --indigo: #3f45b0;
+  --emerald: #2f7a6a;
+  --danger: #b3261e;
+  --shadow-1: 0 1px 2px rgba(20, 22, 28, 0.06), 0 8px 24px -14px rgba(20, 22, 28, 0.2);
+  --shadow-2: 0 2px 4px rgba(20, 22, 28, 0.06), 0 24px 48px -20px rgba(20, 22, 28, 0.3);
+  --shadow-3: 0 4px 8px rgba(20, 22, 28, 0.08), 0 32px 80px -24px rgba(20, 22, 28, 0.35);
+  --glass: rgba(255, 255, 255, 0.7);
+  --scrim: rgba(250, 246, 238, 0.8);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-gold: var(--gold);
+  --color-gold-fg: var(--gold-fg);
+  --color-rose: var(--rose);
+  --color-indigo: var(--indigo);
+  --color-emerald: var(--emerald);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow-e1: var(--shadow-1);
+  --shadow-e2: var(--shadow-2);
+  --shadow-e3: var(--shadow-3);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-blink: blink 1.2s ease-in-out infinite;
+  --animate-rise: rise 0.8s var(--ease-out-expo) both;
+  --animate-kenburns: zoom-settle 9s linear both;
+  --animate-settle: zoom-settle 2.2s var(--ease-out-expo) both;
+}
+
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+@keyframes shimmer {
+  to { transform: translate3d(100%, 0, 0); }
+}
+@keyframes aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  100% { transform: translate3d(4%, 3%, 0) scale(1.12); }
+}
+@keyframes zoom-settle {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; transform: translate3d(0, 0, 0); }
+  40% { opacity: 1; transform: translate3d(0, -3px, 0); }
+}
+
+/* ───────── Base ───────── */
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Reserve the scrollbar track so locking scroll (modals) never shifts the layout. */
+  scrollbar-gutter: stable;
+}
+/* Native scrolling only. Smooth behaviour applies to in-page anchor jumps, never to wheel/touch input. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection { background: color-mix(in oklab, var(--gold) 40%, transparent); color: var(--fg); }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+button, a, [role="button"], summary, select, label[for] { cursor: pointer; }
+button, a, input, select, textarea { touch-action: manipulation; }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ───────── Utilities ───────── */
+@utility container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+  line-height: 1.02;
+}
+
+@utility text-display {
+  font-size: clamp(2.75rem, 6.6vw, 5.5rem);
+}
+@utility text-h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+}
+@utility text-h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--rose) 55%, var(--indigo) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Real blur: use sparingly (header, dropdowns). It re-blurs whatever moves beneath it. */
+@utility glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+/* Same look without backdrop-filter: for fixed/floating/animated surfaces and anything over moving imagery. */
+@utility glass-lite {
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  border: 1px solid var(--border);
+}
+
+/* Skip rendering work for offscreen blocks. `auto` remembers the real size after first render. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--cv-h, 800px);
+}
+
+@utility gradient-border {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--gold), transparent 40%, var(--indigo));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+}
+
+@utility noise {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Scroll-linked effects as CSS scroll timelines: compositor-driven, zero JS per scroll frame. */
+@keyframes parallax-y {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 12%, 0); }
+}
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes travel-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(100%, 0, 0); }
+}
+.vt-hero { view-timeline: --vt-hero block; }
+.vt-gt { view-timeline: --vt-gt block; }
+.vt-tl { view-timeline: --vt-tl block; }
+@supports (animation-timeline: view()) {
+  .parallax-hero {
+    animation: parallax-y linear both;
+    animation-timeline: --vt-hero;
+    animation-range: exit 0% exit 100%;
+  }
+  .draw-x {
+    transform-origin: left center;
+    animation: draw-x linear both;
+    animation-timeline: --vt-gt;
+    animation-range: cover 8% cover 62%;
+  }
+  .draw-y {
+    transform-origin: top;
+    animation: draw-y linear both;
+    animation-timeline: --vt-gt;
+    animation-range: cover 8% cover 62%;
+  }
+  .travel-x {
+    animation: travel-x linear both;
+    animation-timeline: --vt-gt;
+    animation-range: cover 8% cover 62%;
+  }
+  .draw-y-tl {
+    transform-origin: top;
+    animation: draw-y linear both;
+    animation-timeline: --vt-tl;
+    animation-range: cover 18% cover 80%;
+  }
+}
+
+/* CSS scroll-reveal (no JS needed). Progressive enhancement: unsupported browsers show content as-is. */
+@keyframes reveal-in {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* skeleton shimmer */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--fg) 8%, transparent), transparent);
+  animation: var(--animate-shimmer);
+}
+
+/* spotlight card: cursor-follow glow (transform-free; only opacity of an overlay) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--gold) 22%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out-expo);
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Decorative loops pause while their container is offscreen (see useVisibleFlag). */
+[data-visible="false"] :is(.animate-marquee, .animate-float, .animate-aurora, .animate-kenburns, .animate-shimmer, .animate-blink) {
+  animation-play-state: paused !important;
+}
+
+/* ───────── Reduced motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee, .animate-float, .animate-aurora, .animate-kenburns, .animate-settle, .reveal, .parallax-hero, .draw-x, .draw-y, .travel-x, .draw-y-tl { animation: none !important; }
+}
+
+/* Brand logo: cream-text variant on dark theme, original navy-text variant on light theme. */
+.logo-on-dark { display: var(--logo-on-dark, block); }
+.logo-on-light { display: var(--logo-on-light, none); }
