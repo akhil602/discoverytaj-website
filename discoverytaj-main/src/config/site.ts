@@ -13,6 +13,10 @@ export const site = {
   whatsapp: "917895615836",
   alternatePhone: "+91 98377 09602",
   address: "Shop No. 24, Neha Complex, Sewla Sarai, Gwalior Road, Agra 282001, Uttar Pradesh, India",
+  /** Second Agra office, as published on the live contact page. */
+  corporateOffice: "Shop No. 7, 2nd Floor, Prerna Plaza, opposite Courtyard by Marriott, near Trident Hotel, Fatehabad Road, Agra, India",
+  /** Offices named on the live About page. No addresses are published for them. */
+  associateOffices: ["Khajuraho", "Varanasi", "Rajasthan"],
   /** Public TripAdvisor listing named on the reference website. */
   tripadvisor: "https://www.tripadvisor.in/Attraction_Review-g297683-d10202899-Reviews-Discovery_Taj_India-Agra_Agra_District_Uttar_Pradesh.html",
   social: [

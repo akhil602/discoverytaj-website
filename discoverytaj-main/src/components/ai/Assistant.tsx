@@ -177,7 +177,7 @@ export function Assistant() {
             className={cn("fixed right-4 z-[60] flex items-center gap-3 sm:right-6", raised ? "bottom-24 lg:bottom-6" : "bottom-5 sm:bottom-6")}
           >
             {teaser && (
-              <div role="status" className="relative max-w-[13rem] rounded-2xl rounded-r-md border border-line bg-surface px-4 py-3 pr-9 text-sm shadow-e3">
+              <div role="status" className="relative hidden max-w-[13rem] rounded-2xl sm:block rounded-r-md border border-line bg-surface px-4 py-3 pr-9 text-sm shadow-e3">
                 Hi! Need help planning your trip?
                 <button
                   type="button"
@@ -196,7 +196,7 @@ export function Assistant() {
                 setOpen(true);
               }}
               aria-label="Open chat and contact options"
-              className="group relative flex h-14 items-center gap-2.5 rounded-full bg-gold pl-4 pr-4 text-[0.95rem] font-semibold text-gold-fg shadow-[0_10px_30px_-8px_color-mix(in_oklab,var(--gold)_75%,transparent)] transition-[filter,transform] hover:brightness-110 active:scale-95 sm:pr-5"
+              className="group relative flex h-12 w-12 items-center justify-center gap-2.5 rounded-full bg-gold sm:h-14 sm:w-auto sm:justify-start sm:pl-4 sm:pr-5 text-[0.95rem] font-semibold text-gold-fg shadow-[0_10px_30px_-8px_color-mix(in_oklab,var(--gold)_75%,transparent)] transition-[filter,transform] hover:brightness-110 active:scale-95"
             >
               <span aria-hidden className="absolute inset-0 -z-10 rounded-full bg-gold opacity-40 motion-safe:animate-ping [animation-duration:2.6s]" />
               <MessageCircle aria-hidden className="size-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
