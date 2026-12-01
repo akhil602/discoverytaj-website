@@ -3,12 +3,13 @@
 import Link from "@/components/common/Link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDown, Mail, Menu, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, BedDouble, BookOpen, Car, Castle, ChevronDown, Compass, Handshake, Image as ImageIcon, Landmark, Mail, Map, MapPin, Menu, Mountain, PawPrint, Phone, Sparkles, Sun, UsersRound, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/common/Logo";
 import { buttonClass } from "@/components/common/Button";
+import { CurrencySwitcher } from "@/components/common/CurrencySwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { MobileDrawer } from "./MobileDrawer";
 
@@ -130,19 +131,15 @@ export function SiteHeader() {
                           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                           onMouseEnter={() => openMenu(item.label)}
                           onMouseLeave={scheduleClose}
-                          className="glass absolute left-0 top-full z-50 mt-3 w-72 rounded-lg p-2 text-fg shadow-e3"
+                          style={{ transformOrigin: "top left" }}
+                          // pt-3 is an invisible bridge, so the pointer never leaves the menu on its way down from the trigger
+                          className="absolute left-0 top-full z-50 w-[min(34rem,calc(100vw-2rem))] pt-3"
                         >
-                          {(item as { children: readonly { label: string; href: string; desc: string }[] }).children.map((c) => (
-                            <Link
-                              key={c.label}
-                              href={c.href}
-                              className="block rounded-md px-4 py-3 transition-colors hover:bg-fg/5"
-                              onClick={() => setMenu(null)}
-                            >
-                              <span className="block text-sm font-medium">{c.label}</span>
-                              <span className="block text-xs text-muted">{c.desc}</span>
-                            </Link>
-                          ))}
+                          <DropdownPanel
+                            items={(item as unknown as { children: readonly MenuItem[] }).children}
+                            cta={(item as unknown as { cta?: MenuCta }).cta}
+                            onNavigate={() => setMenu(null)}
+                          />
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -157,20 +154,18 @@ export function SiteHeader() {
               <Link
                 href="/ai-trip-planner/"
                 className={cn(
-                  "gradient-border group/ai hidden min-h-11 items-center 2xl:inline-flex gap-2 rounded-full px-4 text-sm font-medium transition-colors",
+                  "gradient-border group/ai inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors",
                   overImage ? "hover:bg-white/10" : "hover:bg-fg/5",
                 )}
               >
                 <Sparkles aria-hidden className="size-4 text-gold transition-transform duration-500 group-hover/ai:rotate-12 group-hover/ai:scale-110" />
                 AI Trip Planner
               </Link>
-              <Link href="/contact/" className="hidden min-h-11 items-center rounded-full px-4 text-sm 2xl:inline-flex font-medium opacity-90 transition-opacity hover:opacity-100">
-                Contact
-              </Link>
               <Link href="/contact/?intent=book" className={buttonClass("primary", "sm")}>
                 Enquire Now
               </Link>
             </div>
+            <CurrencySwitcher className="hidden xl:block" />
             <ThemeToggle />
             <button
               type="button"
@@ -211,6 +206,75 @@ export function SiteHeader() {
 
       <MobileDrawer open={open} onClose={() => setOpen(false)} />
     </>
+  );
+}
+
+interface MenuItem {
+  label: string;
+  href: string;
+  desc: string;
+  icon: string;
+}
+interface MenuCta {
+  label: string;
+  desc: string;
+  href: string;
+}
+
+const MENU_ICONS: Record<string, LucideIcon> = {
+  compass: Compass,
+  landmark: Landmark,
+  castle: Castle,
+  sun: Sun,
+  mountain: Mountain,
+  paw: PawPrint,
+  car: Car,
+  bed: BedDouble,
+  map: Map,
+  users: UsersRound,
+  handshake: Handshake,
+  pin: MapPin,
+  sparkles: Sparkles,
+  image: ImageIcon,
+  book: BookOpen,
+};
+
+/** Two-column menu of icon tiles with a highlighted call-to-action row at the bottom. */
+function DropdownPanel({ items, cta, onNavigate }: { items: readonly MenuItem[]; cta?: MenuCta; onNavigate: () => void }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface/95 p-2 text-fg shadow-e3 backdrop-blur-xl">
+      <ul className="grid gap-1 sm:grid-cols-2">
+        {items.map((c) => {
+          const Icon = MENU_ICONS[c.icon] ?? Compass;
+          return (
+            <li key={c.label}>
+              <Link href={c.href} onClick={onNavigate} className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-fg/5 focus-visible:bg-fg/5">
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-gold/12 text-gold transition-colors group-hover:bg-gold group-hover:text-gold-fg">
+                  <Icon className="size-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold leading-tight">{c.label}</span>
+                  <span className="mt-0.5 block text-xs leading-snug text-muted">{c.desc}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      {cta && (
+        <Link
+          href={cta.href}
+          onClick={onNavigate}
+          className="group mt-2 flex items-center justify-between gap-4 rounded-xl border border-gold/25 bg-gold/10 px-4 py-3 transition-colors hover:bg-gold/20"
+        >
+          <span>
+            <span className="block text-sm font-semibold">{cta.label}</span>
+            <span className="block text-xs text-muted">{cta.desc}</span>
+          </span>
+          <ArrowRight aria-hidden className="size-4 shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1" />
+        </Link>
+      )}
+    </div>
   );
 }
 

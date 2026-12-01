@@ -8,6 +8,7 @@ import { destinations } from "@/data/destinations";
 import type { DestinationId, Interest, TourCategory, TravelStyle } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { money } from "@/lib/format";
+import { useCurrency } from "@/lib/currencyStore";
 import { Button } from "@/components/common/Button";
 import { TourCard } from "./TourCard";
 
@@ -125,6 +126,7 @@ function inBand(days: number, band: DurationBand) {
 const subscribeNoop = () => () => {};
 
 export function ToursExplorer() {
+  useCurrency();
   const reduce = useReducedMotion();
   const uid = useId();
   // Server/first render: all tours (in the static HTML). After hydration the URL query applies.

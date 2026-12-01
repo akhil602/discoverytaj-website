@@ -5,11 +5,13 @@ import { motion, useReducedMotion } from "motion/react";
 import { ChevronRight, Clock, MapPin } from "lucide-react";
 import type { Tour } from "@/data/types";
 import { hasPrice, money } from "@/lib/format";
+import { useCurrency } from "@/lib/currencyStore";
 import { EASE_OUT } from "@/components/common/Reveal";
 import { SafeImage } from "@/components/common/SafeImage";
 import { Badge, Rating } from "@/components/common/primitives";
 
 export function TourHero({ tour }: { tour: Tour }) {
+  useCurrency();
   const reduce = useReducedMotion();
 
   const rise = (d: number) => ({

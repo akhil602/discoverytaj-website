@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero/Hero";
+import { StoriesBand } from "@/components/sections/StoriesBand";
 import { StatsStrip } from "@/components/sections/StatsStrip";
 import { FeaturedTours } from "@/components/sections/FeaturedTours";
 import { GoldenTriangle } from "@/components/destinations/GoldenTriangle";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <StoriesBand />
       <StatsStrip />
       <FeaturedTours />
       <GoldenTriangle />

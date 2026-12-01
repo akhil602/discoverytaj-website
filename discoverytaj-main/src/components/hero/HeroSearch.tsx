@@ -7,6 +7,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Interest } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { buildPlannerQuery } from "@/lib/plannerQuery";
+import { money } from "@/lib/format";
+import { useCurrency } from "@/lib/currencyStore";
 import { Magnetic } from "@/components/common/Button";
 
 const DESTS = [
@@ -16,11 +18,12 @@ const DESTS = [
   { v: "jaipur", l: "Jaipur" },
   { v: "mathura-vrindavan", l: "Mathura & Vrindavan" },
 ];
+/** Per-person daily budget bands in USD; labels are formatted in the visitor's currency. */
 const BUDGETS = [
-  { v: 60, l: "Up to $60 / day" },
-  { v: 120, l: "$60 – $120 / day" },
-  { v: 220, l: "$120 – $220 / day" },
-  { v: 350, l: "$220+ / day" },
+  { v: 60, l: () => `Up to ${money(60)} / day` },
+  { v: 120, l: () => `${money(60)} – ${money(120)} / day` },
+  { v: 220, l: () => `${money(120)} – ${money(220)} / day` },
+  { v: 350, l: () => `${money(220)}+ / day` },
 ];
 const PREFS: { v: Interest; l: string }[] = [
   { v: "history", l: "History" },
@@ -36,10 +39,12 @@ const PREFS: { v: Interest; l: string }[] = [
 const fieldBase = "flex min-h-[4.25rem] flex-col justify-center px-5 text-left";
 const labelCls = "text-[0.68rem] font-medium uppercase tracking-[0.16em] text-muted";
 
-export function HeroSearch({ className }: { className?: string }) {
+/** `dropUp` opens the preferences panel above the bar, for placements near the bottom of a clipped container. */
+export function HeroSearch({ className, dropUp = false }: { className?: string; dropUp?: boolean }) {
   const router = useRouter();
   const id = useId();
   const reduce = useReducedMotion();
+  useCurrency(); // re-render the budget labels when the currency changes
   const [dest, setDest] = useState("golden-triangle");
   const [days, setDays] = useState(5);
   const [travelers, setTravelers] = useState(2);
@@ -68,7 +73,7 @@ export function HeroSearch({ className }: { className?: string }) {
     e.preventDefault();
     // budgets above are per person per day; the planner takes a per-person total.
     router.push(
-      `/ai-trip-planner/?${buildPlannerQuery({ destination: dest, days, travelerCount: travelers, interests: prefs, budget: budget * days, budgetMode: "per-person", currency: "USD" })}`,
+      `/ai-trip-planner/?${buildPlannerQuery({ destination: dest, days, travelerCount: travelers, interests: prefs, budget: budget * days, budgetMode: "per-person", currency: "USD" })}#planner`,
     );
   };
 
@@ -159,7 +164,7 @@ export function HeroSearch({ className }: { className?: string }) {
             >
               {BUDGETS.map((b) => (
                 <option key={b.v} value={b.v}>
-                  {b.l}
+                  {b.l()}
                 </option>
               ))}
             </select>
@@ -191,7 +196,10 @@ export function HeroSearch({ className }: { className?: string }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, transition: { duration: 0.12 } }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-x-2 top-full z-30 mt-3 rounded-lg border border-line bg-surface p-4 shadow-e3 lg:inset-x-auto lg:right-0 lg:w-80"
+                className={cn(
+                  "absolute inset-x-2 z-30 rounded-lg border border-line bg-surface p-4 shadow-e3 lg:inset-x-auto lg:right-0 lg:w-80",
+                  dropUp ? "bottom-full mb-3" : "top-full mt-3",
+                )}
               >
                 <p className="mb-3 text-xs text-muted">Choose what you love. Pick as many as you like.</p>
                 <div className="flex flex-wrap gap-2">

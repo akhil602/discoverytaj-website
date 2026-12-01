@@ -8,8 +8,8 @@ export interface SubmitResult {
   fallbackHref?: string;
 }
 
-/** Set NEXT_PUBLIC_FORM_ENDPOINT at build time to a server endpoint that accepts JSON POSTs. */
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+/** Defaults to the bundled SMTP route; set NEXT_PUBLIC_FORM_ENDPOINT at build time to use another server that accepts JSON POSTs. */
+const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "/api/enquiry";
 
 async function post(kind: "enquiry" | "newsletter", payload: Record<string, unknown>, fallbackSubject: string, fallbackBody: string): Promise<SubmitResult> {
   const fallbackHref = `mailto:${site.email}?subject=${encodeURIComponent(fallbackSubject)}&body=${encodeURIComponent(fallbackBody)}`;

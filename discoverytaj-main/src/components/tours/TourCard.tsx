@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "@/components/common/Link";
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import type { Tour } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { hasPrice, money } from "@/lib/format";
+import { useCurrency } from "@/lib/currencyStore";
 import { SafeImage } from "@/components/common/SafeImage";
 import { DiagonalCollage } from "@/components/common/DiagonalCollage";
 import { Badge, Rating } from "@/components/common/primitives";
@@ -16,6 +19,7 @@ interface Props {
 
 /** Server-renderable card. All hover motion is CSS (transform/opacity only). */
 export function TourCard({ tour, variant = "default", priority, className }: Props) {
+  useCurrency();
   const compact = variant === "compact";
   return (
     <article

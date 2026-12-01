@@ -28,7 +28,9 @@ export async function POST(request: Request) {
   }
 
   const rows = Object.entries(fields)
+    .slice(0, 20)
     .filter(([, v]) => v !== undefined && v !== "")
+    .map(([k, v]): [string, string] => [k.slice(0, 40), String(v).slice(0, 4000)])
     .map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`)
     .join("");
 

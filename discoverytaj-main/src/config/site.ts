@@ -1,5 +1,7 @@
 export const site = {
   name: "Discovery Taj",
+  /** Canonical origin: the live site and its old sitemap use the www host. */
+  url: "https://www.discoverytaj.com",
   tagline: "Imagine India. We'll Design the Journey.",
   description:
     "Premium Golden Triangle, day and private tours across Agra, Delhi and Jaipur, planned with an AI-powered trip planner.",
@@ -21,34 +23,46 @@ export const site = {
 
 export const nav = {
   primary: [
-    { label: "Home", href: "/" },
     {
       label: "Tours",
       href: "/tours/",
       children: [
-        { label: "All tours", href: "/tours/", desc: "Browse every journey" },
-        { label: "Golden Triangle tours", href: "/tours/?category=golden-triangle", desc: "Delhi, Agra, Jaipur and extensions" },
-        { label: "Rajasthan tours", href: "/tours/?category=rajasthan", desc: "Forts, palaces and desert towns" },
-        { label: "Same-day tours", href: "/tours/?category=day-tour", desc: "Agra, Delhi and Jaipur in a day" },
-        { label: "Leh Ladakh & Kashmir", href: "/tours/?category=ladakh", desc: "High passes, lakes and monasteries" },
-        { label: "Wildlife safaris", href: "/tours/?category=wildlife", desc: "Tigers, lions and national parks" },
-        { label: "Custom journeys", href: "/ai-trip-planner/", desc: "Designed around you" },
+        { label: "All tours", href: "/tours/", desc: "Browse every journey", icon: "compass" },
+        { label: "Golden Triangle", href: "/tours/?category=golden-triangle", desc: "Delhi, Agra, Jaipur and extensions", icon: "landmark" },
+        { label: "Rajasthan", href: "/tours/?category=rajasthan", desc: "Forts, palaces and desert towns", icon: "castle" },
+        { label: "Same-day tours", href: "/tours/?category=day-tour", desc: "Agra, Delhi and Jaipur in a day", icon: "sun" },
+        { label: "Leh Ladakh & Kashmir", href: "/tours/?category=ladakh", desc: "High passes, lakes and monasteries", icon: "mountain" },
+        { label: "Wildlife safaris", href: "/tours/?category=wildlife", desc: "Tigers, lions and national parks", icon: "paw" },
       ],
+      cta: { label: "Design a custom journey", desc: "Tell us what you love and we'll plan it", href: "/ai-trip-planner/" },
     },
     {
       label: "Services",
       href: "/services/",
       children: [
-        { label: "Car rental", href: "/services/car-rental/", desc: "Cars, SUVs, Tempo Travellers, coaches" },
-        { label: "Hotel booking", href: "/services/hotel-booking/", desc: "Budget to luxury" },
-        { label: "Tour guide", href: "/services/tour-guide/", desc: "Travel experts across India" },
-        { label: "Tour escort", href: "/services/tour-escort/", desc: "Individuals, groups, corporate" },
-        { label: "Ground handling", href: "/services/ground-handling/", desc: "Agra ground services" },
+        { label: "Car rental", href: "/services/car-rental/", desc: "Cars, SUVs, Tempo Travellers, coaches", icon: "car" },
+        { label: "Hotel booking", href: "/services/hotel-booking/", desc: "Budget to luxury", icon: "bed" },
+        { label: "Tour guide", href: "/services/tour-guide/", desc: "Travel experts across India", icon: "map" },
+        { label: "Tour escort", href: "/services/tour-escort/", desc: "Individuals, groups, corporate", icon: "users" },
+        { label: "Ground handling", href: "/services/ground-handling/", desc: "Agra ground services", icon: "handshake" },
       ],
+      cta: { label: "Not sure what you need?", desc: "Talk to our team", href: "/contact/" },
     },
-    { label: "Golden Triangle", href: "/golden-triangle/" },
-    { label: "Day Tours", href: "/day-tours/" },
+    {
+      label: "Explore",
+      href: "/destinations/",
+      children: [
+        { label: "Golden Triangle", href: "/golden-triangle/", desc: "The classic Delhi, Agra, Jaipur circuit", icon: "landmark" },
+        { label: "Day tours", href: "/day-tours/", desc: "Hotel pick-up, back by evening", icon: "sun" },
+        { label: "Destinations", href: "/destinations/", desc: "Agra, Delhi, Jaipur and beyond", icon: "pin" },
+        { label: "Experiences", href: "/experiences/", desc: "Heritage, food, sunrise and more", icon: "sparkles" },
+        { label: "Gallery", href: "/gallery/", desc: "India in pictures", icon: "image" },
+        { label: "Journal", href: "/journal/", desc: "Practical guides and ideas", icon: "book" },
+      ],
+      cta: { label: "Not sure where to start?", desc: "Match a tour in three quick questions", href: "/ai-trip-planner/#travel-match" },
+    },
     { label: "About Us", href: "/about/" },
+    { label: "Contact", href: "/contact/" },
   ],
 } as const;
 
@@ -58,7 +72,10 @@ export const footerLinks = {
     { label: "Tours", href: "/tours/" },
     { label: "Golden Triangle", href: "/golden-triangle/" },
     { label: "Day Tours", href: "/day-tours/" },
+    { label: "Destinations", href: "/destinations/" },
     { label: "Experiences", href: "/experiences/" },
+    { label: "Gallery", href: "/gallery/" },
+    { label: "Journal", href: "/journal/" },
   ],
   services: [
     { label: "Car rental", href: "/services/car-rental/" },
@@ -68,12 +85,11 @@ export const footerLinks = {
     { label: "Ground handling", href: "/services/ground-handling/" },
   ],
   destinations: [
-    { label: "Agra", href: "/tours/?destination=agra" },
-    { label: "Delhi", href: "/tours/?destination=delhi" },
-    { label: "Jaipur", href: "/tours/?destination=jaipur" },
-    { label: "Mathura", href: "/tours/?destination=mathura-vrindavan" },
-    { label: "Vrindavan", href: "/tours/?destination=mathura-vrindavan" },
-    { label: "Fatehpur Sikri", href: "/tours/?destination=fatehpur-sikri" },
+    { label: "Agra", href: "/destinations/agra/" },
+    { label: "Delhi", href: "/destinations/delhi/" },
+    { label: "Jaipur", href: "/destinations/jaipur/" },
+    { label: "Mathura & Vrindavan", href: "/destinations/mathura-vrindavan/" },
+    { label: "Fatehpur Sikri", href: "/destinations/fatehpur-sikri/" },
   ],
   company: [
     { label: "About", href: "/about/" },

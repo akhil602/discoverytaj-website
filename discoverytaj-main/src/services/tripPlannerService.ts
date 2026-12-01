@@ -104,17 +104,9 @@ export interface TripPlan {
   suggestions: Suggestion[];
 }
 
-export interface ChatReply {
-  demo: true;
-  text: string;
-  followUps: string[];
-  tourSlugs: string[];
-}
-
 /** Seam for a real AI / backend. */
 export interface TripPlannerProvider {
   generateTripPlan(prefs: TripPreferences): Promise<TripPlan>;
-  generateChatResponse(message: string): Promise<ChatReply>;
 }
 
 /* ───────────────────────── Static knowledge ───────────────────────── */
@@ -611,108 +603,11 @@ export function generateTripPlan(prefs: TripPreferences): TripPlan {
   };
 }
 
-/* ───────────────────────── generateChatResponse ───────────────────────── */
-
-export const CHAT_STARTERS = [
-  "What is the best time to visit the Taj Mahal?",
-  "Can I explore Agra in one day?",
-  "Suggest a 3-day Jaipur itinerary.",
-  "What can I visit near Agra?",
-  "Plan a Golden Triangle tour under $500.",
-];
-
-function parseUsd(text: string): number | null {
-  const m = text.match(/(?:\$|usd\s*|under\s*|below\s*|budget of\s*)(\d[\d,]*)/i) ?? text.match(/(\d[\d,]*)\s*(?:usd|dollars)/i);
-  if (!m) return null;
-  const n = Number(m[1].replace(/,/g, ""));
-  return Number.isFinite(n) && n > 0 ? n : null;
-}
-
-export function generateChatResponse(message: string): ChatReply {
-  const q = message.toLowerCase();
-  const reply = (text: string, followUps: string[] = [], tourSlugs: string[] = []): ChatReply => ({ demo: true, text, followUps, tourSlugs });
-
-  if (/under|budget|cheap|afford|\$/.test(q) && /golden|triangle|delhi.*jaipur|plan/.test(q)) {
-    const usd = parseUsd(message) ?? 500;
-    const gt = tours
-      .filter((t): t is typeof t & { priceFrom: number } => t.category === "golden-triangle" && t.priceFrom !== undefined)
-      .sort((a, b) => a.priceFrom - b.priceFrom);
-    const fits = gt.filter((t) => t.priceFrom <= usd);
-    if (fits.length) {
-      const best = fits[fits.length - 1];
-      return reply(
-        `With about $${usd} per person, “${best.title}” (from $${best.priceFrom}) fits. That leaves roughly $${usd - best.priceFrom} for entry fees, lunches and tips. This is a demo estimate, not a live quote.`,
-        ["Show me a budget breakdown", "Can I explore Agra in one day?"],
-        [best.slug],
-      );
-    }
-    const cheapest = gt[0];
-    const gap = cheapest.priceFrom - usd;
-    return reply(
-      `The shortest Golden Triangle (“${cheapest.title}”) starts from about $${cheapest.priceFrom} per person, which is ~$${gap} above $${usd}. Two ways to make it work: share the vehicle with more travellers, or split it into “Delhi to Agra Overnight” plus a “Jaipur Day Tour”. Demo estimate, not a live quote.`,
-      ["Suggest a 3-day Jaipur itinerary", "What can I visit near Agra?"],
-      [cheapest.slug, "delhi-agra-overnight", "jaipur-day-tour"],
-    );
-  }
-
-  if (/best time|when.*(visit|go)|season|sunrise.*taj|taj.*(sunrise|open|closed|friday)/.test(q)) {
-    return reply(
-      "October to March is the most comfortable season, with cool mornings and clear skies. Arrive at opening for softer light and fewer people. The Taj Mahal is closed on Fridays. April–June is very hot; the monsoon (July–September) is green and quieter. (Demo response.)",
-      ["Can I explore Agra in one day?", "What can I visit near Agra?"],
-      ["taj-mahal-sunrise-tour"],
-    );
-  }
-
-  if (/agra/.test(q) && /(one day|1 day|a day|single day|day trip)/.test(q)) {
-    return reply(
-      "Yes. Start at the Taj Mahal at opening (about 2 hours), lunch near the fort, then Agra Fort (about 2 hours). If you leave Delhi at dawn you can do it as a long day trip, but staying overnight is far more relaxed. (Demo response.)",
-      ["What can I visit near Agra?", "Plan a Golden Triangle tour under $500."],
-      ["agra-day-tour", "delhi-agra-overnight"],
-    );
-  }
-
-  if (/jaipur/.test(q) && /(3|three).{0,6}day|itinerary/.test(q)) {
-    return reply(
-      "Day 1: Amber Fort, then City Palace and sunset at Hawa Mahal. Day 2: Jantar Mantar, a block-printing workshop and the bazaars. Day 3: Chand Baori stepwell and Nahargarh for a sunset view, or a relaxed morning before departure. (Demo response.)",
-      ["Plan a Golden Triangle tour under $500.", "Best time to visit the Taj Mahal?"],
-      ["jaipur-day-tour", "jaipur-highlights"],
-    );
-  }
-
-  if (/near|around|nearby|day trip/.test(q) && /agra|taj/.test(q)) {
-    return reply(
-      "Near Agra: Fatehpur Sikri (about 40 km, Akbar's abandoned capital), Mathura & Vrindavan (about 1.5 hours), Itimad-ud-Daulah and Mehtab Bagh within the city. (Demo response.)",
-      ["Can I explore Agra in one day?", "Suggest a 3-day Jaipur itinerary."],
-      ["fatehpur-sikri-tour", "mathura-vrindavan-tour", "agra-city-tour"],
-    );
-  }
-
-  if (/days?.*golden|golden.*days?|how long/.test(q)) {
-    return reply(
-      "Four days is the minimum that avoids a blur, five is comfortable, and seven lets you add slower experiences. (Demo response.)",
-      ["Plan a Golden Triangle tour under $500."],
-      ["golden-triangle-4-days", "golden-triangle-5-days"],
-    );
-  }
-
-  if (/hello|hi\b|hey|namaste/.test(q)) {
-    return reply("Namaste. I'm a demo assistant. Ask about timing, itineraries or budgets, or try the AI Trip Planner for a full sketch.", CHAT_STARTERS.slice(0, 3));
-  }
-
-  return reply(
-    "I'm a demo assistant with a small set of prepared answers, so I may not have this one yet. Try one of the suggestions below, or send an enquiry and our team will reply personally.",
-    CHAT_STARTERS.slice(0, 4),
-  );
-}
-
 /* ───────────────────────── Provider (swap point) ───────────────────────── */
 
 export const mockTripPlanner: TripPlannerProvider = {
   async generateTripPlan(prefs) {
     return generateTripPlan(prefs);
-  },
-  async generateChatResponse(message) {
-    return generateChatResponse(message);
   },
 };
 
