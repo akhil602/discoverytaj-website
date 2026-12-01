@@ -22,7 +22,7 @@ export default function PlannerPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "AI Trip Planner" }]}
       />
 
-      <div className="container-x py-12 sm:py-16">
+      <div id="planner" className="container-x scroll-mt-24 py-12 sm:py-16">
         <Suspense fallback={<Skeleton className="h-[600px] rounded-xl" />}>
           <PlannerApp />
         </Suspense>

@@ -31,6 +31,10 @@ Planner, budget optimizer, travel match and assistant are **rule-based demos on 
 
 Enquiry and newsletter forms validate on the client. With no endpoint configured they do **not** report success; they explain nothing was sent and offer a `mailto:` fallback. Set `NEXT_PUBLIC_FORM_ENDPOINT` at build time to a server that accepts JSON `POST` to enable real submission (`src/lib/submit.ts`).
 
+## Chat assistant
+
+The chat window (bottom right) opens a help hub: chat, email, WhatsApp and phone. The chat is a website assistant that runs entirely in the browser, with no server and no AI service. `src/lib/chatEngine.ts` reads the visitor's message (days, places, themes, services, booking and contact questions) and answers from the same tours, destinations, services and FAQs the pages use, so replies stay in step with the site. It remembers earlier details for follow-ups such as "what about 7 days?". It never states a price, because none are published. Extend its knowledge by editing the data files, or add rules in `chatEngine.ts`.
+
 ## Content to replace before launch
 
 Logo (`src/components/common/Logo.tsx`), contact details, prices/ratings/reviews (all demo), About copy and team, Terms/Privacy (placeholder text, needs legal review).

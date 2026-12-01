@@ -8,6 +8,7 @@ import { destinations } from "@/data/destinations";
 import type { DestinationId, Interest, TourCategory, TravelStyle } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { money } from "@/lib/format";
+import { useCurrency } from "@/lib/currencyStore";
 import { Button } from "@/components/common/Button";
 import { TourCard } from "./TourCard";
 
@@ -124,7 +125,11 @@ function inBand(days: number, band: DurationBand) {
 
 const subscribeNoop = () => () => {};
 
+/** Tours revealed at a time, so the page stays scannable instead of one very long list. */
+const PAGE_SIZE = 12;
+
 export function ToursExplorer() {
+  useCurrency();
   const reduce = useReducedMotion();
   const uid = useId();
   // Server/first render: all tours (in the static HTML). After hydration the URL query applies.
@@ -133,6 +138,7 @@ export function ToursExplorer() {
   const f = override ?? parse(new URLSearchParams(search));
   const setF = setOverride;
   const [panel, setPanel] = useState(false);
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
   const update = useCallback(
     <K extends keyof Filters>(k: K, v: Filters[K]) => {
@@ -140,12 +146,14 @@ export function ToursExplorer() {
       const qs = toQuery(next);
       window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
       setOverride(next);
+      setLimit(PAGE_SIZE);
     },
     [f],
   );
 
   const clear = () => {
     setF(DEFAULTS);
+    setLimit(PAGE_SIZE);
     window.history.replaceState(null, "", window.location.pathname);
   };
 
@@ -372,7 +380,7 @@ export function ToursExplorer() {
           <LayoutGroup>
             <motion.ul layout className="grid gap-6 md:grid-cols-2 2xl:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>
-                {results.map((t, i) => (
+                {results.slice(0, limit).map((t, i) => (
                   <motion.li
                     key={t.slug}
                     layout={reduce ? false : "position"}
@@ -387,6 +395,17 @@ export function ToursExplorer() {
               </AnimatePresence>
             </motion.ul>
           </LayoutGroup>
+        )}
+
+        {results.length > limit && (
+          <div className="mt-12 flex flex-col items-center gap-3 text-center">
+            <p className="text-sm text-muted" aria-live="polite">
+              Showing <span className="tabular text-fg">{Math.min(limit, results.length)}</span> of <span className="tabular text-fg">{results.length}</span> journeys
+            </p>
+            <Button variant="secondary" size="lg" onClick={() => setLimit((l) => l + PAGE_SIZE)}>
+              Show {Math.min(PAGE_SIZE, results.length - limit)} more
+            </Button>
+          </div>
         )}
       </div>
     </div>

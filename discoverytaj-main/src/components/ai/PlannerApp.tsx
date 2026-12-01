@@ -2,12 +2,13 @@
 
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, Gem, Heart, Landmark, Mountain, Palette, Sparkles, Trash2, User, UserRound, Users, UsersRound, Wallet, Baby, PiggyBank, Armchair } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Gem, Heart, Landmark, Mountain, Palette, Pencil, Sparkles, Trash2, User, UserRound, Users, UsersRound, Wallet, Baby, PiggyBank, Armchair } from "lucide-react";
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import type { Interest } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { CURRENCY_SYMBOL, FX, money, type Currency } from "@/lib/format";
 import { DEFAULT_PREFS, parsePlannerQuery } from "@/lib/plannerQuery";
+import { useCurrency } from "@/lib/currencyStore";
 import {
   DEFAULT_TRAVELER_COUNT,
   budgetToTotalUsd,
@@ -95,6 +96,12 @@ export function PlannerApp() {
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const seed = useRef(0);
+
+  // The planner follows the site-wide currency. When it changes, convert the budget so it keeps its value.
+  const { currency: siteCurrency, setCurrency: setSiteCurrency } = useCurrency();
+  if (prefs.currency !== siteCurrency) {
+    setPrefs((p) => ({ ...p, currency: siteCurrency, budget: Math.round((p.budget / FX[p.currency]) * FX[siteCurrency]) }));
+  }
 
   const set = useCallback(<K extends keyof TripPreferences>(k: K, v: TripPreferences[K]) => setPrefs((p) => ({ ...p, [k]: v })), []);
 
@@ -197,6 +204,14 @@ export function PlannerApp() {
     [prefs],
   );
 
+  const summaryChips = [
+    { label: prefs.destination === "custom" ? prefs.customDestination?.trim() || "Custom" : DEST_OPTIONS.find((o) => o.v === prefs.destination)!.t, step: 0 },
+    { label: `${prefs.days} ${prefs.days === 1 ? "day" : "days"}`, step: 1 },
+    { label: `${prefs.travelerCount} ${prefs.travelerCount === 1 ? "traveller" : "travellers"}`, step: 2 },
+    { label: prefs.interests.map((i) => INTERESTS.find((o) => o.v === i)!.l).join(", "), step: 3 },
+    { label: `${CURRENCY_SYMBOL[prefs.currency]}${prefs.budget.toLocaleString("en-US")} ${prefs.budgetMode === "per-person" ? "per person" : "total"}`, step: 4 },
+  ];
+
   return (
     <div id="planner-top" className="scroll-mt-28">
       {error && (
@@ -250,9 +265,26 @@ export function PlannerApp() {
           {/* Step panel */}
           <div className="flex min-h-[560px] flex-col p-5 sm:p-9 lg:p-12">
             {prefilled && (
-              <p className="mb-6 flex items-center gap-2 rounded-md bg-gold/10 px-4 py-2.5 text-sm text-gold">
-                <Check aria-hidden className="size-4" /> Pre-filled from your search. Choose a style, or edit any step.
-              </p>
+              <div className="mb-8 rounded-lg border border-gold/30 bg-gold/5 p-4">
+                <p className="flex items-center gap-2 text-sm font-medium text-gold">
+                  <Check aria-hidden className="size-4" /> We&apos;ve filled in your search. Pick a style to finish, or tap a detail to change it.
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-2" aria-label="Your search">
+                  {summaryChips.map((c) => (
+                    <li key={c.step}>
+                      <button
+                        type="button"
+                        onClick={() => go(c.step)}
+                        aria-label={`Edit: ${c.label}`}
+                        className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm transition-colors hover:border-gold hover:text-gold"
+                      >
+                        {c.label}
+                        <Pencil aria-hidden className="size-3 opacity-50 transition-opacity group-hover:opacity-100" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
             <div className="relative flex-1">
               <AnimatePresence mode="wait" initial={false} custom={dir}>
@@ -441,9 +473,8 @@ export function PlannerApp() {
                 id={`${uid}-cur`}
                 value={prefs.currency}
                 onChange={(e) => {
-                  const next = e.target.value as Currency;
-                  // keep the real-world amount: convert so switching currency doesn't change the budget's value
-                  setPrefs((p) => ({ ...p, currency: next, budget: Math.round((p.budget / FX[p.currency]) * FX[next]) }));
+                  // site-wide: the render-time sync above converts the budget
+                  setSiteCurrency(e.target.value as Currency);
                 }}
                 className="min-h-14 cursor-pointer rounded-full border border-line-strong bg-surface px-5 outline-none focus:border-gold"
               >

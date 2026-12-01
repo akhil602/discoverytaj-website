@@ -2,14 +2,14 @@
 
 import { Gauge, Lightbulb } from "lucide-react";
 import { useId, useMemo, useState } from "react";
-import { CURRENCY_SYMBOL, FX, money, type Currency } from "@/lib/format";
+import { CURRENCIES, CURRENCY_SYMBOL, FX, money, type Currency } from "@/lib/format";
+import { useCurrency } from "@/lib/currencyStore";
 import { cn } from "@/lib/cn";
 import { generateBudgetBreakdown, STYLE_LABEL, type PlannerStyle } from "@/services/tripPlannerService";
 import { Badge } from "@/components/common/primitives";
 import { BudgetBars } from "./BudgetBars";
 import { Stepper, Toggle } from "./fields";
 
-const CURRENCIES: Currency[] = ["USD", "EUR", "GBP", "INR"];
 const STYLES: PlannerStyle[] = ["budget", "comfort", "luxury", "cultural", "adventure", "family", "romantic"];
 
 const FEAS_COPY = {
@@ -21,8 +21,14 @@ const FEAS_COPY = {
 /** Standalone AI Budget Optimizer (demo): recalculates instantly as any input changes. */
 export function BudgetOptimizer() {
   const uid = useId();
-  const [currency, setCurrency] = useState<Currency>("USD");
+  const { currency, setCurrency } = useCurrency();
   const [amount, setAmount] = useState(1500);
+  // The amount is typed in the display currency; when that currency changes, convert it so the budget keeps its value.
+  const [amountCurrency, setAmountCurrency] = useState<Currency>("USD");
+  if (amountCurrency !== currency) {
+    setAmountCurrency(currency);
+    setAmount(Math.round((amount / FX[amountCurrency]) * FX[currency]));
+  }
   const [mode, setMode] = useState<"per-person" | "total">("total");
   const [days, setDays] = useState(5);
   const [travelers, setTravelers] = useState(2);

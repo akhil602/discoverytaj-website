@@ -77,7 +77,7 @@ export function EnquiryForm() {
     city: "",
     carType: "",
     date: "",
-    message: params.get("days") ? `I'd like a ${params.get("days")}-day journey. Details from the AI Trip Planner demo:\n` : "",
+    message: params.get("days") ? `I'd like a ${params.get("days")}-day journey. Details from the AI Trip Planner demo:\n${params.get("summary")?.slice(0, 400) ?? ""}\n` : "",
   });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Values, boolean>>>({});
