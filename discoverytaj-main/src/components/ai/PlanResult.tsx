@@ -54,6 +54,14 @@ export function PlanResult({ plan, saved, copied, onEdit, onRegenerate, onSave, 
     { label: STYLE_LABEL[prefs.style], step: 5 },
   ];
 
+  // Carries the plan into the enquiry form so the team sees what the visitor was looking at.
+  const enquiryQuery = new URLSearchParams({
+    intent: "custom",
+    days: String(prefs.days),
+    travelers: String(prefs.travelerCount),
+    summary: `${plan.headline} | ${prefChips.map((c) => c.label).join(" | ")} | style: ${STYLE_LABEL[prefs.style]} | demo estimate ${money(plan.estimate.totalUsd, cur)}`.slice(0, 400),
+  }).toString();
+
   return (
     <div className="space-y-14">
       <header>
@@ -93,7 +101,7 @@ export function PlanResult({ plan, saved, copied, onEdit, onRegenerate, onSave, 
             {saved ? <BookmarkCheck aria-hidden className="size-4 text-gold" /> : <Bookmark aria-hidden className="size-4" />}
             {saved ? "Saved on this device" : "Save locally"}
           </Button>
-          <Link href={`/contact/?intent=custom&days=${prefs.days}&travelers=${prefs.travelerCount}`} className={buttonClass("primary", "md")}>
+          <Link href={`/contact/?${enquiryQuery}`} className={buttonClass("primary", "md")}>
             Request this journey
           </Link>
         </div>

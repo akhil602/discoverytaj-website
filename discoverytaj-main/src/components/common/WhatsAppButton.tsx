@@ -18,7 +18,7 @@ export function WhatsAppButton() {
       aria-label="Chat with us on WhatsApp"
       title="Chat on WhatsApp"
       className={cn(
-        "fixed left-4 z-50 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-e3 transition-transform duration-300 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:left-6",
+        "fixed left-4 z-50 grid size-12 place-items-center sm:size-14 rounded-full bg-[#25D366] text-white shadow-e3 transition-transform duration-300 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:left-6",
         onTourPage ? "bottom-24 lg:bottom-6" : "bottom-5 sm:bottom-6",
       )}
     >

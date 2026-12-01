@@ -20,7 +20,8 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://discoverytaj.example"),
+  metadataBase: new URL(site.url),
+  alternates: { canonical: "./" },
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   openGraph: {
@@ -38,7 +39,18 @@ export const viewport: Viewport = {
   themeColor: "#0b0d12",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('dt-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  telephone: site.phone,
+  address: { "@type": "PostalAddress", streetAddress: "Shop No. 24, Neha Complex, Sewla Sarai, Gwalior Road", addressLocality: "Agra", postalCode: "282001", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+  sameAs: [...site.social.map((s) => s.href), site.tripadvisor],
+};
+
+const themeScript =`(function(){try{var t=localStorage.getItem('dt-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -52,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="theme-init" strategy="beforeInteractive">
           {themeScript}
         </Script>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-5 focus:py-3 focus:text-gold-fg"

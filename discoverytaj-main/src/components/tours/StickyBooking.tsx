@@ -5,11 +5,13 @@ import { Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Tour } from "@/data/types";
 import { hasPrice, money } from "@/lib/format";
+import { useCurrency } from "@/lib/currencyStore";
 import { buttonClass } from "@/components/common/Button";
 import { Rating } from "@/components/common/primitives";
 import { InlineEnquiry } from "@/components/forms/InlineEnquiry";
 
 export function BookingCard({ tour }: { tour: Tour }) {
+  useCurrency();
   return (
     <aside aria-label="Booking" className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-line bg-surface p-6 shadow-e2 gradient-border">
       {hasPrice(tour) ? (
@@ -43,6 +45,7 @@ export function BookingCard({ tour }: { tour: Tour }) {
 
 /** Mobile/tablet sticky bar. Appears once the hero has scrolled away. */
 export function StickyBookingBar({ tour }: { tour: Tour }) {
+  useCurrency();
   const reduce = useReducedMotion();
   const [show, setShow] = useState(false);
 

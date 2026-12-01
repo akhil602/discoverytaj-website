@@ -10,7 +10,6 @@ import { img, type ImageKey } from "@/config/images";
 import imageLoader from "@/lib/imageLoader";
 import { SafeImage } from "@/components/common/SafeImage";
 import { HeroSearch } from "./HeroSearch";
-import { FloatingPlanner } from "./FloatingPlanner";
 
 const SLIDES: { key: ImageKey; place: string; focal?: string }[] = [
   { key: "hero-taj-sunset", place: "Taj Mahal, Agra", focal: "50% 50%" },
@@ -100,17 +99,7 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,13,18,0.62)_0%,rgba(11,13,18,0.18)_38%,rgba(11,13,18,0.55)_72%,var(--bg)_100%)]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_20%_90%,color-mix(in_oklab,var(--gold)_18%,transparent),transparent_70%)] mix-blend-screen" />
 
-      {/* Planner card: pinned to the right edge of the first screen, beside the scrollbar */}
-      <motion.div
-        initial={{ opacity: 0, y: reduce ? 0 : 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.8, ease: EASE_OUT }}
-        className="absolute right-4 top-[max(7rem,calc(50svh-8.5rem))] z-10 hidden w-[min(22vw,340px)] lg:block xl:right-8"
-      >
-        <FloatingPlanner />
-      </motion.div>
-
-      <div className="container-x relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 sm:pb-14 lg:pt-40">
+      <div className="container-x relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 sm:pb-14 lg:pb-24 lg:pt-36">
         <div className="grid items-end gap-10">
           <div>
             <motion.p
@@ -129,7 +118,7 @@ export function Hero() {
               <Words text="We'll Design the Journey." delay={0.35} className="italic text-gradient [text-shadow:none]" />
             </h1>
 
-            <p className="mt-7 max-w-[52ch] text-lg text-white/80 sm:text-xl">
+            <p className="mt-5 max-w-[52ch] text-lg text-white/80 sm:text-xl">
               Explore extraordinary journeys across India, intelligently designed around your interests, travel style, and budget.
             </p>
 
@@ -137,20 +126,26 @@ export function Hero() {
               initial={{ opacity: 0, y: reduce ? 0 : 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7, ease: EASE_OUT }}
-              className="mt-9 flex flex-wrap items-center gap-3"
+              className="mt-7 flex flex-wrap items-center gap-3"
             >
-              <ButtonLink href="/ai-trip-planner/" size="lg">
-                <Sparkles aria-hidden className="size-5" /> Plan My Trip
-              </ButtonLink>
               <ButtonLink href="/tours/" size="lg" variant="glass" className="!text-white border-white/20 bg-black/25 hover:bg-white/15">
                 Explore Tours
               </ButtonLink>
             </motion.div>
           </div>
-
         </div>
 
-        <div className="mt-6 flex items-center justify-between gap-4 text-sm text-white/70">
+        {/* On the first screen, directly over the photograph */}
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.9, ease: EASE_OUT }}
+          className="mt-6"
+        >
+          <HeroSearch dropUp />
+        </motion.div>
+
+        <div className="mt-4 flex items-center justify-between gap-4 text-sm text-white/70">
           <div className="flex items-center gap-3">
             {!reduce && (
               <button
@@ -185,11 +180,6 @@ export function Hero() {
             Scroll <ArrowDown aria-hidden className="size-4 animate-float" />
           </a>
         </div>
-      </div>
-
-      {/* Sits just below the first screen: visible once the visitor scrolls */}
-      <div className="container-x relative pb-14 sm:pb-20">
-        <HeroSearch />
       </div>
     </section>
   );
