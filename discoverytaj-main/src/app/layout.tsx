@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b0d12",
+  themeColor: "#faf6ee",
 };
 
 const orgJsonLd = {
@@ -44,13 +44,13 @@ const orgJsonLd = {
   sameAs: [...site.social.map((s) => s.href), site.tripadvisor],
 };
 
-const themeScript =`(function(){try{var t=localStorage.getItem('dt-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+const themeScript =`(function(){try{var t=localStorage.getItem('dt-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'light'}catch(e){document.documentElement.dataset.theme='light'}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${geistMono.variable} ${jost.variable} ${cormorant.variable}`}
     >
