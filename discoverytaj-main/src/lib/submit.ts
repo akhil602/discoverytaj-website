@@ -1,4 +1,4 @@
-import { site } from "@/config/site";
+﻿import { site } from "@/config/site";
 
 export interface SubmitResult {
   ok: boolean;
@@ -39,7 +39,7 @@ export interface EnquiryPayload {
   email: string;
   phone?: string;
   tour: string;
-  travelers: number;
+  travelers?: number;
   children?: number;
   country?: string;
   hotelCategory?: string;
@@ -55,7 +55,7 @@ export function submitEnquiry(p: EnquiryPayload) {
     `Email: ${p.email}`,
     p.phone ? `Phone: ${p.phone}` : "",
     `Tour: ${p.tour}`,
-    `Adults/travellers: ${p.travelers}`,
+    p.travelers ? `Adults/travellers: ${p.travelers}` : "",
     p.children ? `Children: ${p.children}` : "",
     p.country ? `Country: ${p.country}` : "",
     p.hotelCategory ? `Hotel category: ${p.hotelCategory}` : "",

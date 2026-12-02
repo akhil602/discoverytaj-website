@@ -48,6 +48,9 @@ export function SiteFooter() {
           <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 transition-colors hover:text-fg">
             <Mail aria-hidden className="size-4 text-gold" /> {site.email}
           </a>
+          <a href={`mailto:${site.alternateEmail}`} className="inline-flex items-center gap-3 transition-colors hover:text-fg">
+            <Mail aria-hidden className="size-4 text-gold" /> {site.alternateEmail}
+          </a>
           <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-3 transition-colors hover:text-fg">
             <Phone aria-hidden className="size-4 text-gold" /> {site.phone}
           </a>

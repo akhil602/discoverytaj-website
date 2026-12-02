@@ -10,9 +10,9 @@ function subscribe(cb: () => void) {
   return () => obs.disconnect();
 }
 const getSnapshot = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
-const getServerSnapshot = (): Theme => "dark";
+const getServerSnapshot = (): Theme => "light";
 
-/** Site theme, read from `<html data-theme>`. Dark is night, light is sunrise. */
+/** Site theme, read from `<html data-theme>`. Light (sunrise) is the default; dark is night. */
 export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

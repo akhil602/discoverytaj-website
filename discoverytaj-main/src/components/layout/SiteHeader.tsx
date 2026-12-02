@@ -93,9 +93,9 @@ export function SiteHeader() {
             scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
           )}
         >
-          <div className="mx-auto flex h-10 max-w-[1320px] items-center justify-between px-6">
+          <div className="mx-auto flex h-10 max-w-[1320px] items-center px-6">
             <p className="hidden text-[0.7rem] uppercase tracking-[0.22em] opacity-80 2xl:block">Private journeys across India</p>
-            <div className="flex items-center gap-7">
+            <div className="ml-auto flex items-center gap-6">
               <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
                 <Phone aria-hidden className="size-3.5 text-gold" /> {site.phone}
               </a>
@@ -107,6 +107,9 @@ export function SiteHeader() {
               </a>
               <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
                 <Mail aria-hidden className="size-3.5 text-gold" /> {site.email}
+              </a>
+              <a href={`mailto:${site.alternateEmail}`} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+                <Mail aria-hidden className="size-3.5 text-gold" /> {site.alternateEmail}
               </a>
             </div>
           </div>

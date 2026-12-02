@@ -14,11 +14,11 @@ const features: {
   focal?: string;
   ai?: boolean;
 }[] = [
-  { icon: Compass, title: "Local Expertise", body: "Authentic experiences designed by people who know India.", span: "lg:col-span-2", image: "why-local", focal: "60% 40%" },
-  { icon: Users, title: "Flexible Journeys", body: "Choose private, family, luxury, or customized experiences.", span: "", image: "why-flexible", focal: "55% 50%" },
-  { icon: Sparkles, title: "AI-Powered Planning", body: "Intelligent recommendations based on your interests.", span: "", image: "why-planning", focal: "55% 50%", ai: true },
-  { icon: BadgeCheck, title: "Transparent Pricing", body: "No confusing surprises.", span: "lg:col-span-2", image: "why-pricing", focal: "50% 50%" },
-  { icon: HeartHandshake, title: "Personal Support", body: "Real people available when you need them.", span: "lg:col-span-2", image: "why-support", focal: "50% 45%" },
+  { icon: Compass, title: "Local Expertise", body: "Journeys shaped by people who live and work in India, so you see the real place behind every monument.", span: "lg:col-span-2", image: "why-local", focal: "60% 40%" },
+  { icon: Users, title: "Flexible Journeys", body: "Private, family, luxury or fully custom. Your journey bends to you, not the other way round.", span: "", image: "why-flexible", focal: "55% 50%" },
+  { icon: Sparkles, title: "AI-Powered Planning", body: "Tell us what moves you and get smart suggestions in seconds, ready for a human to refine.", span: "", image: "why-planning", focal: "55% 50%", ai: true },
+  { icon: BadgeCheck, title: "Transparent Pricing", body: "A clear personal quotation up front, so the price you see is the plan you agreed.", span: "lg:col-span-2", image: "why-pricing", focal: "50% 50%" },
+  { icon: HeartHandshake, title: "Personal Support", body: "A real person answers, plans and stays reachable. Never a script, never a ticket number.", span: "lg:col-span-2", image: "why-support", focal: "50% 45%" },
 ];
 
 export function WhyUs() {

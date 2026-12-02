@@ -1,13 +1,14 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "@/components/common/Link";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowDown, ArrowRight, MessageCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import { site } from "@/config/site";
 import { buttonClass } from "@/components/common/Button";
 import { cn } from "@/lib/cn";
+import { DayWithHarry } from "@/components/about/DayWithHarry";
 
 interface Chapter {
   title: string;
@@ -20,29 +21,29 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** Written as passport stamps. Every fact comes from the published About copy; the voice is Harry's. */
 const chapters: Chapter[] = [
   {
-    label: "The map",
-    title: "A tour executive with a restless map",
-    text: "Before there was a company, there was a job I loved: tour executive. For years I walked India one place at a time, and every city I learned became another pin on a map I carried in my head.",
+    label: "Departure",
+    title: "Fluent in India, one city at a time",
+    text: "Before there was a company, there was a job I loved: tour executive. For years I learned India one city at a time, until the whole country was a map I carried in my head, every pin a place I could walk blindfolded.",
   },
   {
-    label: "The guests",
-    title: "Travellers from everywhere",
-    text: "On those trips I met people from many different countries. Their questions were all different, but the answer behind them was the same: nobody wanted a checklist. They wanted a story to carry home.",
+    label: "Arrivals",
+    title: "Every guest asked something different",
+    text: "My guests came from many different countries, and their questions were never the same. Yet the answer was: nobody wanted a checklist. They wanted a journey that felt personal, and a story to carry home.",
   },
   {
-    label: "The nudge",
-    title: "Friends kept saying the same thing",
-    text: "My friends and colleagues kept suggesting it: take what you have learned and build a travel company of your own. I heard it often enough to take it seriously.",
+    label: "Transit",
+    title: "The idea his friends would not drop",
+    text: "Friends and colleagues kept saying it: take what you know and build a travel company of your own. I heard it often enough to stop smiling politely and start listening.",
   },
   {
-    label: "The name",
-    title: "Born in the shadow of the Taj",
-    text: "With my business partner I started the company and called it Discovery Taj. Our aim was simple: to give every service a traveller needs, so a tour is full of memories and free of loose ends.",
+    label: "Issued",
+    title: "Discovery Taj, stamped in Agra",
+    text: "With my business partner I started the company and named it Discovery Taj. The promise was simple: every service a traveller needs, under one roof, so a tour is full of memories and free of loose ends.",
   },
   {
-    label: "Today",
-    title: "Guests who keep coming back",
-    text: "Today I have repeat guests from all over the world, and that is the best review I know. Our head office is in Agra, with associate offices in Khajuraho, Varanasi and Rajasthan.",
+    label: "Return",
+    title: "Welcome back, again and again",
+    text: "Today I have repeat guests from all over the world, and that is the review I value most. Our head office is in Agra, with associate offices in Khajuraho, Varanasi and Rajasthan.",
   },
 ];
 
@@ -193,14 +194,15 @@ export function MeetHarry() {
   const reduce = !!useReducedMotion();
 
   return (
-    <section className="relative py-20 sm:py-28" aria-labelledby="harry-title">
+    <>
+    <section className="relative pb-6 pt-20 sm:pt-28" aria-labelledby="harry-title">
       <div className="container-x">
         <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.24em] text-gold">Meet the founder</p>
           <h2 id="harry-title" className="mt-4 font-display text-h2">
-            One passport, five <span className="italic text-gold">stamps</span>
+            Five stamps that built <span className="italic text-gold">Discovery Taj</span>
           </h2>
-          <p className="mt-4 max-w-[56ch] text-lg text-muted">I&apos;m Harry, and this is how a tour executive with a restless map ended up starting Discovery Taj.</p>
+          <p className="mt-4 max-w-[56ch] text-lg text-muted">I&apos;m Harry. Scroll down and I will show you how a tour executive with a restless map ended up building Discovery Taj, one stamp at a time.</p>
         </div>
 
         <div className="mt-12 lg:mt-8">
@@ -208,7 +210,14 @@ export function MeetHarry() {
           <StackedStory reduce={reduce} />
         </div>
 
-        <div className="mt-16 lg:mt-8">
+      </div>
+    </section>
+
+    <DayWithHarry />
+
+    <section className="pb-20 sm:pb-28">
+      <div className="container-x">
+        <div>
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">What Harry&apos;s team specialises in</p>
           <ul className="mt-4 flex flex-wrap gap-3">
             {specialities.map((s) => (
@@ -219,19 +228,12 @@ export function MeetHarry() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-xs font-medium uppercase tracking-[0.22em] text-gold">Where to find us</p>
-          <ul className="mt-4 flex flex-wrap gap-3 text-sm text-muted">
-            {["Agra (head office)", ...site.associateOffices].map((o) => (
-              <li key={o} className="inline-flex items-center gap-1.5">
-                <MapPin aria-hidden className="size-4 text-gold" /> {o}
-              </li>
-            ))}
-          </ul>
           <a href={waHref} target="_blank" rel="noopener noreferrer" className={cn(buttonClass("primary", "lg"), "mt-8")}>
             <MessageCircle aria-hidden className="size-5" /> Plan your journey with Harry&apos;s team
           </a>
         </div>
       </div>
     </section>
+    </>
   );
 }
