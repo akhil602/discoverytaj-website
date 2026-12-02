@@ -145,7 +145,10 @@ export function ToursExplorer() {
   const results = useMemo(() => {
     const q = f.q.trim().toLowerCase();
     const list = tours.filter((t) => {
-      if (q && !`${t.title} ${t.route} ${t.summary} ${t.tags.join(" ")}`.toLowerCase().includes(q)) return false;
+      if (q) {
+        const hay = `${t.title} ${t.route} ${(t.places ?? []).join(" ")} ${t.summary} ${t.tags.join(" ")} ${t.highlights.join(" ")}`.toLowerCase();
+        if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+      }
       if (f.destination !== "all" && !t.destinations.includes(f.destination)) return false;
       if (!inBand(t.days, f.duration)) return false;
       if (f.style !== "all" && !t.styles.includes(f.style)) return false;
