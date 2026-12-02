@@ -96,7 +96,7 @@ export function Hero() {
   return (
     <section ref={ref} data-theme={day ? "light" : "dark"} aria-labelledby="hero-title" className={cn("vt-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden transition-colors duration-[1400ms]", day ? "bg-[#faf6ee] text-[#14161c]" : "bg-[#0b0d12] text-white")}>
       {/* Cinematic image layer */}
-      <div className="parallax-hero absolute inset-x-0 -top-[8%] bottom-[-8%] -z-20 will-change-transform lg:left-[22%]">
+      <div className={cn("parallax-hero absolute inset-x-0 -top-[8%] bottom-[-8%] -z-20 transition-[filter] duration-[1400ms] will-change-transform lg:left-[22%]", day ? "brightness-[1.08] contrast-[1.04] saturate-[1.15]" : "")}>
         <AnimatePresence initial={false}>
           <motion.div
             key={slide.key}
@@ -117,11 +117,10 @@ export function Hero() {
       <div aria-hidden className={cn("absolute inset-0 -z-10 bg-black/35 transition-opacity duration-[1400ms] lg:hidden", day ? "opacity-0" : "opacity-100")} />
       <div aria-hidden className={cn("absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(11,13,18,0.78)_0%,rgba(11,13,18,0.4)_42%,transparent_72%)] transition-opacity duration-[1400ms] lg:block", day ? "opacity-0" : "opacity-100")} />
       <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,13,18,0.62)_0%,rgba(11,13,18,0.18)_38%,rgba(11,13,18,0.55)_72%,var(--bg)_100%)] transition-opacity duration-[1400ms]", day ? "opacity-0" : "opacity-100")} />
-      {/* Sunrise: the same photographs washed in cream, so the page reads light rather than dark. */}
-      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-white/35 transition-opacity duration-[1400ms]", day ? "opacity-100" : "opacity-0")} />
-      <div aria-hidden className={cn("absolute inset-y-0 left-0 -z-10 hidden w-[58%] transition-opacity duration-[1400ms] lg:block", day ? "opacity-100" : "opacity-0")} style={{ backgroundImage: "linear-gradient(90deg,#faf6ee 0%,rgba(250,246,238,0.92) 45%,transparent 100%)" }} />
-      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[#faf6ee]/55 transition-opacity duration-[1400ms] lg:hidden", day ? "opacity-100" : "opacity-0")} />
-      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(250,246,238,0.7)_0%,rgba(250,246,238,0.05)_38%,rgba(250,246,238,0.35)_72%,#faf6ee_100%)] transition-opacity duration-[1400ms]", day ? "opacity-100" : "opacity-0")} />
+      {/* Sunrise: photographs stay vivid; cream appears only behind the words and at the page edge. */}
+      <div aria-hidden className={cn("absolute inset-y-0 left-0 -z-10 hidden w-[72%] transition-opacity duration-[1400ms] lg:block", day ? "opacity-100" : "opacity-0")} style={{ backgroundImage: "linear-gradient(90deg,#faf6ee 0%,rgba(250,246,238,0.94) 40%,rgba(250,246,238,0.6) 62%,transparent 100%)" }} />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[#faf6ee]/50 transition-opacity duration-[1400ms] lg:hidden", day ? "opacity-100" : "opacity-0")} />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(250,246,238,0.6)_0%,rgba(250,246,238,0)_26%,rgba(250,246,238,0)_62%,#faf6ee_100%)] transition-opacity duration-[1400ms]", day ? "opacity-100" : "opacity-0")} />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_20%_90%,color-mix(in_oklab,var(--gold)_18%,transparent),transparent_70%)] mix-blend-screen" />
 
       <div className="container-x relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 sm:pb-14 lg:pb-24 lg:pt-36">
@@ -140,7 +139,7 @@ export function Hero() {
               <span className="sr-only">Imagine India. We&apos;ll Design the Journey.</span>
               <Words text="Imagine India." delay={0.1} />
               <br />
-              <Words text="We'll Design the Journey." delay={0.35} className="italic text-gradient [text-shadow:none]" />
+              <Words text="We'll Design the Journey." delay={0.35} className={day ? "italic text-[#6b4f1e]" : "italic text-gradient [text-shadow:none]"} />
             </h1>
 
             <p className={cn("mt-5 max-w-[52ch] text-lg transition-colors duration-700 sm:text-xl", day ? "text-[#3a3d48]" : "text-white/80")}>
@@ -167,7 +166,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.9, ease: EASE_OUT }}
           className="mt-6"
         >
-          <HeroSearch dropUp />
+          <HeroSearch dropUp className={day ? "!bg-white !backdrop-blur-none !shadow-e3 border border-[#14161c]/10" : undefined} />
         </motion.div>
 
         <div className={cn("mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm", day ? "text-[#3a3d48]" : "text-white/70")}>
