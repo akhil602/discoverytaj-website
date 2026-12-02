@@ -2,17 +2,13 @@
 
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, Gem, Heart, Landmark, Mountain, Palette, Pencil, Sparkles, Trash2, User, UserRound, Users, UsersRound, Wallet, Baby, PiggyBank, Armchair } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Gem, Heart, Landmark, Mountain, Palette, Pencil, Sparkles, Trash2, User, UserRound, Users, UsersRound, Baby, PiggyBank, Armchair } from "lucide-react";
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import type { Interest } from "@/data/types";
 import { cn } from "@/lib/cn";
-import { CURRENCY_SYMBOL, FX, money, type Currency } from "@/lib/format";
 import { DEFAULT_PREFS, parsePlannerQuery } from "@/lib/plannerQuery";
-import { useCurrency } from "@/lib/currencyStore";
 import {
   DEFAULT_TRAVELER_COUNT,
-  budgetToTotalUsd,
-  generateBudgetBreakdown,
   planToText,
   STYLE_LABEL,
   tripPlanner,
@@ -25,11 +21,11 @@ import {
 import { Button } from "@/components/common/Button";
 import { Badge } from "@/components/common/primitives";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
-import { ChoiceCard, Stepper, Toggle } from "./fields";
+import { ChoiceCard, Stepper } from "./fields";
 import { GeneratingView } from "./GeneratingView";
 import { PlanResult } from "./PlanResult";
 
-const STEPS = ["Destination", "Duration", "Travellers", "Interests", "Budget", "Style"] as const;
+const STEPS = ["Destination", "Duration", "Travellers", "Interests", "Style"] as const;
 const SAVE_KEY = "dt-saved-plans-v1";
 
 const DEST_OPTIONS: { v: PlannerDestination; t: string; d: string }[] = [
@@ -66,7 +62,6 @@ const STYLES: { v: PlannerStyle; d: string; icon: React.ReactNode }[] = [
   { v: "family", d: "Flexible, kid-friendly", icon: <UserRound aria-hidden className="size-5" /> },
   { v: "romantic", d: "Sunsets and special stays", icon: <Palette aria-hidden className="size-5" /> },
 ];
-const CURRENCIES: Currency[] = ["USD", "EUR", "GBP", "INR"];
 
 type Phase = "wizard" | "generating" | "result";
 
@@ -86,7 +81,7 @@ export function PlannerApp() {
   // Client-only subtree (useSearchParams bails out of prerendering), so reading the URL/storage here is safe.
   const initial = useMemo(() => parsePlannerQuery(new URLSearchParams(params.toString())), [params]);
   const [prefs, setPrefs] = useState<TripPreferences>(() => (initial.hasAny ? initial.prefs : DEFAULT_PREFS));
-  const [step, setStep] = useState(() => (initial.hasAny ? 5 : 0));
+  const [step, setStep] = useState(() => (initial.hasAny ? 4 : 0));
   const [dir, setDir] = useState(1);
   const [phase, setPhase] = useState<Phase>("wizard");
   const [plan, setPlan] = useState<TripPlan | null>(null);
@@ -96,12 +91,6 @@ export function PlannerApp() {
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const seed = useRef(0);
-
-  // The planner follows the site-wide currency. When it changes, convert the budget so it keeps its value.
-  const { currency: siteCurrency, setCurrency: setSiteCurrency } = useCurrency();
-  if (prefs.currency !== siteCurrency) {
-    setPrefs((p) => ({ ...p, currency: siteCurrency, budget: Math.round((p.budget / FX[p.currency]) * FX[siteCurrency]) }));
-  }
 
   const set = useCallback(<K extends keyof TripPreferences>(k: K, v: TripPreferences[K]) => setPrefs((p) => ({ ...p, [k]: v })), []);
 
@@ -117,8 +106,6 @@ export function PlannerApp() {
         return prefs.destination !== "custom" || (prefs.customDestination ?? "").trim().length >= 2;
       case 3:
         return prefs.interests.length > 0;
-      case 4:
-        return prefs.budget > 0;
       default:
         return true;
     }
@@ -199,17 +186,11 @@ export function PlannerApp() {
     requestAnimationFrame(() => document.getElementById("planner-top")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }));
   };
 
-  const live = useMemo(
-    () => generateBudgetBreakdown({ totalUsd: budgetToTotalUsd(prefs), days: prefs.days, travelers: prefs.travelerCount, style: prefs.style }),
-    [prefs],
-  );
-
   const summaryChips = [
     { label: prefs.destination === "custom" ? prefs.customDestination?.trim() || "Custom" : DEST_OPTIONS.find((o) => o.v === prefs.destination)!.t, step: 0 },
     { label: `${prefs.days} ${prefs.days === 1 ? "day" : "days"}`, step: 1 },
     { label: `${prefs.travelerCount} ${prefs.travelerCount === 1 ? "traveller" : "travellers"}`, step: 2 },
     { label: prefs.interests.map((i) => INTERESTS.find((o) => o.v === i)!.l).join(", "), step: 3 },
-    { label: `${CURRENCY_SYMBOL[prefs.currency]}${prefs.budget.toLocaleString("en-US")} ${prefs.budgetMode === "per-person" ? "per person" : "total"}`, step: 4 },
   ];
 
   return (
@@ -227,13 +208,13 @@ export function PlannerApp() {
       )}
 
       {phase === "wizard" && (
-        <div className="grid overflow-hidden rounded-xl border border-line bg-surface shadow-e3 lg:grid-cols-[280px_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-xl border border-line bg-surface shadow-e3 lg:grid-cols-[280px_minmax(0,1fr)]">
           {/* Step rail */}
           <nav aria-label="Planner steps" className="border-b border-line bg-surface-2/60 p-4 lg:border-b-0 lg:border-r lg:p-7">
             <p className="mb-5 hidden items-center gap-2 text-sm font-medium lg:flex">
               <Sparkles aria-hidden className="size-4 text-gold" /> AI Trip Planner <Badge tone="ai">Demo</Badge>
             </p>
-            <ol className="flex gap-1 overflow-x-auto no-scrollbar lg:flex-col lg:gap-1 lg:overflow-visible">
+            <ol className="relative flex gap-1 overflow-x-auto no-scrollbar lg:flex-col lg:gap-1 lg:overflow-visible">
               {STEPS.map((s, i) => {
                 const done = i < step;
                 const cur = i === step;
@@ -255,11 +236,6 @@ export function PlannerApp() {
               })}
             </ol>
 
-            <div className="mt-6 hidden rounded-md border border-line bg-surface p-4 text-sm lg:block">
-              <p className="mb-1 text-xs uppercase tracking-[0.16em] text-muted">Live estimate</p>
-              <p className="font-display text-3xl tabular">{money(live.perPersonPerDayUsd, prefs.currency)}</p>
-              <p className="text-muted">per person per day</p>
-            </div>
           </nav>
 
           {/* Step panel */}
@@ -299,7 +275,7 @@ export function PlannerApp() {
                     Step {step + 1} of {STEPS.length}
                   </p>
                   <h2 ref={heading} tabIndex={-1} className="mt-3 font-display text-4xl outline-none sm:text-5xl">
-                    {["Where would you like to go?", "How long are you staying?", "Who are you travelling with?", "What do you love?", "What is your estimated budget?", "What is your travel style?"][step]}
+                    {["Where would you like to go?", "How long are you staying?", "Who are you travelling with?", "What do you love?", "What is your travel style?"][step]}
                   </h2>
                   <div className="mt-8">{renderStep()}</div>
                 </motion.div>
@@ -337,7 +313,7 @@ export function PlannerApp() {
                 <button type="button" onClick={() => openSaved(p)} className="min-w-0 text-left">
                   <span className="block truncate font-medium">{p.headline}</span>
                   <span className="text-sm text-muted">
-                    {money(p.estimate.totalUsd, p.prefs.currency)} est. · {new Date(p.generatedAt).toLocaleDateString()}
+                    {new Date(p.generatedAt).toLocaleDateString()}
                   </span>
                 </button>
                 <button type="button" onClick={() => persist(saved.filter((s) => s.id !== p.id))} aria-label={`Delete saved plan: ${p.headline}`} className="grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-danger/10 hover:text-danger">
@@ -442,84 +418,6 @@ export function PlannerApp() {
               })}
             </div>
             {!valid && <p role="alert" className="mt-4 text-sm text-danger">Pick at least one interest so we can shape the days.</p>}
-          </div>
-        );
-      case 4:
-        return (
-          <div className="space-y-7">
-            <div className="flex flex-wrap gap-3">
-              <div className="flex min-w-0 flex-1 items-center rounded-full border border-line-strong bg-surface pl-5 transition-[border-color,box-shadow] focus-within:border-gold focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--gold)_18%,transparent)] sm:max-w-xs">
-                <span aria-hidden className="text-muted">
-                  {CURRENCY_SYMBOL[prefs.currency]}
-                </span>
-                <label htmlFor={`${uid}-bud`} className="sr-only">
-                  Budget amount
-                </label>
-                <input
-                  id={`${uid}-bud`}
-                  type="number"
-                  inputMode="numeric"
-                  min={0}
-                  step={50}
-                  value={prefs.budget || ""}
-                  onChange={(e) => set("budget", Math.max(0, Number(e.target.value)))}
-                  className="tabular min-h-14 w-full bg-transparent px-2 text-2xl outline-none"
-                />
-              </div>
-              <label htmlFor={`${uid}-cur`} className="sr-only">
-                Currency
-              </label>
-              <select
-                id={`${uid}-cur`}
-                value={prefs.currency}
-                onChange={(e) => {
-                  // site-wide: the render-time sync above converts the budget
-                  setSiteCurrency(e.target.value as Currency);
-                }}
-                className="min-h-14 cursor-pointer rounded-full border border-line-strong bg-surface px-5 outline-none focus:border-gold"
-              >
-                {CURRENCIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <Toggle
-              label="Budget applies to"
-              value={prefs.budgetMode}
-              onChange={(v) => set("budgetMode", v as TripPreferences["budgetMode"])}
-              options={[
-                { v: "per-person", l: "Per person" },
-                { v: "total", l: "Total trip" },
-              ]}
-            />
-            <div>
-              <p className="mb-2 text-sm font-medium">Quick range</p>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { l: "Lean", usd: 60 },
-                  { l: "Balanced", usd: 130 },
-                  { l: "Generous", usd: 250 },
-                  { l: "No limits", usd: 450 },
-                ].map((r) => {
-                  const perPerson = r.usd * prefs.days;
-                  const value = Math.round((prefs.budgetMode === "per-person" ? perPerson : perPerson * prefs.travelerCount) * FX[prefs.currency] / 10) * 10;
-                  return (
-                    <button key={r.l} type="button" onClick={() => set("budget", value)} className="min-h-10 rounded-full border border-line-strong px-4 text-sm transition-colors hover:border-gold">
-                      {r.l} · {CURRENCY_SYMBOL[prefs.currency]}
-                      {value.toLocaleString("en-US")}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <p aria-live="polite" className="flex gap-3 rounded-md bg-surface-2 p-4 text-sm text-muted">
-              <Wallet aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-              <span>
-                About <strong className="tabular text-fg">{money(live.perPersonPerDayUsd, prefs.currency)}</strong> per person per day. {live.advice}
-              </span>
-            </p>
           </div>
         );
       default:

@@ -5,7 +5,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export const metadata: Metadata = {
   title: "Experiences",
-  description: "Heritage, food, spiritual, photography, royal, sunrise, shopping and local-life experiences across India.",
+  description: "Sunrise, photography, shopping, local life, royal heritage stays and spiritual journeys across India.",
 };
 
 export default function ExperiencesPage() {

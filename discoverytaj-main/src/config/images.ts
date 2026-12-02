@@ -1,4 +1,4 @@
-export type ImageKey = "hero-taj-sunrise" | "taj-front" | "taj-reflection" | "taj-mehtab" | "agra-fort" | "agra-fort-moat" | "itimad" | "fatehpur" | "fatehpur-2" | "amber" | "amber-2" | "hawa-mahal" | "city-palace" | "city-palace-2" | "jantar-mantar" | "jaipur-bazaar" | "jaipur-street" | "qutub" | "india-gate" | "humayun" | "red-fort" | "chandni-chowk" | "jama-masjid" | "prem-mandir" | "banke-bihari" | "vishram-ghat" | "thali" | "thali-2" | "hero-taj-sunset" | "hero-red-fort" | "hero-humayun" | "hero-amber" | "hawa-mahal-hd" | "taj-hd" | "india-gate-hd" | "humayun-hd" | "red-fort-arcade" | "taj-side" | "itimad-hd" | "agra-fort-gate" | "amber-hd" | "city-palace-gate" | "why-local" | "why-flexible" | "why-planning" | "why-pricing" | "why-support" | "pangong" | "ladakh-monastery" | "khardung" | "udaipur" | "jodhpur" | "jaisalmer" | "pushkar" | "ranakpur" | "chittorgarh" | "dal-lake" | "bikaner" | "bundi" | "ranthambore" | "bharatpur" | "chambal" | "haridwar" | "rishikesh" | "khajuraho" | "orchha" | "varanasi" | "kanha" | "bandhavgarh" | "tadoba" | "kerala-backwaters" | "munnar" | "mysore" | "gir-lion" | "blackbuck" | "ahmedabad" | "gondal" | "abhaneri" | "nubra" | "manali-rohtang" | "mandawa" | "amritsar" | "mumbai" | "rann-wild-ass" | "periyar" | "ajmer" | "car-economy" | "car-luxury" | "car-suv" | "car-coach" | "car-tempo";
+export type ImageKey = "india-gate-night" | "hawa-mahal-night" | "hero-night-red-fort" | "hero-night-amber" | "hero-night-humayun" | "hero-taj-sunrise" | "taj-front" | "taj-reflection" | "taj-mehtab" | "agra-fort" | "agra-fort-moat" | "itimad" | "fatehpur" | "fatehpur-2" | "amber" | "amber-2" | "hawa-mahal" | "city-palace" | "city-palace-2" | "jantar-mantar" | "jaipur-bazaar" | "jaipur-street" | "qutub" | "india-gate" | "humayun" | "red-fort" | "chandni-chowk" | "jama-masjid" | "prem-mandir" | "banke-bihari" | "vishram-ghat" | "thali" | "thali-2" | "hero-taj-sunset" | "hero-red-fort" | "hero-humayun" | "hero-amber" | "hawa-mahal-hd" | "taj-hd" | "india-gate-hd" | "humayun-hd" | "red-fort-arcade" | "taj-side" | "itimad-hd" | "agra-fort-gate" | "amber-hd" | "city-palace-gate" | "why-local" | "why-flexible" | "why-planning" | "why-pricing" | "why-support" | "udaipur" | "jodhpur" | "jaisalmer" | "pushkar" | "ranakpur" | "chittorgarh" | "bikaner" | "bundi" | "ranthambore" | "bharatpur" | "chambal" | "haridwar" | "rishikesh" | "khajuraho" | "orchha" | "varanasi" | "kanha" | "bandhavgarh" | "tadoba" | "kerala-backwaters" | "munnar" | "mysore" | "gir-lion" | "blackbuck" | "ahmedabad" | "gondal" | "abhaneri" | "mandawa" | "amritsar" | "mumbai" | "rann-wild-ass" | "periyar" | "ajmer" | "car-economy" | "car-luxury" | "car-suv" | "car-coach" | "car-tempo";
 
 export interface ImageAsset {
   src: string;
@@ -269,6 +269,51 @@ export const images: Record<ImageKey, ImageAsset> = {
           "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Sunset.jpg"
       }
   },
+  "hero-night-red-fort": {
+      "src": "/images/hero-night-red-fort.webp",
+      "alt": "Lahori Gate of the Red Fort lit up at night",
+      "credit": {
+          "author": "Ronakshah1990",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lahori_Gate,_Red_Fort,_Delhi_-_Lit_up_at_night.jpg"
+      }
+  },
+  "india-gate-night": {
+      "src": "/images/india-gate-night.webp",
+      "alt": "India Gate floodlit at night in New Delhi",
+      "credit": {
+          "author": "Yash stealth",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:India_Gate_at_night_.JPG"
+      }
+  },
+  "hawa-mahal-night": {
+      "src": "/images/hawa-mahal-night.webp",
+      "alt": "Hawa Mahal in Jaipur lit orange against the night sky",
+      "credit": {
+          "author": "Rafatalam100",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_Jaipur_A_Night_View-1.jpg"
+      }
+  },
+  "hero-night-amber": {
+      "src": "/images/hero-night-amber.webp",
+      "alt": "Amber Fort glowing amber at night, mirrored in Maota Lake",
+      "credit": {
+          "author": "Devendracarpenter",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Amber_fort_in_night_and_reflection_of_it_in_water.jpg"
+      }
+  },
+  "hero-night-humayun": {
+      "src": "/images/hero-night-humayun.webp",
+      "alt": "Humayun's Tomb lit against the night sky",
+      "credit": {
+          "author": "Shagil Kannur",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Humayun%27s_Tomb_at_night_05.jpg"
+      }
+  },
   "hero-red-fort": {
       "src": "/images/hero-red-fort.webp",
       "alt": "Lahori Gate of the Red Fort at golden hour",
@@ -431,33 +476,6 @@ export const images: Record<ImageKey, ImageAsset> = {
           "page": "https://commons.wikimedia.org/wiki/File:Hotel_Central_-_Concierge.jpg"
       }
   },
-  "pangong": {
-    "src": "/images/pangong.webp",
-    "alt": "Pangong Tso lake in Ladakh",
-    "credit": {
-      "author": "KennyOMG",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Pangong_Tso_2.jpg"
-    }
-  },
-  "ladakh-monastery": {
-    "src": "/images/ladakh-monastery.webp",
-    "alt": "Thiksey Monastery on a hilltop in Ladakh",
-    "credit": {
-      "author": "Bernard Gagnon Canon EOS REBEL T4i",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Thiksey_Monastery,_Ladakh_14.jpg"
-    }
-  },
-  "khardung": {
-    "src": "/images/khardung.webp",
-    "alt": "Khardung La mountain pass in Ladakh",
-    "credit": {
-      "author": "Vyacheslav Argenberg",
-      "license": "CC BY 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Khardung_La_(mountain_pass),_Ladakh,_North_India.jpg"
-    }
-  },
   "udaipur": {
     "src": "/images/udaipur.webp",
     "alt": "City Palace above Lake Pichola in Udaipur",
@@ -510,15 +528,6 @@ export const images: Record<ImageKey, ImageAsset> = {
       "author": "Daniel VILLAFRUELA",
       "license": "CC BY-SA 3.0",
       "page": "https://commons.wikimedia.org/wiki/File:Chittorgarh-Vijay_Stambha-01-20131014.jpg"
-    }
-  },
-  "dal-lake": {
-    "src": "/images/dal-lake.webp",
-    "alt": "Shikaras on Dal Lake, Srinagar",
-    "credit": {
-      "author": "Fulvio Spada from Torino, Italy",
-      "license": "CC BY-SA 2.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Empty_shikara_on_Dal_Lake,_Srinagar,_India_2013-08-23_(flickr_9967093983).jpg"
     }
   },
   "bikaner": {
@@ -708,24 +717,6 @@ export const images: Record<ImageKey, ImageAsset> = {
       "author": "Gerd Eichmann",
       "license": "CC BY-SA 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Abhaneri-Chand_Baori-12-Stufenbrunnen-2018-gje.jpg"
-    }
-  },
-  "nubra": {
-    "src": "/images/nubra.webp",
-    "alt": "Hunder sand dunes in the Nubra Valley",
-    "credit": {
-      "author": "Pavithrah",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Maitreya_Buddha,_Diskit_Monastery,_Nubra_Valley,_Ladakh.jpg"
-    }
-  },
-  "manali-rohtang": {
-    "src": "/images/manali-rohtang.webp",
-    "alt": "Mountain road near Rohtang Pass",
-    "credit": {
-      "author": "TulikaPriyadarshini",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Solang_valley_in_manali.jpg"
     }
   },
   "mandawa": {

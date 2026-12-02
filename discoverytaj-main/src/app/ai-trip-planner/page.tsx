@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { Skeleton, Section, SectionHeading } from "@/components/common/primitives";
 import { Reveal } from "@/components/common/Reveal";
 import { PlannerApp } from "@/components/ai/PlannerApp";
-import { BudgetOptimizer } from "@/components/ai/BudgetOptimizer";
 import { TravelMatch } from "@/components/ai/TravelMatch";
 
 export const metadata: Metadata = {
@@ -18,7 +17,7 @@ export default function PlannerPage() {
       <PageHeader
         eyebrow="AI Trip Planner · Demo"
         title={<>Design your journey, <span className="italic text-gradient">in minutes</span></>}
-        lead="Tell us where, how long, who with and what you love. We will sketch a day-by-day plan with costs. Results are demo recommendations produced by simple rules on structured data, not by a live AI model."
+        lead="Tell us where, how long, who with and what you love. We will sketch a day-by-day plan. Our team then sends a personal quote. Results are demo recommendations produced by simple rules on structured data, not by a live AI model."
         crumbs={[{ label: "Home", href: "/" }, { label: "AI Trip Planner" }]}
       />
 
@@ -27,17 +26,6 @@ export default function PlannerPage() {
           <PlannerApp />
         </Suspense>
       </div>
-
-      <Section tone="raised" id="budget-optimizer">
-        <div className="container-x">
-          <Reveal>
-            <SectionHeading eyebrow="AI Budget Optimizer · Demo" title={<>See where every <span className="italic text-gold">dollar</span> goes</>} lead="Change anything and the allocation recalculates instantly." className="mb-12" />
-          </Reveal>
-          <Reveal>
-            <BudgetOptimizer />
-          </Reveal>
-        </div>
-      </Section>
 
       <Section id="travel-match">
         <div className="container-x">

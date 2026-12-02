@@ -8,7 +8,7 @@ import Link from "@/components/common/Link";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photographs of the Taj Mahal, Delhi, Jaipur, Rajasthan, Ladakh and the wildlife parks we travel to.",
+  description: "Photographs of the Taj Mahal, Delhi, Jaipur, Rajasthan and the wildlife parks we travel to.",
 };
 
 // Skip the illustration-style and utility images; keep real places.

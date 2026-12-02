@@ -10,7 +10,6 @@ import { lockScroll, unlockScroll } from "@/lib/scroll";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/common/Logo";
 import { buttonClass } from "@/components/common/Button";
-import { CurrencySwitcher } from "@/components/common/CurrencySwitcher";
 
 const links = [
   { label: "Home", href: "/" },
@@ -127,12 +126,11 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
               </div>
             </div>
 
-            <CurrencySwitcher variant="grid" className="mt-8" />
 
             <div className="mt-auto pt-10 text-sm text-muted">
               <p>{site.email}</p>
-              <p>{site.phone}</p>
-              <p>{site.alternatePhone}</p>
+              <p><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></p>
+              <p><a href={`tel:${site.alternatePhone.replace(/\s/g, "")}`}>{site.alternatePhone}</a></p>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                 {footerLinks.company.slice(2).map((l) => (
                   <li key={l.href}>

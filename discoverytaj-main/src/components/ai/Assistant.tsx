@@ -199,7 +199,7 @@ export function Assistant() {
               className="group relative flex h-12 w-12 items-center justify-center gap-2.5 rounded-full bg-gold sm:h-14 sm:w-auto sm:justify-start sm:pl-4 sm:pr-5 text-[0.95rem] font-semibold text-gold-fg shadow-[0_10px_30px_-8px_color-mix(in_oklab,var(--gold)_75%,transparent)] transition-[filter,transform] hover:brightness-110 active:scale-95"
             >
               <span aria-hidden className="absolute inset-0 -z-10 rounded-full bg-gold opacity-40 motion-safe:animate-ping [animation-duration:2.6s]" />
-              <MessageCircle aria-hidden className="size-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
+              <MessageCircle aria-hidden className="size-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-[1.03]" />
               <span className="hidden sm:inline">Ask AI</span>
             </button>
           </motion.div>

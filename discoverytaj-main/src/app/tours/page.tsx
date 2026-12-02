@@ -13,7 +13,7 @@ export default function ToursPage() {
       <PageHeader
         eyebrow="Tours"
         title={<>Find the journey that <span className="italic text-gold">fits you</span></>}
-        lead="Filter by destination, duration, style and price. Every tour is private and can be customised."
+        lead="Filter by destination, duration and style. Every tour is private and can be customised."
         crumbs={[{ label: "Home", href: "/" }, { label: "Tours" }]}
       />
       <div className="container-x py-12 sm:py-16">

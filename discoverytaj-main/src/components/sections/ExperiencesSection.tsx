@@ -11,7 +11,7 @@ export function ExperiencesSection({ heading = true }: { heading?: boolean }) {
             <SectionHeading
               eyebrow="Experiences"
               title={<>Experience India <span className="italic text-gold">Beyond</span> the Ordinary</>}
-              lead="Eight ways in. Choose a theme and we will show you the journeys that lean into it."
+              lead="Six ways in. Choose a theme and we will show you the journeys that lean into it."
               className="mb-14"
             />
           </Reveal>

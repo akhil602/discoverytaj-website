@@ -44,17 +44,20 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-4 border-t border-line pt-8 text-sm text-muted sm:grid-cols-3">
+        <div className="mt-14 grid gap-4 border-t border-line pt-8 text-sm text-muted sm:grid-cols-2 lg:grid-cols-3">
           <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 transition-colors hover:text-fg">
             <Mail aria-hidden className="size-4 text-gold" /> {site.email}
           </a>
           <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-3 transition-colors hover:text-fg">
             <Phone aria-hidden className="size-4 text-gold" /> {site.phone}
           </a>
+          <a href={`tel:${site.alternatePhone.replace(/\s/g, "")}`} className="inline-flex items-center gap-3 transition-colors hover:text-fg">
+            <Phone aria-hidden className="size-4 text-gold" /> {site.alternatePhone}
+          </a>
           <p className="inline-flex items-center gap-3">
             <MapPin aria-hidden className="size-4 text-gold" /> {site.address}
           </p>
-          <a href={site.tripadvisor} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 transition-colors hover:text-fg sm:col-span-3">
+          <a href={site.tripadvisor} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 transition-colors hover:text-fg sm:col-span-2 lg:col-span-3">
             Review us on <TripAdvisorLogo className="text-fg" markClassName="size-6" />
           </a>
         </div>
