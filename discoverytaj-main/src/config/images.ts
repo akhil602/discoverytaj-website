@@ -793,11 +793,11 @@ export const images: Record<ImageKey, ImageAsset> = {
   },
   "car-suv": {
     "src": "/images/car-suv.webp",
-    "alt": "SUV / MUV car",
+    "alt": "White Toyota Innova Crysta, the premium SUV used for family tours",
     "credit": {
-      "author": "Ethan Llamas",
+      "author": "Premnath Kudva",
       "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Zenix_2.0_v.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_front_right.jpg"
     }
   },
   "car-coach": {

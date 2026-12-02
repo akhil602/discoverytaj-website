@@ -35,7 +35,7 @@ export function FinalCTA() {
             <h2 id="cta-title" className="font-display text-display mx-auto max-w-4xl">
               Your India Story <span className="italic text-gradient">Starts Here.</span>
             </h2>
-            <p className="mx-auto mt-6 max-w-[48ch] text-lg text-muted sm:text-xl">Tell us what you&apos;re dreaming about. We&apos;ll help turn it into a journey.</p>
+            <p className="mx-auto mt-6 max-w-[48ch] text-lg text-muted sm:text-xl">Tell us what you are dreaming of. We will turn it into a journey you will talk about for years.</p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Magnetic>
                 <ButtonLink href="/ai-trip-planner/" size="lg">

@@ -22,16 +22,16 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 const STEPS = [
-  { title: "Tell us what you need", text: "Dates, city and group size. That is all we ask to begin." },
-  { title: "Receive your quote", text: "A real person replies with a clear, personal quotation." },
-  { title: "We take care of it", text: "Vehicles, rooms, guides and escorts arranged by one team." },
+  { title: "Tell us your plan", text: "Dates, city and group size. That is all we need to begin." },
+  { title: "Get a personal quote", text: "A real person replies with a clear quotation, never an automated list." },
+  { title: "Relax, we arrange it", text: "Vehicles, rooms, guides and escorts, all arranged by one team." },
 ];
 
 /** Plain facts from the published About copy. */
 const PROMISES = [
-  { icon: MapPin, title: "Based in Agra", text: "Head office in Agra, with associate offices in Khajuraho, Varanasi and Rajasthan." },
+  { icon: MapPin, title: "Rooted in Agra", text: "Our head office sits in the shadow of the Taj, with associate offices in Khajuraho, Varanasi and Rajasthan." },
   { icon: UsersRound, title: "Made for every traveller", text: "Individuals, families, groups and corporate clients, all looked after by the same expert team." },
-  { icon: Handshake, title: "One team, one quote", text: "Ask once. Transport, stays and guides are planned together, so nothing is left to chance." },
+  { icon: Handshake, title: "Ask once, get everything", text: "Transport, stays and guides are planned together, so nothing is left to chance." },
 ];
 
 const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
@@ -41,8 +41,8 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Our services"
-        title={<>Everything around your <span className="italic text-gold">journey</span></>}
-        lead="Transport, hotels, guides and escorts, arranged by the same team that plans your tour. Choose a service below, or ask for all of them in one quote."
+        title={<>Everything your <span className="italic text-gold">journey</span> needs</>}
+        lead="Chauffeurs, hotels, guides and escorts, arranged by the same team that plans your tour. Pick one service, or ask for all of them in a single quote."
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 
@@ -51,7 +51,7 @@ export default function ServicesPage() {
         <div className="container-x">
           <Reveal>
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-gold">What we arrange</p>
-            <h2 className="mt-3 max-w-[22ch] font-display text-h2 leading-[1.05]">Five services, one point of contact</h2>
+            <h2 className="mt-3 max-w-[22ch] font-display text-h2 leading-[1.05]">Five services. One team. One quote.</h2>
           </Reveal>
 
           <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -95,8 +95,8 @@ export default function ServicesPage() {
               <div className="flex h-full flex-col justify-between rounded-xl border border-dashed border-gold/50 bg-gold/5 p-7">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold">Not sure yet?</p>
-                  <h3 className="mt-3 font-display text-3xl leading-tight">Tell us your plan and we will suggest the rest</h3>
-                  <p className="mt-3 text-muted">Share your dates, cities and group size. We reply with a personal quotation covering whatever you need.</p>
+                  <h3 className="mt-3 font-display text-3xl leading-tight">Share the dream. We will shape the rest.</h3>
+                  <p className="mt-3 text-muted">Send your dates, cities and group size. We reply with a personal quotation for exactly what you need.</p>
                 </div>
                 <ButtonLink href="/contact/" className="mt-7 self-start">
                   Request a quote
@@ -112,7 +112,7 @@ export default function ServicesPage() {
         <div className="container-x">
           <Reveal>
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-gold">Why book with us</p>
-            <h2 className="mt-3 max-w-[24ch] font-display text-h2 leading-[1.05]">One team behind every vehicle, room and guide</h2>
+            <h2 className="mt-3 max-w-[24ch] font-display text-h2 leading-[1.05]">One team behind every vehicle, room and guide, so nothing falls between the cracks</h2>
           </Reveal>
           <ul className="mt-10 grid gap-8 md:grid-cols-3">
             {PROMISES.map((p) => (

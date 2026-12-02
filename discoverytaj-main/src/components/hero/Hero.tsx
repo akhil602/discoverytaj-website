@@ -19,13 +19,13 @@ const DAY_SLIDES: Slide[] = [
   { key: "hero-taj-sunset", place: "Taj Mahal, Agra", focal: "50% 50%" },
   { key: "hero-red-fort", place: "Red Fort, Delhi", focal: "50% 40%" },
   { key: "hero-amber", place: "Amber Fort, Jaipur", focal: "50% 55%" },
-  { key: "hero-humayun", place: "Humayun's Tomb, Delhi", focal: "50% 45%" },
+  { key: "prem-mandir", place: "Prem Mandir, Vrindavan", focal: "50% 50%" },
 ];
 /** Night set: floodlit and blue-hour photographs only. */
 const NIGHT_SLIDES: Slide[] = [
   { key: "hero-taj-sunrise", place: "Taj Mahal, Agra", focal: "50% 55%" },
   { key: "hero-night-amber", place: "Amber Fort, Jaipur", focal: "50% 40%" },
-  { key: "hero-night-humayun", place: "Humayun's Tomb, Delhi", focal: "50% 40%" },
+  { key: "prem-mandir", place: "Prem Mandir, Vrindavan", focal: "50% 50%" },
   { key: "hero-night-red-fort", place: "Red Fort, Delhi", focal: "50% 35%" },
 ];
 const SLIDE_MS = 7000;
