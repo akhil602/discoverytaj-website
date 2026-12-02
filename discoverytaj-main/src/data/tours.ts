@@ -2,6 +2,7 @@ import type { Tour } from "./types";
 import { sourceTours as rawSourceTours } from "./sourceTours";
 import { coreTours } from "./coreTours";
 import { withTaxonomy } from "./tourTaxonomy";
+import { itineraryFills } from "./itineraryFills";
 
 const STD_INCLUDED = [
   "Private air-conditioned vehicle with driver",
@@ -377,7 +378,7 @@ const sourceTours: Tour[] = rawSourceTours
   .map((t) => ({ ...t, priceFrom: undefined, ...copyOverrides[t.slug] }));
 
 /** Canonical catalogue: the client's core tours first, then tours published on discoverytaj.com, then the sample tours. One record per tour. */
-export const tours: Tour[] = [...coreTours, ...sourceTours, ...sampleTours].map(withTaxonomy);
+export const tours: Tour[] = [...coreTours, ...sourceTours, ...sampleTours].map((t) => (itineraryFills[t.slug] ? { ...t, itinerary: itineraryFills[t.slug] } : t)).map(withTaxonomy);
 
 export const featuredTours = tours.filter((t) => t.featured);
 

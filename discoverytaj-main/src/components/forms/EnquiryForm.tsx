@@ -18,7 +18,6 @@ interface Values {
   tour: string;
   travelers: string;
   date: string;
-  message: string;
 }
 type Errors = Partial<Record<keyof Values, string>>;
 
@@ -39,7 +38,6 @@ function validate(v: Values): Errors {
   const n = Number(v.travelers);
   if (!Number.isInteger(n) || n < 1 || n > 50) e.travelers = "Enter a whole number between 1 and 50.";
   if (v.date && v.date < today()) e.date = "Pick a date that is today or later.";
-  if (v.message.length > 1500) e.message = "Please keep your message under 1,500 characters.";
   return e;
 }
 
@@ -58,6 +56,9 @@ export function EnquiryForm() {
     return params.get("intent") === "custom" ? CUSTOM : "";
   })();
 
+  // No message field: the AI Trip Planner hands its plan over through the address, and it is sent with the enquiry.
+  const planNote = params.get("days") ? `I'd like a ${params.get("days")}-day journey. Details from the AI Trip Planner:\n${params.get("summary")?.slice(0, 400) ?? ""}` : undefined;
+
   const [v, setV] = useState<Values>({
     name: "",
     email: "",
@@ -65,7 +66,6 @@ export function EnquiryForm() {
     tour: initialTour,
     travelers: String(Math.min(50, Math.max(1, Number(params.get("travelers")) || 2))),
     date: "",
-    message: params.get("days") ? `I'd like a ${params.get("days")}-day journey. Details from the AI Trip Planner demo:\n${params.get("summary")?.slice(0, 400) ?? ""}\n` : "",
   });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Values, boolean>>>({});
@@ -86,7 +86,7 @@ export function EnquiryForm() {
     setResult(null);
     const errs = validate(v);
     setErrors(errs);
-    setTouched({ name: true, email: true, phone: true, tour: true, travelers: true, date: true, message: true });
+    setTouched({ name: true, email: true, phone: true, tour: true, travelers: true, date: true });
     if (Object.keys(errs).length) {
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
@@ -99,7 +99,7 @@ export function EnquiryForm() {
       tour: v.tour,
       travelers: Number(v.travelers),
       date: v.date || undefined,
-      message: v.message.trim() || undefined,
+      message: planNote,
     });
     setResult(res);
     setBusy(false);
@@ -119,7 +119,7 @@ export function EnquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Enquiry form" className="space-y-5">
+    <form onSubmit={onSubmit} noValidate aria-label="Enquiry form" className="space-y-4">
       <AnimatePresence>
         {errorList.length > 0 && Object.keys(touched).length > 0 && (
           <motion.div
@@ -147,7 +147,7 @@ export function EnquiryForm() {
         )}
       </AnimatePresence>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field id={`${uid}-name`} label="Full name" required error={showErr("name")}>
           <input id={`${uid}-name`} autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} onBlur={() => blur("name")} {...aria(`${uid}-name`, showErr("name"))} className={inputCls(!!showErr("name"))} />
         </Field>
@@ -185,10 +185,6 @@ export function EnquiryForm() {
         </Field>
       </div>
 
-      <Field id={`${uid}-message`} label="Message (optional)" error={showErr("message")}>
-        <textarea id={`${uid}-message`} rows={3} value={v.message} onChange={(e) => set("message", e.target.value)} onBlur={() => blur("message")} {...aria(`${uid}-message`, showErr("message"), true)} className={cn(inputCls(!!showErr("message")), "min-h-24 resize-y py-3")} placeholder="Dates, interests, anything we should know" />
-      </Field>
-
       <AnimatePresence>
         {result && !result.ok && (
           <motion.div role="status" initial={{ opacity: 0, y: reduce ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-lg border border-gold/40 bg-gold/10 p-5">
@@ -225,7 +221,7 @@ function aria(id: string, error?: string, hasHint = false) {
 
 const inputCls = (bad: boolean) =>
   cn(
-    "min-h-12 w-full rounded-md border bg-surface px-4 text-base outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted/70 focus:border-gold focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--gold)_18%,transparent)] sm:text-[0.95rem]",
+    "min-h-11 w-full rounded-md border bg-surface px-4 text-base outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted/70 focus:border-gold focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--gold)_18%,transparent)] sm:text-[0.95rem]",
     bad ? "border-danger" : "border-line-strong",
   );
 

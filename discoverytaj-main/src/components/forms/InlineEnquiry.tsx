@@ -37,7 +37,7 @@ function F({ id, label, children, e }: { id: string; label: string; children: Re
  */
 export function InlineEnquiry({ subject, kind = "tour", className }: { subject: string; kind?: Kind; className?: string }) {
   const uid = useId();
-  const [v, setV] = useState({ name: "", email: "", phone: "", adults: "2", date: "", message: "" });
+  const [v, setV] = useState({ name: "", email: "", phone: "", adults: "2", date: "" });
   const [err, setErr] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -62,7 +62,6 @@ export function InlineEnquiry({ subject, kind = "tour", className }: { subject: 
         tour: subject,
         travelers: a,
         date: v.date || undefined,
-        message: v.message.trim() || undefined,
       }),
     );
     setBusy(false);
@@ -97,10 +96,6 @@ export function InlineEnquiry({ subject, kind = "tour", className }: { subject: 
       <F id={`${uid}-date`} label={kind === "hotel" ? "Check-in date" : kind === "car" ? "Start date" : "Tour start date"} e={err.date}>
         <DatePicker id={`${uid}-date`} value={v.date} onChange={(d) => set("date", d)} min={today()} invalid={!!err.date} />
       </F>
-      <F id={`${uid}-message`} label="Message (optional)">
-        <textarea id={`${uid}-message`} rows={2} maxLength={1500} value={v.message} onChange={(e) => set("message", e.target.value)} className={cn(field, "resize-y border-line-strong py-3")} />
-      </F>
-
       {result && !result.ok && (
         <div role="status" className="rounded-lg border border-gold/40 bg-gold/10 p-3.5 text-sm">
           <p className="flex items-start gap-2">
