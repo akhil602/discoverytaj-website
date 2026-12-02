@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const rows = [
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+    { icon: Mail, label: "Second email", value: site.alternateEmail, href: `mailto:${site.alternateEmail}` },
     { icon: Phone, label: "Phone / WhatsApp", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     { icon: Phone, label: "Second phone", value: site.alternatePhone, href: `tel:${site.alternatePhone.replace(/\s/g, "")}` },
     { icon: MapPin, label: "Registered office", value: site.address, href: site.mapUrl, external: true },

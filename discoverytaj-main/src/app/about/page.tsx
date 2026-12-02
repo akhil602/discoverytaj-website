@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Compass, Handshake, Users } from "lucide-react";
 import { AboutHero } from "@/components/about/AboutHero";
 import { RouteMap } from "@/components/about/RouteMap";
@@ -37,11 +37,10 @@ export default function AboutPage() {
   return (
     <>
       <AboutHero />
+      <MeetHarry />
       <RouteMap />
       <DifferenceSwitcher />
       <SignatureSelector moods={moods} />
-
-      <MeetHarry />
 
       <Section tone="raised">
         <div className="container-x grid gap-6 md:grid-cols-2">
@@ -50,7 +49,7 @@ export default function AboutPage() {
               <Compass aria-hidden className="size-8 text-gold" />
               <h2 className="mt-6 font-display text-4xl">What We Specialize In</h2>
               <div className="mt-5 space-y-4 text-muted">
-                <p>We specialize in Same Day Agra Tours, Golden Triangle Tours, Rajasthan Tours and Wildlife Adventure Tours.</p>
+                <p>Four journeys we know by heart: Same Day Agra Tours, Golden Triangle Tours, Rajasthan Tours and Wildlife Adventure Tours. Each one is designed by people who have walked it many times.</p>
               </div>
             </SpotlightCard>
           </Reveal>
@@ -59,7 +58,7 @@ export default function AboutPage() {
               <Handshake aria-hidden className="size-8 text-gold" />
               <h2 className="mt-6 font-display text-4xl">Ground Handling in Agra</h2>
               <div className="mt-5 space-y-4 text-muted">
-                <p>We also provide ground handling services in Agra to a few selected Indian travel companies, several of which have won many tourism awards.</p>
+                <p>Other travel companies trust us with their guests too. We provide ground handling in Agra for a few selected Indian travel companies, several of which have won many tourism awards.</p>
               </div>
             </SpotlightCard>
           </Reveal>
@@ -72,7 +71,7 @@ export default function AboutPage() {
             <Users aria-hidden className="mx-auto size-8 text-gold" />
             <h2 className="mt-6 font-display text-h2">Our Strength</h2>
             <div className="mt-6 space-y-5 text-lg text-muted">
-              <p>Our strength is our team of travel experts and our wide network of Indian tour operators and travel agents, who are committed to giving their best for the Indian tourism industry.</p>
+              <p>Our strength is people: a team of travel experts, backed by a wide network of Indian tour operators and travel agents who give their best to Indian tourism. When you travel with us, all of them are working for your journey.</p>
             </div>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ButtonLink href="/contact/" size="lg">

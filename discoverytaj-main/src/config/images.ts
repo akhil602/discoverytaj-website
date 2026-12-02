@@ -181,11 +181,11 @@ export const images: Record<ImageKey, ImageAsset> = {
   },
   "humayun": {
     "src": "/images/humayun.webp",
-    "alt": "Humayun's Tomb in Delhi",
+    "alt": "Humayun's Tomb in Delhi, its red sandstone arches and white dome under a clear sky",
     "credit": {
-      "author": "Komal Sambhudas",
-      "license": "CC0",
-      "page": "https://commons.wikimedia.org/wiki/File:Humayun's_Tomb-Delhi_front_view.jpg"
+      "author": "Flicka",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Delhi_Humayun-Mausoleum.jpg"
     }
   },
   "red-fort": {
@@ -208,11 +208,11 @@ export const images: Record<ImageKey, ImageAsset> = {
   },
   "jama-masjid": {
     "src": "/images/jama-masjid.webp",
-    "alt": "Jama Masjid courtyard in Old Delhi",
+    "alt": "Jama Masjid in Old Delhi: its great arched facade, domes and minarets",
     "credit": {
-      "author": "Jakub Hałun",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:20191203_Jama_Masjid%2C_Delhi_0707_6468_DxO.jpg"
+      "author": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi,_main_facade.jpg"
     }
   },
   "prem-mandir": {
@@ -793,11 +793,11 @@ export const images: Record<ImageKey, ImageAsset> = {
   },
   "car-suv": {
     "src": "/images/car-suv.webp",
-    "alt": "SUV / MUV car",
+    "alt": "White Toyota Innova Crysta, the premium SUV used for family tours",
     "credit": {
-      "author": "Ethan Llamas",
+      "author": "Premnath Kudva",
       "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Zenix_2.0_v.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_front_right.jpg"
     }
   },
   "car-coach": {
