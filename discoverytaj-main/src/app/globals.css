@@ -366,3 +366,8 @@ p { text-wrap: pretty; }
 /* Brand logo: cream-text variant on dark theme, original navy-text variant on light theme. */
 .logo-on-dark { display: var(--logo-on-dark, block); }
 .logo-on-light { display: var(--logo-on-light, none); }
+
+@keyframes harry-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

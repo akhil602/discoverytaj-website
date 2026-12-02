@@ -4,53 +4,42 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/config/site";
-import { SafeImage } from "@/components/common/SafeImage";
+import { TajIllustration } from "@/components/about/TajIllustration";
 import { buttonClass } from "@/components/common/Button";
 import { cn } from "@/lib/cn";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const C = 100; // centre of the 200 x 200 motif
 const ORIGIN = { transformOrigin: `${C}px ${C}px` };
-const petals = Array.from({ length: 8 }, (_, i) => i * 45);
-const star = Array.from({ length: 16 }, (_, i) => {
-  const r = i % 2 === 0 ? 94 : 72;
-  const a = (Math.PI * 2 * i) / 16 - Math.PI / 2;
-  return `${(C + r * Math.cos(a)).toFixed(2)},${(C + r * Math.sin(a)).toFixed(2)}`;
-}).join(" ");
-
 const LINE_ONE = ["Born", "in", "the", "shadow"];
 const LINE_TWO = ["of", "the"];
 
-/** Pietra dura inspired inlay. Lines draw themselves in, then two rings turn in opposite directions with a small gold star orbiting. */
+/** Two overlapping squares make an eight-pointed star; each is centred on the motif so the picture stays symmetrical. */
+const SQUARE = "M30 30 H170 V170 H30 Z";
+const DIAMOND = "M100 1 L199 100 L100 199 L1 100 Z";
+
+/** Inlay-inspired frame around the illustration. The lines draw themselves in, then a dotted ring turns slowly with a small gold star orbiting. */
 function InlayMotif({ reduce }: { reduce: boolean }) {
-  const draw = (delay: number, duration = 1.8) =>
-    reduce
-      ? {}
-      : { initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1, opacity: 1 }, transition: { duration, delay, ease: EASE } };
-  const spin = (seconds: number, dir: 1 | -1) =>
-    reduce ? {} : { animate: { rotate: 360 * dir }, transition: { duration: seconds, ease: "linear" as const, repeat: Infinity } };
+  const draw = (delay: number, duration = 2) =>
+    reduce ? {} : { initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1, opacity: 1 }, transition: { duration, delay, ease: EASE } };
+  const spin = (seconds: number) =>
+    reduce ? {} : { animate: { rotate: 360 }, transition: { duration: seconds, ease: "linear" as const, repeat: Infinity } };
 
   return (
     <svg viewBox="0 0 200 200" fill="none" stroke="var(--gold)" strokeWidth="0.8" className="size-full" aria-hidden>
-      <motion.g style={ORIGIN} {...spin(140, -1)}>
-        <motion.polygon points={star} strokeLinejoin="round" {...draw(0.3, 2.2)} />
-      </motion.g>
-      <motion.g style={ORIGIN} {...spin(90, 1)}>
+      <g>
+        <motion.path d={SQUARE} strokeLinejoin="round" {...draw(0.2, 2.4)} />
+        <motion.path d={DIAMOND} strokeLinejoin="round" {...draw(0.5, 2.4)} />
+      </g>
+      <motion.g style={ORIGIN} {...spin(100)}>
         <motion.circle cx={C} cy={C} r="98" strokeDasharray="1.5 4.5" {...draw(0.1, 2.4)} />
       </motion.g>
-      {petals.map((deg, i) => (
-        <g key={deg} transform={`rotate(${deg} ${C} ${C})`}>
-          <motion.ellipse cx={C} cy={C - 52} rx="14" ry="30" strokeOpacity={0.55} {...draw(0.8 + i * 0.1)} />
-        </g>
-      ))}
-      {/* orbiting star */}
-      <motion.g style={ORIGIN} {...spin(26, 1)}>
+      <motion.g style={ORIGIN} {...spin(28)}>
         <circle cx={C} cy={C - 98} r="2.6" fill="var(--gold)" stroke="none" />
       </motion.g>
     </svg>
   );
 }
-
 function Chip({ label, className, delay, reduce }: { label: string; className: string; delay: number; reduce: boolean }) {
   return (
     <motion.div
@@ -74,7 +63,6 @@ export function AboutHero() {
   const reduce = !!useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "12%"]);
   const archY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -40]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 50]);
 
@@ -148,15 +136,8 @@ export function AboutHero() {
             className="absolute inset-x-[22%] bottom-[8%] top-[12%] overflow-hidden rounded-t-[999px] rounded-b-2xl border border-gold/50 shadow-e3"
             {...(reduce ? {} : { initial: { clipPath: "inset(100% 0% 0% 0%)" }, animate: { clipPath: "inset(0% 0% 0% 0%)" }, transition: { duration: 1.3, delay: 0.5, ease: EASE } })}
           >
-            <motion.div className="absolute -inset-y-[8%] inset-x-0" style={{ y: photoY }}>
-              <motion.div
-                className="size-full"
-                {...(reduce ? {} : { initial: { scale: 1.3 }, animate: { scale: 1.05 }, transition: { duration: 2.4, delay: 0.5, ease: EASE } })}
-              >
-                <SafeImage name="taj-hd" focal="50% 40%" priority sizes="(min-width: 1024px) 24vw, 70vw" alt="The Taj Mahal in morning light" />
-              </motion.div>
-            </motion.div>
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            <TajIllustration />
+            
           </motion.div>
 
           <Chip label="Agra" delay={0} reduce={reduce} className="left-[2%] top-[34%]" />
