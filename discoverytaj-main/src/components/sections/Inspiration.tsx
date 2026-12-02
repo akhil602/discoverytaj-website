@@ -18,7 +18,7 @@ export function Inspiration() {
           <StaggerItem className="lg:col-span-7">
             <Link href={`/journal/${lead.slug}/`} className="group block">
               <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line">
-                <SafeImage name={lead.image} alt="" sizes="(min-width: 1024px) 58vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.05]" />
+                <SafeImage name={lead.image} alt="" sizes="(min-width: 1024px) 58vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.03]" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               </div>
               <p className="mt-6 text-xs uppercase tracking-[0.2em] text-gold">
@@ -38,7 +38,7 @@ export function Inspiration() {
                   <StaggerItem>
                     <Link href={`/journal/${a.slug}/`} className="group flex items-center gap-5 py-5">
                       <div className="relative size-24 shrink-0 overflow-hidden rounded-md sm:size-28">
-                        <SafeImage name={a.image} alt="" sizes="112px" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-110" />
+                        <SafeImage name={a.image} alt="" sizes="112px" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.03]" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-xs uppercase tracking-[0.18em] text-muted">

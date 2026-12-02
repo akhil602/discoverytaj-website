@@ -182,7 +182,7 @@ export function SiteHeader() {
           <div className="flex shrink-0 items-center gap-2">
             <div className="hidden items-center gap-3 whitespace-nowrap xl:flex">
               <Link href="/ai-trip-planner/" className="group/ai inline-flex min-h-11 items-center gap-2 px-2 text-[0.9rem] font-medium tracking-wide transition-colors hover:text-gold">
-                <Sparkles aria-hidden className="size-4 text-gold transition-transform duration-500 group-hover/ai:rotate-12 group-hover/ai:scale-110" />
+                <Sparkles aria-hidden className="size-4 text-gold transition-transform duration-500 group-hover/ai:rotate-12 group-hover/ai:scale-[1.03]" />
                 AI Trip Planner
               </Link>
               <Link href="/contact/?intent=book" className={buttonClass("primary", "sm")}>

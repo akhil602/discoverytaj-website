@@ -61,7 +61,7 @@ export function SignatureSelector({ moods }: { moods: Mood[] }) {
                 className="group/card relative overflow-hidden rounded-lg border border-line bg-surface shadow-e1 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-gold/50 focus-within:border-gold/50"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <SafeImage name={t.image} alt="" sizes="(min-width: 768px) 30vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.05]" />
+                  <SafeImage name={t.image} alt="" sizes="(min-width: 768px) 30vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.03]" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-xs text-white">
                     <Clock aria-hidden className="size-3.5" /> {t.duration}

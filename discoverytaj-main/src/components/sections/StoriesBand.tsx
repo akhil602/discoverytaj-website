@@ -23,7 +23,7 @@ export function StoriesBand() {
 
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {tripadvisorReviews.map((r) => (
-              <li key={r.href} className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-e2">
+              <li key={r.href} className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-e2 transition-[transform,box-shadow] duration-300 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-0.5 hover:shadow-e3">
                 <div className="relative aspect-[16/10]">
                   <SafeImage name={r.image} alt="" sizes="(min-width: 768px) 30vw, 90vw" />
                   <p className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur-sm">{r.tour}</p>

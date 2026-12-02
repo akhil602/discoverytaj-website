@@ -13,7 +13,7 @@ export function ExperienceBento() {
             href={`/tours/?interest=${e.interest}`}
             className="group relative flex h-full min-h-[26rem] overflow-hidden rounded-lg border border-line bg-surface shadow-e1 transition-[transform,box-shadow,border-color] duration-500 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-1 hover:border-gold/50 hover:shadow-e2"
           >
-            <SafeImage name={e.image} alt="" sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.06]" />
+            <SafeImage name={e.image} alt="" sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.03]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/5" />
             <div className="relative mt-auto w-full p-6 text-white">
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">{e.title}</p>

@@ -60,7 +60,7 @@ export function DiagonalCollage({ photos, slant = 16, gap = 1.1, sizes, priority
                 focal={p.focal}
                 sizes={scaleSizes(sizes, Math.min(1, (hi - lo) / 100 + 0.05))}
                 priority={priority && first}
-                className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/collage:scale-[1.07]"
+                className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/collage:scale-[1.03]"
               />
             </div>
           </div>

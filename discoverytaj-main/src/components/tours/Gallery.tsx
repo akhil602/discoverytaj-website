@@ -65,7 +65,7 @@ export function Gallery({ keys, title = "Gallery" }: { keys: ImageKey[]; title?:
               aria-label={`Open photo: ${img(k).alt}`}
               className="group relative block size-full"
             >
-              <SafeImage name={k} alt="" sizes="(min-width: 640px) 25vw, 50vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.07]" />
+              <SafeImage name={k} alt="" sizes="(min-width: 640px) 25vw, 50vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.03]" />
               <span aria-hidden className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/25" />
               <span aria-hidden className="absolute bottom-3 right-3 grid size-9 place-items-center rounded-full bg-black/50 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                 <Expand className="size-4" />

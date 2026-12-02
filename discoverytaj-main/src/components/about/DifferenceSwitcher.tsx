@@ -72,7 +72,7 @@ export function DifferenceSwitcher() {
                 transition={{ duration: 0.5, delay: reduce ? 0 : i * 0.07 }}
                 className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-xl border border-gold/50 shadow-e3"
               >
-                <SafeImage name={p.image} alt="" sizes="(min-width: 1024px) 24vw, 90vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.05]" />
+                <SafeImage name={p.image} alt="" sizes="(min-width: 1024px) 24vw, 90vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.03]" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/10" />
                 <div className="relative p-6 text-white">
                   <span className="grid size-10 place-items-center rounded-full border border-gold/60 bg-black/30 text-gold backdrop-blur-sm">

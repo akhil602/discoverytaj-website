@@ -31,7 +31,7 @@ export default function DestinationsPage() {
                 <li key={d.id}>
                   <article className="group/card relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-e1 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-e2 focus-within:border-gold/50">
                     <div className="relative aspect-[4/3] overflow-hidden">
-                      <SafeImage name={d.image} alt="" sizes="(min-width: 1280px) 26vw, (min-width: 768px) 45vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.05]" />
+                      <SafeImage name={d.image} alt="" sizes="(min-width: 1280px) 26vw, (min-width: 768px) 45vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.03]" />
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <h2 className="font-display text-3xl leading-[1.1]">

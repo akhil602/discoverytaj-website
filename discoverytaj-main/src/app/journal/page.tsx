@@ -26,7 +26,7 @@ export default function JournalPage() {
         <div className="container-x space-y-10">
           <article className="group/card relative grid overflow-hidden rounded-xl border border-line bg-surface shadow-e1 transition-[box-shadow,border-color] duration-500 hover:border-gold/50 hover:shadow-e2 lg:grid-cols-[1.2fr_1fr]">
             <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[360px]">
-              <SafeImage name={lead.image} priority alt="" sizes="(min-width: 1024px) 55vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.04]" />
+              <SafeImage name={lead.image} priority alt="" sizes="(min-width: 1024px) 55vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.03]" />
             </div>
             <div className="flex flex-col justify-center p-7 sm:p-10">
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold">Latest · {lead.category}</p>
@@ -47,7 +47,7 @@ export default function JournalPage() {
               <li key={a.slug}>
                 <article className="group/card relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-e1 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-e2 focus-within:border-gold/50">
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <SafeImage name={a.image} alt="" sizes="(min-width: 1280px) 26vw, (min-width: 768px) 45vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.05]" />
+                    <SafeImage name={a.image} alt="" sizes="(min-width: 1280px) 26vw, (min-width: 768px) 45vw, 100vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.03]" />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <p className="text-xs uppercase tracking-[0.16em] text-gold">{a.category}</p>

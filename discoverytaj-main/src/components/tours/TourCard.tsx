@@ -21,7 +21,7 @@ export function TourCard({ tour, variant = "default", priority, className }: Pro
   return (
     <article
       className={cn(
-        "group/card relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-e1 transition-[transform,box-shadow,border-color] duration-500 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-e2 focus-within:-translate-y-1.5 focus-within:border-gold/50",
+        "group/card relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-e1 transition-[transform,box-shadow,border-color] duration-300 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-e2 focus-within:-translate-y-0.5 focus-within:border-gold/50",
         className,
       )}
     >
@@ -41,7 +41,7 @@ export function TourCard({ tour, variant = "default", priority, className }: Pro
             alt=""
             priority={priority}
             sizes={compact ? "(min-width: 1024px) 24vw, 80vw" : "(min-width: 1280px) 26vw, (min-width: 768px) 45vw, 100vw"}
-            className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.07]"
+            className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.03]"
           />
         )}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
