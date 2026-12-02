@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { AlertCircle, Check, X } from "lucide-react";
 import { getTour, relatedTours, tours } from "@/data/tours";
 import { generalFaqs } from "@/data/faqs";
+import { tourRedirects } from "@/data/redirects";
+import { RedirectNotice } from "@/components/common/RedirectNotice";
 import { img } from "@/config/images";
 import { TripAdvisorLogo } from "@/components/common/TripAdvisorLogo";
 import { site } from "@/config/site";
@@ -20,13 +22,13 @@ import { SectionHeading } from "@/components/common/primitives";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return tours.map((t) => ({ slug: t.slug }));
+  return [...tours.map((t) => t.slug), ...Object.keys(tourRedirects)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const t = getTour(slug);
-  if (!t) return {};
+  if (!t) return tourRedirects[slug] ? { title: "Page moved", robots: { index: false, follow: true }, alternates: { canonical: tourRedirects[slug] } } : {};
   return {
     title: t.title,
     description: t.summary,
@@ -39,6 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function TourPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const tour = getTour(slug);
+  if (!tour && tourRedirects[slug]) return <RedirectNotice to={tourRedirects[slug]} />;
   if (!tour) notFound();
   const related = relatedTours(tour, 3);
 
