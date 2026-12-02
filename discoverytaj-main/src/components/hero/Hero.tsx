@@ -165,7 +165,7 @@ export function Hero() {
           <HeroSearch dropUp />
         </motion.div>
 
-        <div className="mt-4 flex items-center justify-between gap-4 text-sm text-white/70">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-white/70">
           <div className="flex items-center gap-3">
             {!reduce && (
               <button

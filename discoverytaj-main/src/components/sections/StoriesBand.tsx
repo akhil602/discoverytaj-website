@@ -57,7 +57,7 @@ export function StoriesBand() {
           </ul>
 
           <div className="mt-10 flex justify-center">
-            <ButtonLink href={site.tripadvisor} target="_blank" rel="noopener noreferrer" size="lg" variant="secondary">
+            <ButtonLink href={site.tripadvisor} target="_blank" rel="noopener noreferrer" size="lg" variant="secondary" className="max-w-full whitespace-normal text-center">
               <TripAdvisorMark className="size-6" /> Read all reviews on Tripadvisor <ExternalLink aria-hidden className="size-4" />
             </ButtonLink>
           </div>

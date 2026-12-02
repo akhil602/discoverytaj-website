@@ -208,13 +208,13 @@ export function PlannerApp() {
       )}
 
       {phase === "wizard" && (
-        <div className="grid overflow-hidden rounded-xl border border-line bg-surface shadow-e3 lg:grid-cols-[280px_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-xl border border-line bg-surface shadow-e3 lg:grid-cols-[280px_minmax(0,1fr)]">
           {/* Step rail */}
           <nav aria-label="Planner steps" className="border-b border-line bg-surface-2/60 p-4 lg:border-b-0 lg:border-r lg:p-7">
             <p className="mb-5 hidden items-center gap-2 text-sm font-medium lg:flex">
               <Sparkles aria-hidden className="size-4 text-gold" /> AI Trip Planner <Badge tone="ai">Demo</Badge>
             </p>
-            <ol className="flex gap-1 overflow-x-auto no-scrollbar lg:flex-col lg:gap-1 lg:overflow-visible">
+            <ol className="relative flex gap-1 overflow-x-auto no-scrollbar lg:flex-col lg:gap-1 lg:overflow-visible">
               {STEPS.map((s, i) => {
                 const done = i < step;
                 const cur = i === step;
