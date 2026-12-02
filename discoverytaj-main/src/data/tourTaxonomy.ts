@@ -51,7 +51,7 @@ export function classifyDestinations(t: Tour): DestinationId[] {
 export function classifyStyles(t: Tour): TravelStyle[] {
   const h = head(t);
   const b = body(t);
-  const wild = t.category === "wildlife" || t.category === "ladakh";
+  const wild = t.category === "wildlife";
   const classic = ["golden-triangle", "rajasthan", "city", "spiritual", "day-tour"].includes(t.category);
   const out = new Set<TravelStyle>();
 

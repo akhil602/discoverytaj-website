@@ -35,7 +35,6 @@ export const nav = {
         { label: "Golden Triangle", href: "/tours/?category=golden-triangle", desc: "Delhi, Agra, Jaipur and extensions", icon: "landmark" },
         { label: "Rajasthan", href: "/tours/?category=rajasthan", desc: "Forts, palaces and desert towns", icon: "castle" },
         { label: "Same-day tours", href: "/tours/?category=day-tour", desc: "Agra, Delhi and Jaipur in a day", icon: "sun" },
-        { label: "Leh Ladakh & Kashmir", href: "/tours/?category=ladakh", desc: "High passes, lakes and monasteries", icon: "mountain" },
         { label: "Wildlife safaris", href: "/tours/?category=wildlife", desc: "Tigers, lions and national parks", icon: "paw" },
       ],
       cta: { label: "Design a custom journey", desc: "Tell us what you love and we'll plan it", href: "/ai-trip-planner/" },

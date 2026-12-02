@@ -60,7 +60,6 @@ const CATEGORY_LABEL: Record<TourCategory, string> = {
   "golden-triangle": "Golden Triangle",
   rajasthan: "Rajasthan",
   "day-tour": "Same-day & day tours",
-  ladakh: "Leh Ladakh & Kashmir",
   wildlife: "Wildlife safaris",
   city: "City tours",
   spiritual: "Spiritual",

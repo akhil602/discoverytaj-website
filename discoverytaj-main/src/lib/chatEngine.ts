@@ -41,7 +41,6 @@ export const GREETING = "Namaste! I can help with our tours, destinations, itine
 const CATEGORY_RULES: { cat: TourCategory; re: RegExp; label: string }[] = [
   { cat: "golden-triangle", re: /golden triangle|delhi.{0,14}agra.{0,14}jaipur/, label: "Golden Triangle" },
   { cat: "rajasthan", re: /rajasthan|desert|maharaja|royal rajasthan/, label: "Rajasthan" },
-  { cat: "ladakh", re: /ladakh|\bleh\b|kashmir|himalaya|srinagar|pangong|nubra|manali|khardung/, label: "Ladakh and Kashmir" },
   { cat: "wildlife", re: /wildlife|safari|tiger|lion|leopard|national park|bird|kanha|tadoba|pench|bandhavgarh|ranthambore|\bgir\b|kerala wildlife/, label: "wildlife" },
   { cat: "day-tour", re: /same.?day|day tour|day trip|one.?day|\b1.?day\b|half.?day/, label: "same-day" },
   { cat: "spiritual", re: /spiritual|temple|pilgrim|mathura|vrindavan|haridwar|rishikesh|varanasi/, label: "spiritual" },
@@ -65,7 +64,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9\s$.-]/g, " ").repl
 const has = (q: string, re: RegExp) => re.test(q);
 const words = (s: string) => norm(s).split(" ").filter((w) => w.length > 2 && !STOP.has(w));
 
-/** Every place name any tour visits, longest first so "Pangong Lake" wins over "Lake". */
+/** Every place name any tour visits, longest first so "Bundi Fort" wins over "Fort". */
 const PLACE_NAMES = [...new Set([...tours.flatMap((t) => t.places ?? []), ...destinations.map((d) => d.name)])]
   .map((p) => p.trim())
   .filter((p) => p.length > 3)

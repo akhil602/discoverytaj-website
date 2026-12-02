@@ -27,7 +27,7 @@ export type Interest =
   | "shopping"
   | "adventure";
 
-export type TourCategory = "golden-triangle" | "rajasthan" | "day-tour" | "ladakh" | "wildlife" | "city" | "spiritual" | "private";
+export type TourCategory = "golden-triangle" | "rajasthan" | "day-tour" | "wildlife" | "city" | "spiritual" | "private";
 
 export interface ItineraryStop {
   label: string; // "Day 1" or "05:30"
