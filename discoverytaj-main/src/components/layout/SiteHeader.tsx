@@ -9,6 +9,7 @@ import { nav, site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/common/Logo";
 import { buttonClass } from "@/components/common/Button";
+import { useTheme } from "@/lib/theme";
 import { ThemeToggle } from "./ThemeToggle";
 import { MobileDrawer } from "./MobileDrawer";
 
@@ -61,7 +62,10 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, [menu]);
 
-  const overImage = hasImageHero(pathname) && !scrolled;
+  const theme = useTheme();
+  // The home hero turns cream in light mode, so the nav sits on cream there instead of on a dark photograph.
+  const overCream = pathname === "/" && theme === "light" && !scrolled;
+  const overImage = hasImageHero(pathname) && !scrolled && !overCream;
 
   const openMenu = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -78,14 +82,14 @@ export function SiteHeader() {
         data-theme={overImage ? "dark" : undefined}
         className={cn(
           "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-500",
-          overImage ? "bg-gradient-to-b from-black/65 via-black/25 to-transparent text-white" : "border-b border-gold/25 bg-bg/90 text-fg shadow-e2 backdrop-blur-xl",
+          overImage ? "bg-gradient-to-b from-black/65 via-black/25 to-transparent text-white" : overCream ? "bg-gradient-to-b from-[#faf6ee]/90 via-[#faf6ee]/50 to-transparent text-fg" : "border-b border-gold/25 bg-bg/90 text-fg shadow-e2 backdrop-blur-xl",
         )}
       >
         {/* Utility bar: concierge contact, collapses once the page scrolls */}
         <div
           className={cn(
             "hidden overflow-hidden border-b text-[0.8rem] transition-[max-height,opacity] duration-500 xl:block",
-            overImage ? "border-white/15" : "border-line",
+            overImage ? "border-white/15" : overCream ? "border-[#14161c]/10" : "border-line",
             scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
           )}
         >

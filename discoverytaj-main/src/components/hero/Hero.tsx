@@ -94,7 +94,7 @@ export function Hero() {
   const slide = slides[index];
 
   return (
-    <section ref={ref} data-theme="dark" aria-labelledby="hero-title" className="vt-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#0b0d12] text-white">
+    <section ref={ref} data-theme={day ? "light" : "dark"} aria-labelledby="hero-title" className={cn("vt-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden transition-colors duration-[1400ms]", day ? "bg-[#faf6ee] text-[#14161c]" : "bg-[#0b0d12] text-white")}>
       {/* Cinematic image layer */}
       <div className="parallax-hero absolute inset-x-0 -top-[8%] bottom-[-8%] -z-20 will-change-transform lg:left-[22%]">
         <AnimatePresence initial={false}>
@@ -112,11 +112,16 @@ export function Hero() {
       </div>
 
       {/* Blends the left edge of the photo into the page colour. A static overlay replaces a costly mask on the moving layer. */}
-      <div aria-hidden className={cn("absolute inset-y-0 left-0 -z-10 hidden w-[52%] transition-opacity duration-[1400ms] lg:block", day ? "opacity-70" : "opacity-100")} style={{ backgroundImage: "linear-gradient(90deg,#0b0d12 0%,#0b0d12 42%,transparent 100%)" }} />
+      <div aria-hidden className={cn("absolute inset-y-0 left-0 -z-10 hidden w-[52%] transition-opacity duration-[1400ms] lg:block", day ? "opacity-0" : "opacity-100")} style={{ backgroundImage: "linear-gradient(90deg,#0b0d12 0%,#0b0d12 42%,transparent 100%)" }} />
       {/* Legibility + atmosphere */}
-      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-black/35 transition-opacity duration-[1400ms] lg:hidden", day ? "opacity-50" : "opacity-100")} />
-      <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(11,13,18,0.78)_0%,rgba(11,13,18,0.4)_42%,transparent_72%)] lg:block" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,13,18,0.62)_0%,rgba(11,13,18,0.18)_38%,rgba(11,13,18,0.55)_72%,var(--bg)_100%)]" />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-black/35 transition-opacity duration-[1400ms] lg:hidden", day ? "opacity-0" : "opacity-100")} />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(11,13,18,0.78)_0%,rgba(11,13,18,0.4)_42%,transparent_72%)] transition-opacity duration-[1400ms] lg:block", day ? "opacity-0" : "opacity-100")} />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,13,18,0.62)_0%,rgba(11,13,18,0.18)_38%,rgba(11,13,18,0.55)_72%,var(--bg)_100%)] transition-opacity duration-[1400ms]", day ? "opacity-0" : "opacity-100")} />
+      {/* Sunrise: the same photographs washed in cream, so the page reads light rather than dark. */}
+      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-white/35 transition-opacity duration-[1400ms]", day ? "opacity-100" : "opacity-0")} />
+      <div aria-hidden className={cn("absolute inset-y-0 left-0 -z-10 hidden w-[58%] transition-opacity duration-[1400ms] lg:block", day ? "opacity-100" : "opacity-0")} style={{ backgroundImage: "linear-gradient(90deg,#faf6ee 0%,rgba(250,246,238,0.92) 45%,transparent 100%)" }} />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[#faf6ee]/55 transition-opacity duration-[1400ms] lg:hidden", day ? "opacity-100" : "opacity-0")} />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(250,246,238,0.7)_0%,rgba(250,246,238,0.05)_38%,rgba(250,246,238,0.35)_72%,#faf6ee_100%)] transition-opacity duration-[1400ms]", day ? "opacity-100" : "opacity-0")} />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_20%_90%,color-mix(in_oklab,var(--gold)_18%,transparent),transparent_70%)] mix-blend-screen" />
 
       <div className="container-x relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 sm:pb-14 lg:pb-24 lg:pt-36">
@@ -126,19 +131,19 @@ export function Hero() {
               initial={{ opacity: 0, y: reduce ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: EASE_OUT }}
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-white/90"
+              className={cn("mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] transition-colors duration-700", day ? "border-[#14161c]/15 bg-white text-[#14161c]" : "border-white/20 bg-black/30 text-white/90")}
             >
               <Sparkles aria-hidden className="size-3.5 text-gold" /> AI-planned journeys across India
             </motion.p>
 
-            <h1 id="hero-title" className="font-display text-display text-balance text-white">
+            <h1 id="hero-title" className={cn("font-display text-display text-balance transition-colors duration-700", day ? "text-[#14161c]" : "text-white")}>
               <span className="sr-only">Imagine India. We&apos;ll Design the Journey.</span>
               <Words text="Imagine India." delay={0.1} />
               <br />
               <Words text="We'll Design the Journey." delay={0.35} className="italic text-gradient [text-shadow:none]" />
             </h1>
 
-            <p className="mt-5 max-w-[52ch] text-lg text-white/80 sm:text-xl">
+            <p className={cn("mt-5 max-w-[52ch] text-lg transition-colors duration-700 sm:text-xl", day ? "text-[#3a3d48]" : "text-white/80")}>
               Explore extraordinary journeys across India, intelligently designed around your interests, travel style, and pace.
             </p>
 
@@ -148,7 +153,7 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.7, ease: EASE_OUT }}
               className="mt-7 flex flex-wrap items-center gap-3"
             >
-              <ButtonLink href="/tours/" size="lg" variant="glass" className="!text-white border-white/20 bg-black/25 hover:bg-white/15">
+              <ButtonLink href="/tours/" size="lg" variant="glass" className={day ? "!text-[#14161c] border-[#14161c]/15 !bg-white shadow-e2 hover:!bg-white/80" : "!text-white border-white/20 bg-black/25 hover:bg-white/15"}>
                 Explore Tours
               </ButtonLink>
             </motion.div>
@@ -165,14 +170,14 @@ export function Hero() {
           <HeroSearch dropUp />
         </motion.div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-white/70">
+        <div className={cn("mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm", day ? "text-[#3a3d48]" : "text-white/70")}>
           <div className="flex items-center gap-3">
             {!reduce && (
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
                 aria-label={playing ? "Pause background slideshow" : "Play background slideshow"}
-                className="grid size-11 place-items-center rounded-full border border-white/20 bg-black/30 transition-colors hover:bg-white/15"
+                className={cn("grid size-11 place-items-center rounded-full border transition-colors", day ? "border-[#14161c]/15 bg-white hover:bg-white/70" : "border-white/20 bg-black/30 hover:bg-white/15")}
               >
                 {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
               </button>
@@ -196,20 +201,20 @@ export function Hero() {
               {slide.place}
             </span>
           </div>
-          <div role="group" aria-label="Time of day" className="ml-auto flex rounded-full border border-white/20 bg-black/30 p-1 backdrop-blur-sm">
+          <div role="group" aria-label="Time of day" className={cn("ml-auto flex rounded-full border p-1 backdrop-blur-sm", day ? "border-[#14161c]/15 bg-white" : "border-white/20 bg-black/30")}>
             {([["light", "Sunrise", Sun], ["dark", "Night", Moon]] as const).map(([v, label, Icon]) => (
               <button
                 key={v}
                 type="button"
                 aria-pressed={theme === v}
                 onClick={() => setTheme(v)}
-                className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors", theme === v ? "bg-gold text-gold-fg" : "text-white/80 hover:text-white")}
+                className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors", theme === v ? "bg-gold text-gold-fg" : day ? "text-[#3a3d48] hover:text-[#14161c]" : "text-white/80 hover:text-white")}
               >
                 <Icon aria-hidden className="size-3.5" /> {label}
               </button>
             ))}
           </div>
-          <a href="#featured" className="hidden items-center gap-2 transition-colors hover:text-white sm:inline-flex">
+          <a href="#featured" className={cn("hidden items-center gap-2 transition-colors sm:inline-flex", day ? "hover:text-[#14161c]" : "hover:text-white")}>
             Scroll <ArrowDown aria-hidden className="size-4 animate-float" />
           </a>
         </div>
