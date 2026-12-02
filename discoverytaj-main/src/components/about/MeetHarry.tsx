@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "@/components/common/Link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, MapPin, MessageCircle, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ArrowDown, ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import { useRef, useState } from "react";
 import { site } from "@/config/site";
 import { buttonClass } from "@/components/common/Button";
 import { cn } from "@/lib/cn";
@@ -15,8 +15,7 @@ interface Chapter {
   text: string;
 }
 
-/** Seconds each chapter stays on screen before the next one opens by itself. */
-const CHAPTER_SECONDS = 8;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Written as passport stamps. Every fact comes from the published About copy; the voice is Harry's. */
 const chapters: Chapter[] = [
@@ -56,184 +55,181 @@ const specialities = [
 
 const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello Harry, I'd like to plan a journey with Discovery Taj.")}`;
 
+/** Screen heights of scrolling each chapter gets while the story is pinned. */
+const VH_PER_CHAPTER = 75;
+
 function loader({ width }: { src: string; width: number }) {
   return width <= 640 ? "/images/harry-w640.webp" : "/images/harry-w1200.webp";
 }
 
-/** A round passport stamp that turns to the new chapter number each time the story moves on. */
-function Stamp({ n, label, reduce }: { n: number; label: string; reduce: boolean }) {
+/** A round passport stamp that thumps down onto the photo each time the chapter changes. */
+function Stamp({ n, label, reduce, className }: { n: number; label: string; reduce: boolean; className?: string }) {
   return (
     <motion.div
       key={n}
       aria-hidden
-      className="relative grid size-24 shrink-0 place-items-center rounded-full border-2 border-gold/60 text-gold sm:size-28"
-      {...(reduce ? {} : { initial: { rotate: -40, scale: 1.25, opacity: 0 }, animate: { rotate: -8, scale: 1, opacity: 1 }, transition: { type: "spring", stiffness: 260, damping: 18 } })}
-      style={reduce ? { rotate: -8 } : undefined}
+      className={cn("relative grid size-24 place-items-center rounded-full border-2 border-gold/70 bg-bg/90 text-gold shadow-e2 backdrop-blur sm:size-28", className)}
+      {...(reduce ? { style: { rotate: -10 } } : { initial: { rotate: -50, scale: 1.5, opacity: 0 }, animate: { rotate: -10, scale: 1, opacity: 1 }, transition: { type: "spring", stiffness: 300, damping: 16 } })}
     >
       <span className="absolute inset-1.5 rounded-full border border-dashed border-gold/50" />
-      <span className="text-center leading-none">
+      <span className="relative text-center leading-none">
         <span className="block text-[0.6rem] font-medium uppercase tracking-[0.22em]">Stamp</span>
-        <span className="mt-1 block font-display text-4xl">{String(n).padStart(2, "0")}</span>
-        <span className="mt-1 block text-[0.6rem] font-medium uppercase tracking-[0.18em]">{label}</span>
+        <span className="mt-1 block font-display text-4xl [font-variant-numeric:lining-nums]">{String(n).padStart(2, "0")}</span>
+        <span className="mt-1 block text-[0.58rem] font-medium uppercase tracking-[0.16em]">{label}</span>
       </span>
     </motion.div>
   );
 }
 
-export function MeetHarry() {
+function Portrait() {
+  return (
+    <div className="relative mx-auto w-full max-w-sm">
+      <div aria-hidden className="absolute -inset-3 rounded-t-[999px] rounded-b-3xl border border-gold/30" />
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-2xl border border-gold/50 bg-surface shadow-e3">
+        <Image loader={loader} src="/images/harry.webp" alt="Harry, founder of Discovery Taj, in a Discovery Taj polo shirt" fill sizes="(min-width: 1024px) 28vw, 80vw" className="object-cover object-top" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+      </div>
+      <div className="absolute -bottom-5 left-1/2 w-[85%] -translate-x-1/2 rounded-xl border border-gold/40 bg-bg/95 px-5 py-3 text-center shadow-e2 backdrop-blur">
+        <p className="font-display text-2xl">Harry</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-gold">Founder &middot; Discovery Taj</p>
+      </div>
+    </div>
+  );
+}
+
+/** Desktop: the story is pinned and the scroll wheel turns its pages. */
+function PinnedStory({ reduce }: { reduce: boolean }) {
+  const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const holding = useRef(false);
-  const reduce = !!useReducedMotion();
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const bar = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
+  const photoY = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 18, reduce ? 0 : -18]);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.min(chapters.length - 1, Math.max(0, Math.floor(v * chapters.length * 0.9999)))));
+
   const c = chapters[active];
-  const auto = playing && !reduce;
-
-  // Auto-advance: fill the progress bar over CHAPTER_SECONDS, then open the next chapter. Hovering or focusing the panel holds it still.
-  useEffect(() => {
-    const el = bar.current;
-    if (el) el.style.transform = "scaleX(0)";
-    if (!auto) return;
-    let elapsed = 0;
-    let last = performance.now();
-    let frame = 0;
-    const tick = (now: number) => {
-      if (!holding.current) elapsed += now - last;
-      last = now;
-      const p = Math.min(elapsed / (CHAPTER_SECONDS * 1000), 1);
-      if (el) el.style.transform = `scaleX(${p})`;
-      if (p >= 1) setActive((a) => (a + 1) % chapters.length);
-      else frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [active, auto]);
-
-  const go = (i: number, focus = false) => {
-    const n = (i + chapters.length) % chapters.length;
-    setActive(n);
-    if (focus) tabs.current[n]?.focus();
-  };
-  const onKey = (e: KeyboardEvent, i: number) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); go(i + 1, true); }
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); go(i - 1, true); }
+  const jump = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const scrollable = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: el.offsetTop + ((i + 0.5) / chapters.length) * scrollable, behavior: reduce ? "auto" : "smooth" });
   };
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-28" aria-labelledby="harry-title">
-      <div className="container-x grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28">
-          <div className="relative mx-auto max-w-sm">
-            <div aria-hidden className="absolute -inset-3 rounded-t-[999px] rounded-b-3xl border border-gold/30" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-2xl border border-gold/50 bg-surface shadow-e3">
-              <Image loader={loader} src="/images/harry.webp" alt="Harry, co-founder of Discovery Taj, in a Discovery Taj polo shirt" fill sizes="(min-width: 1024px) 28vw, 80vw" className="object-cover object-top" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-            </div>
-            <div className="absolute -bottom-5 left-1/2 w-[85%] -translate-x-1/2 rounded-xl border border-gold/40 bg-bg/95 px-5 py-3 text-center shadow-e2 backdrop-blur">
-              <p className="font-display text-2xl">Harry</p>
-              <p className="text-xs uppercase tracking-[0.2em] text-gold">Founder &middot; Discovery Taj</p>
-            </div>
+    <div ref={track} className="relative hidden lg:block" style={{ height: `${chapters.length * VH_PER_CHAPTER + 25}vh` }}>
+      <div className="sticky top-24 grid h-[calc(100svh-8rem)] grid-cols-[0.8fr_1.2fr] items-center gap-20">
+        <motion.div style={{ y: photoY }} className="relative">
+          <Portrait />
+          <div className="absolute -right-6 -top-6">
+            <Stamp n={active + 1} label={c.label} reduce={reduce} />
           </div>
-        </div>
+        </motion.div>
 
         <div>
+          <div aria-live="polite" className="relative min-h-[19rem]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={reduce ? false : { opacity: 0, y: 36 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? undefined : { opacity: 0, y: -28, transition: { duration: 0.18 } }}
+                transition={{ duration: 0.55, ease: EASE }}
+              >
+                <p aria-hidden className="font-display text-[8rem] leading-[0.8] text-gold/25 [font-variant-numeric:lining-nums]">{String(active + 1).padStart(2, "0")}</p>
+                <p className="mt-4 text-xs font-medium uppercase tracking-[0.24em] text-gold">Chapter {active + 1} of {chapters.length} &middot; {c.label}</p>
+                <h3 className="mt-3 max-w-[18ch] font-display text-5xl leading-[1.05]">{c.title}</h3>
+                <p className="mt-6 max-w-[52ch] text-xl leading-relaxed text-muted">{c.text}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* route: fills as you scroll; each stop can be clicked */}
+          <div className="relative mt-12">
+            <div aria-hidden className="absolute left-10 right-10 top-4 h-px bg-line-strong" />
+            <motion.div aria-hidden className="absolute left-10 right-10 top-4 h-px origin-left bg-gold" style={{ scaleX: scrollYProgress }} />
+            <ol className="relative flex justify-between">
+              {chapters.map((ch, i) => (
+                <li key={ch.label}>
+                  <button type="button" onClick={() => jump(i)} aria-current={i === active} aria-label={`Chapter ${i + 1}: ${ch.label}`} className="group flex w-20 flex-col items-center gap-2">
+                    <span className={cn("grid size-8 place-items-center rounded-full border text-xs font-medium transition-[background-color,border-color,transform] duration-300", i <= active ? "border-gold bg-gold text-gold-fg" : "border-line-strong bg-bg", i === active && "scale-125")}>{i + 1}</span>
+                    <span className={cn("text-xs transition-colors", i === active ? "text-fg" : "text-muted group-hover:text-fg")}>{ch.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <p aria-hidden className="mt-10 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-muted">
+            <ArrowDown className={cn("size-4 text-gold", !reduce && "animate-float")} /> {active < chapters.length - 1 ? "Keep scrolling to turn the page" : "That is the story so far"}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Phones and tablets: no pinning, each chapter is a card that rises into view. */
+function StackedStory({ reduce }: { reduce: boolean }) {
+  return (
+    <div className="lg:hidden">
+      <Portrait />
+      <ol className="mt-14 space-y-6">
+        {chapters.map((ch, i) => (
+          <motion.li
+            key={ch.label}
+            className="relative rounded-xl border border-line bg-surface p-6 shadow-e2"
+            {...(reduce ? {} : { initial: { opacity: 0, y: 32 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "0px 0px -15% 0px" }, transition: { duration: 0.6, ease: EASE } })}
+          >
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">Stamp {String(i + 1).padStart(2, "0")} &middot; {ch.label}</p>
+            <h3 className="mt-2 font-display text-3xl leading-tight">{ch.title}</h3>
+            <p className="mt-3 text-lg leading-relaxed text-muted">{ch.text}</p>
+          </motion.li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export function MeetHarry() {
+  const reduce = !!useReducedMotion();
+
+  return (
+    <section className="relative py-20 sm:py-28" aria-labelledby="harry-title">
+      <div className="container-x">
+        <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.24em] text-gold">Meet the founder</p>
           <h2 id="harry-title" className="mt-4 font-display text-h2">
             One passport, five <span className="italic text-gold">stamps</span>
           </h2>
           <p className="mt-4 max-w-[56ch] text-lg text-muted">I&apos;m Harry, and this is how a tour executive with a restless map ended up starting Discovery Taj.</p>
+        </div>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-[13rem_1fr]">
-            <div role="tablist" aria-label="Harry's story" aria-orientation="vertical" className="relative flex gap-2 overflow-x-auto md:flex-col md:gap-0 md:overflow-visible">
-              <span aria-hidden className="absolute bottom-3 left-[15px] top-3 hidden w-px bg-line-strong md:block" />
-              <span
-                aria-hidden
-                className="absolute left-[15px] top-3 hidden w-px origin-top bg-gold md:block"
-                style={{ height: "calc(100% - 1.5rem)", transform: `scaleY(${active / (chapters.length - 1)})`, transition: reduce ? undefined : "transform 600ms cubic-bezier(0.22,1,0.36,1)" }}
-              />
-              {chapters.map((ch, i) => (
-                <button
-                  key={ch.label}
-                  ref={(el) => { tabs.current[i] = el; }}
-                  role="tab"
-                  id={`harry-tab-${i}`}
-                  aria-selected={active === i}
-                  aria-controls="harry-panel"
-                  tabIndex={active === i ? 0 : -1}
-                  onClick={() => setActive(i)}
-                  onKeyDown={(e) => onKey(e, i)}
-                  className={cn("relative flex min-h-12 shrink-0 items-center gap-3 rounded-full px-2 py-2 text-left text-sm transition-colors md:rounded-md", active === i ? "text-fg" : "text-muted hover:text-fg")}
-                >
-                  <span className={cn("relative z-10 grid size-8 shrink-0 place-items-center rounded-full border text-xs font-medium transition-colors", i <= active ? "border-gold bg-gold text-gold-fg" : "border-line-strong bg-bg")}>{i + 1}</span>
-                  <span className="whitespace-nowrap md:whitespace-normal">{ch.label}</span>
-                </button>
-              ))}
-            </div>
+        <div className="mt-12 lg:mt-8">
+          <PinnedStory reduce={reduce} />
+          <StackedStory reduce={reduce} />
+        </div>
 
-            <div
-              role="tabpanel"
-              id="harry-panel"
-              aria-labelledby={`harry-tab-${active}`}
-              aria-live={auto ? "off" : "polite"}
-              onPointerEnter={() => { holding.current = true; }}
-              onPointerLeave={() => { holding.current = false; }}
-              onFocus={() => { holding.current = true; }}
-              onBlur={() => { holding.current = false; }}
-              className="relative min-h-[22rem] overflow-hidden rounded-xl border border-line bg-surface p-7 pb-20 shadow-e2 sm:p-9 sm:pb-20"
-            >
-              <AnimatePresence mode="wait">
-                <motion.div key={active} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.1 } }} transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}>
-                  <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">Chapter {active + 1} of {chapters.length}</p>
-                  <div className="mt-3 flex items-center justify-between gap-5">
-                    <h3 className="font-display text-3xl leading-tight sm:text-4xl">{c.title}</h3>
-                    <Stamp n={active + 1} label={c.label} reduce={reduce} />
-                  </div>
-                  <p className="mt-5 text-lg leading-relaxed text-muted">{c.text}</p>
-                </motion.div>
-              </AnimatePresence>
-
-              {!reduce && (
-                <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 px-7 pb-4 sm:px-9">
-                  <div aria-hidden className="h-0.5 flex-1 overflow-hidden rounded-full bg-line-strong">
-                    <div ref={bar} className="h-full origin-left scale-x-0 bg-gold" />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setPlaying((p) => !p)}
-                    aria-label={playing ? "Pause the story" : "Play the story"}
-                    className="grid size-11 place-items-center rounded-full border border-line-strong text-muted transition-colors hover:border-gold hover:text-gold"
-                  >
-                    {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-12">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">What Harry&apos;s team specialises in</p>
-            <ul className="mt-4 flex flex-wrap gap-3">
-              {specialities.map((s) => (
-                <li key={s.label}>
-                  <Link href={s.href} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm transition-colors hover:border-gold hover:text-gold">
-                    {s.label} <ArrowRight aria-hidden className="size-3.5" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 text-xs font-medium uppercase tracking-[0.22em] text-gold">Where to find us</p>
-            <ul className="mt-4 flex flex-wrap gap-3 text-sm text-muted">
-              {["Agra (head office)", ...site.associateOffices].map((o) => (
-                <li key={o} className="inline-flex items-center gap-1.5">
-                  <MapPin aria-hidden className="size-4 text-gold" /> {o}
-                </li>
-              ))}
-            </ul>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className={cn(buttonClass("primary", "lg"), "mt-8")}>
-              <MessageCircle aria-hidden className="size-5" /> Plan your journey with Harry&apos;s team
-            </a>
-          </div>
+        <div className="mt-16 lg:mt-8">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">What Harry&apos;s team specialises in</p>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {specialities.map((s) => (
+              <li key={s.label}>
+                <Link href={s.href} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm transition-colors hover:border-gold hover:text-gold">
+                  {s.label} <ArrowRight aria-hidden className="size-3.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-xs font-medium uppercase tracking-[0.22em] text-gold">Where to find us</p>
+          <ul className="mt-4 flex flex-wrap gap-3 text-sm text-muted">
+            {["Agra (head office)", ...site.associateOffices].map((o) => (
+              <li key={o} className="inline-flex items-center gap-1.5">
+                <MapPin aria-hidden className="size-4 text-gold" /> {o}
+              </li>
+            ))}
+          </ul>
+          <a href={waHref} target="_blank" rel="noopener noreferrer" className={cn(buttonClass("primary", "lg"), "mt-8")}>
+            <MessageCircle aria-hidden className="size-5" /> Plan your journey with Harry&apos;s team
+          </a>
         </div>
       </div>
     </section>
