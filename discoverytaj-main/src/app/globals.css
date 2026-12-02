@@ -65,9 +65,9 @@
   --color-emerald: var(--emerald);
   --color-danger: var(--danger);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ff-body);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-display: var(--ff-display);
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -128,6 +128,12 @@ html {
   html { scroll-behavior: smooth; }
 }
 
+/* Typography: Cormorant Garamond (display) with Jost (body), approved by the client. */
+:root {
+  --ff-body: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --ff-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
@@ -165,20 +171,20 @@ p { text-wrap: pretty; }
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  word-spacing: 0.06em;
-  line-height: 1.02;
+  font-weight: 500;
+  font-size-adjust: 0.5;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
 }
 
 @utility text-display {
-  font-size: clamp(2.75rem, 6.6vw, 5.5rem);
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
 }
 @utility text-h1 {
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-size: clamp(2.25rem, 4.8vw, 3.8rem);
 }
 @utility text-h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
 }
 
 @utility text-gradient {

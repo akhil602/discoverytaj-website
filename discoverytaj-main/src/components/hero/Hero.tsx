@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowDown, Pause, Play, Sparkles } from "lucide-react";
+import { ArrowDown, Moon, Pause, Play, Sparkles, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useVisibleFlag } from "@/hooks/useVisibleFlag";
 import { EASE_OUT } from "@/components/common/Reveal";
@@ -9,13 +9,24 @@ import { ButtonLink } from "@/components/common/Button";
 import { img, type ImageKey } from "@/config/images";
 import imageLoader from "@/lib/imageLoader";
 import { SafeImage } from "@/components/common/SafeImage";
+import { cn } from "@/lib/cn";
+import { setTheme, useTheme } from "@/lib/theme";
 import { HeroSearch } from "./HeroSearch";
 
-const SLIDES: { key: ImageKey; place: string; focal?: string }[] = [
+type Slide = { key: ImageKey; place: string; focal?: string };
+/** Sunrise set: daylight and golden-hour photographs only. */
+const DAY_SLIDES: Slide[] = [
   { key: "hero-taj-sunset", place: "Taj Mahal, Agra", focal: "50% 50%" },
   { key: "hero-red-fort", place: "Red Fort, Delhi", focal: "50% 40%" },
-  { key: "hero-humayun", place: "Humayun's Tomb, Delhi", focal: "50% 45%" },
   { key: "hero-amber", place: "Amber Fort, Jaipur", focal: "50% 55%" },
+  { key: "hero-humayun", place: "Humayun's Tomb, Delhi", focal: "50% 45%" },
+];
+/** Night set: floodlit and blue-hour photographs only. */
+const NIGHT_SLIDES: Slide[] = [
+  { key: "hero-taj-sunrise", place: "Taj Mahal, Agra", focal: "50% 55%" },
+  { key: "hero-night-amber", place: "Amber Fort, Jaipur", focal: "50% 40%" },
+  { key: "hero-night-humayun", place: "Humayun's Tomb, Delhi", focal: "50% 40%" },
+  { key: "hero-night-red-fort", place: "Red Fort, Delhi", focal: "50% 35%" },
 ];
 const SLIDE_MS = 7000;
 
@@ -43,7 +54,16 @@ function Words({ text, delay = 0, className }: { text: string; delay?: number; c
 export function Hero() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
+  const theme = useTheme();
+  const day = theme === "light";
+  const slides = day ? DAY_SLIDES : NIGHT_SLIDES;
   const [index, setIndex] = useState(0);
+  const [seenTheme, setSeenTheme] = useState(theme);
+  if (seenTheme !== theme) {
+    // New time of day: start on its signature photograph.
+    setSeenTheme(theme);
+    setIndex(0);
+  }
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(true);
   useVisibleFlag(ref);
@@ -58,20 +78,20 @@ export function Hero() {
 
   useEffect(() => {
     if (!playing || !inView || reduce) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), SLIDE_MS);
+    const t = setInterval(() => setIndex((i) => (i + 1) % slides.length), SLIDE_MS);
     return () => clearInterval(t);
-  }, [playing, inView, reduce]);
+  }, [playing, inView, reduce, slides.length]);
 
   // Fetch and decode the next slide ahead of the cross-fade, so the swap never waits on the network or a large decode on the main thread.
   useEffect(() => {
     if (!playing || !inView || reduce) return;
-    const next = SLIDES[(index + 1) % SLIDES.length];
+    const next = slides[(index + 1) % slides.length];
     const el = new Image();
     el.src = imageLoader({ src: img(next.key).src, width: Math.ceil(window.innerWidth * Math.min(window.devicePixelRatio || 1, 2)) });
     el.decode?.().catch(() => {});
-  }, [index, playing, inView, reduce]);
+  }, [index, playing, inView, reduce, slides]);
 
-  const slide = SLIDES[index];
+  const slide = slides[index];
 
   return (
     <section ref={ref} data-theme="dark" aria-labelledby="hero-title" className="vt-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#0b0d12] text-white">
@@ -92,9 +112,9 @@ export function Hero() {
       </div>
 
       {/* Blends the left edge of the photo into the page colour. A static overlay replaces a costly mask on the moving layer. */}
-      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-[52%] bg-[linear-gradient(90deg,#0b0d12_0%,#0b0d12_42%,transparent_100%)] lg:block" />
+      <div aria-hidden className={cn("absolute inset-y-0 left-0 -z-10 hidden w-[52%] transition-opacity duration-[1400ms] lg:block", day ? "opacity-70" : "opacity-100")} style={{ backgroundImage: "linear-gradient(90deg,#0b0d12 0%,#0b0d12 42%,transparent 100%)" }} />
       {/* Legibility + atmosphere */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-black/35 lg:hidden" />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 bg-black/35 transition-opacity duration-[1400ms] lg:hidden", day ? "opacity-50" : "opacity-100")} />
       <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(11,13,18,0.78)_0%,rgba(11,13,18,0.4)_42%,transparent_72%)] lg:block" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,13,18,0.62)_0%,rgba(11,13,18,0.18)_38%,rgba(11,13,18,0.55)_72%,var(--bg)_100%)]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_20%_90%,color-mix(in_oklab,var(--gold)_18%,transparent),transparent_70%)] mix-blend-screen" />
@@ -158,7 +178,7 @@ export function Hero() {
               </button>
             )}
             <ul className="flex items-center gap-2" aria-label="Background photos">
-              {SLIDES.map((s, i) => (
+              {slides.map((s, i) => (
                 <li key={s.key}>
                   <button
                     type="button"
@@ -167,7 +187,7 @@ export function Hero() {
                     aria-current={i === index}
                     className="group grid h-11 place-items-center px-1"
                   >
-                    <span className={`block h-1 rounded-full transition-all duration-500 ${i === index ? "w-10 bg-gold" : "w-5 bg-white/40 group-hover:bg-white/70"}`} />
+                    <span className={`block h-1 rounded-full transition-[width,background-color] duration-300 ${i === index ? "w-10 bg-gold" : "w-5 bg-white/40 group-hover:bg-white/70"}`} />
                   </button>
                 </li>
               ))}
@@ -175,6 +195,19 @@ export function Hero() {
             <span className="hidden sm:inline" aria-live="off">
               {slide.place}
             </span>
+          </div>
+          <div role="group" aria-label="Time of day" className="ml-auto flex rounded-full border border-white/20 bg-black/30 p-1 backdrop-blur-sm">
+            {([["light", "Sunrise", Sun], ["dark", "Night", Moon]] as const).map(([v, label, Icon]) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={theme === v}
+                onClick={() => setTheme(v)}
+                className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors", theme === v ? "bg-gold text-gold-fg" : "text-white/80 hover:text-white")}
+              >
+                <Icon aria-hidden className="size-3.5" /> {label}
+              </button>
+            ))}
           </div>
           <a href="#featured" className="hidden items-center gap-2 transition-colors hover:text-white sm:inline-flex">
             Scroll <ArrowDown aria-hidden className="size-4 animate-float" />

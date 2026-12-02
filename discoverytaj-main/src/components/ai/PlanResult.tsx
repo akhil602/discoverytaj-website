@@ -148,7 +148,7 @@ export function PlanResult({ plan, saved, copied, onEdit, onRegenerate, onSave, 
                 onClick={() => setCity(on ? "all" : c)}
                 className={cn("group relative aspect-[16/10] overflow-hidden rounded-lg border text-left transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1", on ? "border-gold shadow-[0_0_0_3px_color-mix(in_oklab,var(--gold)_30%,transparent)]" : "border-line")}
               >
-                <SafeImage name={d.image} alt="" sizes="(min-width: 1024px) 30vw, 90vw" className="transition-transform duration-700 group-hover:scale-105" />
+                <SafeImage name={d.image} alt="" sizes="(min-width: 1024px) 30vw, 90vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-105" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                   <p className="font-display text-3xl">{d.name}</p>

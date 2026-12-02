@@ -343,10 +343,26 @@ const retiredSlugs = new Set([
   "golden-triangle-with-jodhpur",
   "golden-triangle-with-haridwar",
   "golden-triangle-with-orchha-khajuraho",
+  "golden-triangle-with-rajasthan",
+  // Royal Rajasthan (14 days) and Rural Rajasthan (18 days) are merged into the single 18-day tour below.
+  "exotic-rajasthan-14-days",
 ]);
 
 /** Client copy overrides for tours that stay in the catalogue. */
 const copyOverrides: Record<string, Partial<Tour>> = {
+  // The 3 to 7 day circuits shared one collage; give each its own set of photographs.
+  "golden-triangle-3-days": { collage: ["india-gate-hd", "taj-hd", "hawa-mahal-hd"] },
+  "golden-triangle-4-days": { collage: ["red-fort-arcade", "taj-front", "amber-hd"] },
+  "golden-triangle-6-days": { collage: ["humayun-hd", "itimad-hd", "city-palace-gate"] },
+  "golden-triangle-7-days": { collage: ["qutub", "taj-side", "jantar-mantar"] },
+  "rural-rajasthan-18-days": {
+    slug: "royal-rajasthan-18-days",
+    title: "Royal Rajasthan: Forts, Palaces & Village Trails",
+    summary: "Eighteen days through painted havelis, desert ramparts, lake palaces and tiger country, with rural Rajasthan along the way.",
+    description:
+      "One definitive journey through Rajasthan, royal and rural. Begin in Delhi, then loop west through the frescoed havelis of Mandawa, the camel-country fort of Bikaner, the golden ramparts of Jaisalmer and the blue-washed old city of Jodhpur. Continue to the marble temples of Ranakpur and the lake palaces of Udaipur, the hill forts of Chittorgarh and Bundi, the sacred ghats of Pushkar and pink Jaipur, with a tiger safari at Ranthambore before the Taj Mahal in Agra.",
+    tags: ["Rajasthan", "Forts & palaces", "Village life"],
+  },
   "golden-triangle-with-mandawa": {
     title: "The Royal Golden Triangle & Mandawa Fresco Trail",
     summary: "Imperial Delhi, the marble poetry of Agra, Jaipur's royal pink sandstone, and the open-air painted havelis of Shekhawati.",

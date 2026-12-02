@@ -23,8 +23,8 @@ function InlayMotif({ className }: { className?: string }) {
   const bloom = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, scale: 0.4 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] as const } };
   return (
-    <svg viewBox="0 0 200 200" fill="none" stroke="var(--gold)" strokeWidth="0.9" className={cn("size-full", className)} aria-hidden>
-      <motion.g style={ORIGIN} animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 120, repeat: Infinity, ease: "linear" }}>
+    <svg viewBox="0 0 200 200" fill="none" stroke="var(--gold)" strokeWidth="0.9" className={cn("size-full motion-safe:animate-[spin_120s_linear_infinite]", className)} aria-hidden>
+      <g>
         <motion.polygon points={star} style={ORIGIN} {...bloom(0.1)} />
         <motion.circle cx={C} cy={C} r="97" strokeDasharray="1.5 4" style={ORIGIN} {...bloom(0.2)} />
         {petals.map((deg, i) => (
@@ -39,7 +39,7 @@ function InlayMotif({ className }: { className?: string }) {
         ))}
         <motion.circle cx={C} cy={C} r="9" style={ORIGIN} {...bloom(1.3)} />
         <motion.circle cx={C} cy={C} r="3" fill="var(--gold)" style={ORIGIN} {...bloom(1.4)} />
-      </motion.g>
+      </g>
     </svg>
   );
 }
@@ -55,7 +55,7 @@ export function AboutHero() {
       <div className="container-x grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <motion.p {...rise(0)} className="text-xs font-medium uppercase tracking-[0.24em] text-gold">About Discovery Taj</motion.p>
-          <motion.h1 {...rise(0.1)} className="mt-5 font-display text-h1 leading-[0.95]">
+          <motion.h1 {...rise(0.1)} className="mt-5 font-display text-h1 leading-[1.08]">
             Born in the shadow of the <span className="italic text-gold">Taj Mahal</span>
           </motion.h1>
           <motion.p {...rise(0.25)} className="mt-8 max-w-[52ch] border-l-2 border-gold/60 pl-5 font-display text-2xl leading-snug text-fg/90 sm:text-3xl">
@@ -66,17 +66,17 @@ export function AboutHero() {
               <MessageCircle aria-hidden className="size-5" /> WhatsApp {site.phone}
             </a>
             <a href={`tel:${site.phone.replace(/\s/g, "")}`} className={buttonClass("secondary", "lg")}>
-              <Phone aria-hidden className="size-5" /> Call us
+              <Phone aria-hidden className="size-5" /> Call {site.alternatePhone}
             </a>
           </motion.div>
         </div>
 
         <motion.div {...(reduce ? {} : { initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] as const } })} className="relative mx-auto aspect-square w-full max-w-[34rem]">
-          <div className="absolute inset-[9%] overflow-hidden rounded-full border border-gold/40 shadow-e3">
-            <SafeImage name="taj-mehtab" priority sizes="(min-width: 1024px) 30vw, 80vw" alt="The Taj Mahal seen across the Yamuna from Mehtab Bagh" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
+          <InlayMotif className="absolute inset-0 opacity-70" />
+          <div className="absolute inset-x-[22%] bottom-[8%] top-[12%] overflow-hidden rounded-t-[999px] rounded-b-2xl border border-gold/50 shadow-e3">
+            <SafeImage name="taj-mehtab" focal="50% 30%" priority sizes="(min-width: 1024px) 24vw, 70vw" alt="The Taj Mahal seen across the Yamuna from Mehtab Bagh" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
           </div>
-          <InlayMotif className="absolute inset-0" />
         </motion.div>
       </div>
     </section>

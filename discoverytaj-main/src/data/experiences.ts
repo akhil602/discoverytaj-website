@@ -1,4 +1,4 @@
-﻿import type { Experience } from "./types";
+import type { Experience } from "./types";
 
 /** The six homepage pillars. Append a record to add a seventh. */
 export const experiences: Experience[] = [
@@ -38,7 +38,7 @@ export const experiences: Experience[] = [
     id: "royal",
     title: "Royal",
     headline: "Sleep in History: Handpicked Heritage Hotels",
-    blurb: "Trade standard hotel corridors for candlelit courtyards, carved jharokha balconies, and aristocratic warmth. Featuring stays at Hotel Vijay Niwas Palace alongside a curated portfolio of royal residences.",
+    blurb: "Trade standard hotel corridors for candlelit courtyards, carved jharokha balconies, and aristocratic warmth. Stay in a curated portfolio of royal residences, each chosen for its character and warmth.",
     image: "city-palace",
     interest: "architecture",
   },

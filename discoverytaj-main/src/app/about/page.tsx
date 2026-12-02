@@ -4,11 +4,11 @@ import { AboutHero } from "@/components/about/AboutHero";
 import { RouteMap } from "@/components/about/RouteMap";
 import { DifferenceSwitcher } from "@/components/about/DifferenceSwitcher";
 import { SignatureSelector, type Mood } from "@/components/about/SignatureSelector";
+import { MeetHarry } from "@/components/about/MeetHarry";
 import { getTour } from "@/data/tours";
 import { ButtonLink } from "@/components/common/Button";
-import { SafeImage } from "@/components/common/SafeImage";
 import { Reveal } from "@/components/common/Reveal";
-import { Section, SectionHeading, SpotlightCard } from "@/components/common/primitives";
+import { Section, SpotlightCard } from "@/components/common/primitives";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -20,7 +20,7 @@ const moodDefs: { id: string; label: string; slugs: string[] }[] = [
   { id: "sunrise", label: "Sunrise & Architecture", slugs: ["sunrise-taj-mahal-tour-from-delhi", "same-day-taj-mahal-sunrise-tour-ex-agra", "private-taj-mahal-tour-from-delhi"] },
   { id: "royal", label: "Royal Heritage Hotels", slugs: ["golden-triangle-with-mandawa", "udaipur-jawai-jodhpur-6-days", "golden-triangle-luxury-7-days"] },
   { id: "food-night", label: "Street Food & Night Views", slugs: ["agra-street-food-tuk-tuk-safari", "delhi-night-view-tour", "jaipur-night-view-tour"] },
-  { id: "wild", label: "Wild Safaris & Village Life", slugs: ["udaipur-jawai-jodhpur-6-days", "village-tours-in-rajasthan", "rural-rajasthan-18-days"] },
+  { id: "wild", label: "Wild Safaris & Village Life", slugs: ["udaipur-jawai-jodhpur-6-days", "village-tours-in-rajasthan", "royal-rajasthan-18-days"] },
   { id: "spiritual", label: "Spiritual Trails", slugs: ["mathura-vrindavan-tour", "delhi-night-view-tour", "delhi-full-day-city-tour"] },
 ];
 
@@ -41,24 +41,7 @@ export default function AboutPage() {
       <DifferenceSwitcher />
       <SignatureSelector moods={moods} />
 
-      <Section>
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
-            <SectionHeading eyebrow="Our story" title={<>From tour executive to <span className="italic text-gold">Discovery Taj</span></>} />
-            <div className="mt-8 space-y-5 text-lg text-muted">
-              <p>I&apos;m Harry. I started my career as a professional tour executive and explored many places across India. Through this exploration I met many people from different countries. My friends and colleagues suggested that I share my experience through a travel company.</p>
-              <p>With the help of my business partner, we started our travel company under the name &ldquo;Discovery Taj&rdquo;. Our objective is to give all possible services to make a tour with memories.</p>
-              <p>Now, with years of experience, I am doing well in this field and have repeat guests from all over the world. Our head office is in Agra, and we have associate offices in Khajuraho, Varanasi and Rajasthan.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line shadow-e3">
-              <SafeImage name="taj-mehtab" sizes="(min-width: 1024px) 45vw, 100vw" alt="The Taj Mahal viewed across the Yamuna from Mehtab Bagh" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-            </div>
-          </Reveal>
-        </div>
-      </Section>
+      <MeetHarry />
 
       <Section tone="raised">
         <div className="container-x grid gap-6 md:grid-cols-2">

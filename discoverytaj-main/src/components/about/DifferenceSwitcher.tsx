@@ -1,16 +1,18 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Compass, Hotel, Sunrise, BookOpen, type LucideIcon } from "lucide-react";
+import { Check, Compass, Hotel, Sunrise, BookOpen, X, type LucideIcon } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
+import { SafeImage } from "@/components/common/SafeImage";
+import type { ImageKey } from "@/config/images";
 import { SectionHeading } from "@/components/common/primitives";
 import { cn } from "@/lib/cn";
 
-const pillars: { title: string; icon: LucideIcon; ordinary: string; ours: string }[] = [
-  { title: "Dawn-First Timing", icon: Sunrise, ordinary: "Arrive mid-morning with every other coach: long queues, crowds in your frame and harsh midday light.", ours: "At the gates before first light. The Taj turns pearl-grey to molten gold while the world still sleeps." },
-  { title: "Born-and-Raised Storytellers", icon: BookOpen, ordinary: "Rehearsed scripts from guides who rotate from city to city and recite the same facts.", ours: "Storytellers born and raised here, who know the lanes, the families and the legends first-hand." },
-  { title: "Palace & Boutique Stays", icon: Hotel, ordinary: "Standard hotel corridors by the highway, indistinguishable from any other city.", ours: "Candlelit courtyards, carved jharokha balconies and aristocratic warmth in handpicked heritage stays." },
-  { title: "Zero-Rush Bespoke Pacing", icon: Compass, ordinary: "A fixed schedule and a long list of stops, each ticked off in the same forty minutes.", ours: "Your pace, your private car. Linger where it moves you and skip what doesn't." },
+const pillars: { title: string; icon: LucideIcon; image: ImageKey; ordinary: string; ours: string }[] = [
+  { title: "Dawn-First Timing", icon: Sunrise, image: "hero-taj-sunrise", ordinary: "Arrive mid-morning with every other coach: long queues, crowds in your frame and harsh midday light.", ours: "At the gates before first light. The Taj turns pearl-grey to molten gold while the world still sleeps." },
+  { title: "Born-and-Raised Storytellers", icon: BookOpen, image: "why-local", ordinary: "Rehearsed scripts from guides who rotate from city to city and recite the same facts.", ours: "Storytellers born and raised here, who know the lanes, the families and the legends first-hand." },
+  { title: "Palace & Boutique Stays", icon: Hotel, image: "city-palace", ordinary: "Standard hotel corridors by the highway, indistinguishable from any other city.", ours: "Candlelit courtyards, carved jharokha balconies and aristocratic warmth in handpicked heritage stays." },
+  { title: "Zero-Rush Bespoke Pacing", icon: Compass, image: "why-flexible", ordinary: "A fixed schedule and a long list of stops, each ticked off in the same forty minutes.", ours: "Your pace, your private car. Linger where it moves you and skip what doesn't." },
 ];
 
 const modes = [
@@ -61,19 +63,43 @@ export function DifferenceSwitcher() {
         </div>
 
         <div role="tabpanel" id="diff-panel" aria-labelledby={`diff-tab-${mode}`} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p, i) => (
-            <motion.article
-              key={`${p.title}-${mode}`}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: reduce ? 0 : i * 0.06 }}
-              className={cn("flex flex-col rounded-xl border p-7 shadow-e1", mode === "ours" ? "border-gold/50 bg-gold/[0.07]" : "border-line bg-surface")}
-            >
-              <p.icon aria-hidden className={cn("size-8", mode === "ours" ? "text-gold" : "text-muted")} />
-              <h3 className="mt-6 font-display text-2xl">{p.title}</h3>
-              <p className="mt-3 text-muted">{mode === "ours" ? p.ours : p.ordinary}</p>
-            </motion.article>
-          ))}
+          {pillars.map((p, i) =>
+            mode === "ours" ? (
+              <motion.article
+                key={`${p.title}-ours`}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: reduce ? 0 : i * 0.07 }}
+                className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-xl border border-gold/50 shadow-e3"
+              >
+                <SafeImage name={p.image} alt="" sizes="(min-width: 1024px) 24vw, 90vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.05]" />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/10" />
+                <div className="relative p-6 text-white">
+                  <span className="grid size-10 place-items-center rounded-full border border-gold/60 bg-black/30 text-gold backdrop-blur-sm">
+                    <p.icon aria-hidden className="size-5" />
+                  </span>
+                  <h3 className="mt-5 font-display text-3xl leading-tight">{p.title}</h3>
+                  <p className="mt-3 flex gap-2.5 text-[0.95rem] leading-relaxed text-white/85">
+                    <Check aria-hidden className="mt-1 size-4 shrink-0 text-gold" /> {p.ours}
+                  </p>
+                </div>
+              </motion.article>
+            ) : (
+              <motion.article
+                key={`${p.title}-ordinary`}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: reduce ? 0 : i * 0.07 }}
+                className="flex min-h-[26rem] flex-col justify-end rounded-xl border border-dashed border-line-strong bg-fg/[0.03] p-6 grayscale"
+              >
+                <span className="grid size-10 place-items-center rounded-full border border-line-strong text-muted">
+                  <X aria-hidden className="size-5" />
+                </span>
+                <h3 className="mt-5 text-xl font-medium text-muted">{p.title}</h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted/80">{p.ordinary}</p>
+              </motion.article>
+            ),
+          )}
         </div>
       </div>
     </section>

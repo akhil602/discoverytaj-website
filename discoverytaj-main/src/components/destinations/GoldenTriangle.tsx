@@ -62,7 +62,7 @@ export function GoldenTriangle({ standalone = false }: { standalone?: boolean })
 
                   <article className="group relative overflow-hidden rounded-xl border border-line bg-surface shadow-e1 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-e2">
                     <div className="relative aspect-[4/4.4] overflow-hidden">
-                      <SafeImage name={d.image} alt={`${d.name}: ${d.blurb}`} sizes="(min-width: 1024px) 30vw, 90vw" className="transition-transform duration-[1200ms] [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.06]" />
+                      <SafeImage name={d.image} alt={`${d.name}: ${d.blurb}`} sizes="(min-width: 1024px) 30vw, 90vw" className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.06]" />
                       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                         <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold">

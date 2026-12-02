@@ -11,7 +11,7 @@ import { useCurrency } from "@/lib/currencyStore";
 import { Button } from "@/components/common/Button";
 import { TourCard } from "./TourCard";
 
-type Sort = "recommended" | "rating" | "duration";
+type Sort = "recommended" | "duration";
 type DurationBand = "any" | "1" | "2-3" | "4-5" | "6+";
 
 interface Filters {
@@ -19,7 +19,6 @@ interface Filters {
   destination: DestinationId | "all";
   duration: DurationBand;
   style: TravelStyle | "all";
-  minRating: number;
   sort: Sort;
   category: TourCategory | "all";
   interest: Interest | "all";
@@ -30,7 +29,6 @@ const DEFAULTS: Filters = {
   destination: "all",
   duration: "any",
   style: "all",
-  minRating: 0,
   sort: "recommended",
   category: "all",
   interest: "all",
@@ -55,7 +53,6 @@ const DURATIONS: { v: DurationBand; l: string }[] = [
 ];
 const SORTS: { v: Sort; l: string }[] = [
   { v: "recommended", l: "Recommended" },
-  { v: "rating", l: "Top rated" },
   { v: "duration", l: "Shortest first" },
 ];
 
@@ -79,8 +76,6 @@ function parse(q: URLSearchParams): Filters {
   if (du && DURATIONS.some((x) => x.v === du)) f.duration = du as DurationBand;
   const st = q.get("style");
   if (st && STYLES.some((x) => x.v === st)) f.style = st as TravelStyle;
-  const mr = Number(q.get("rating"));
-  if ([4, 4.5, 4.8].includes(mr)) f.minRating = mr;
   const so = q.get("sort");
   if (so && SORTS.some((x) => x.v === so)) f.sort = so as Sort;
   const ca = q.get("category");
@@ -93,7 +88,7 @@ function parse(q: URLSearchParams): Filters {
 function toQuery(f: Filters) {
   const q = new URLSearchParams();
   (Object.keys(DEFAULTS) as (keyof Filters)[]).forEach((k) => {
-    if (f[k] !== DEFAULTS[k]) q.set(k === "minRating" ? "rating" : k, String(f[k]));
+    if (f[k] !== DEFAULTS[k]) q.set(k, String(f[k]));
   });
   return q.toString();
 }
@@ -154,15 +149,12 @@ export function ToursExplorer() {
       if (f.destination !== "all" && !t.destinations.includes(f.destination)) return false;
       if (!inBand(t.days, f.duration)) return false;
       if (f.style !== "all" && !t.styles.includes(f.style)) return false;
-      // Tours without a published rating cannot satisfy an active rating filter.
-      if (f.minRating > 0 && (t.rating === undefined || t.rating < f.minRating)) return false;
       if (f.category !== "all" && t.category !== f.category) return false;
       if (f.interest !== "all" && !t.interests.includes(f.interest)) return false;
       return true;
     });
     const by: Record<Sort, (a: (typeof tours)[number], b: (typeof tours)[number]) => number> = {
       recommended: (a, b) => Number(!!b.featured) - Number(!!a.featured) || (a.featured ? tours.indexOf(a) - tours.indexOf(b) : (b.reviews ?? 0) - (a.reviews ?? 0)),
-      rating: (a, b) => (b.rating ?? 0) - (a.rating ?? 0) || (b.reviews ?? 0) - (a.reviews ?? 0),
       duration: (a, b) => a.days - b.days,
     };
     return [...list].sort(by[f.sort]);
@@ -226,16 +218,6 @@ export function ToursExplorer() {
           {STYLES.map((s) => (
             <button key={s.v} type="button" aria-pressed={f.style === s.v} className={chip(f.style === s.v)} onClick={() => update("style", s.v)}>
               {s.l}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="mb-3 text-sm font-medium">Rating</legend>
-        <div className="flex flex-wrap gap-2">
-          {[0, 4, 4.5, 4.8].map((r) => (
-            <button key={r} type="button" aria-pressed={f.minRating === r} className={chip(f.minRating === r)} onClick={() => update("minRating", r)}>
-              {r === 0 ? "Any" : `${r}+`}
             </button>
           ))}
         </div>

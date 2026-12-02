@@ -9,7 +9,7 @@ type Variant = "primary" | "secondary" | "ghost" | "glass";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "group/btn relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[background-color,color,border-color,box-shadow,opacity,transform] duration-300 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
+  "group/btn relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[background-color,color,border-color,box-shadow,opacity,transform] duration-200 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 const variants: Record<Variant, string> = {
   primary:
     "bg-gold text-gold-fg shadow-[0_8px_30px_-8px_color-mix(in_oklab,var(--gold)_70%,transparent)] hover:shadow-[0_12px_40px_-8px_color-mix(in_oklab,var(--gold)_90%,transparent)] hover:brightness-110",

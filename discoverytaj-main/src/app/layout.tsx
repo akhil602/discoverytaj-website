@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Cormorant_Garamond, Geist_Mono, Jost } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { site } from "@/config/site";
@@ -9,15 +9,9 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { AssistantLoader } from "@/components/ai/AssistantLoader";
 import { ScrollKeeper } from "@/components/common/ScrollKeeper";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "optional" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "optional",
-});
+const jost = Jost({ variable: "--font-jost", subsets: ["latin"], display: "swap" });
+const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -58,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}
+      className={`${geistMono.variable} ${jost.variable} ${cormorant.variable}`}
     >
       <body className="min-h-dvh flex flex-col">
         <Script id="theme-init" strategy="beforeInteractive">

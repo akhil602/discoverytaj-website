@@ -1,4 +1,4 @@
-export type ImageKey = "hero-taj-sunrise" | "taj-front" | "taj-reflection" | "taj-mehtab" | "agra-fort" | "agra-fort-moat" | "itimad" | "fatehpur" | "fatehpur-2" | "amber" | "amber-2" | "hawa-mahal" | "city-palace" | "city-palace-2" | "jantar-mantar" | "jaipur-bazaar" | "jaipur-street" | "qutub" | "india-gate" | "humayun" | "red-fort" | "chandni-chowk" | "jama-masjid" | "prem-mandir" | "banke-bihari" | "vishram-ghat" | "thali" | "thali-2" | "hero-taj-sunset" | "hero-red-fort" | "hero-humayun" | "hero-amber" | "hawa-mahal-hd" | "taj-hd" | "india-gate-hd" | "humayun-hd" | "red-fort-arcade" | "taj-side" | "itimad-hd" | "agra-fort-gate" | "amber-hd" | "city-palace-gate" | "why-local" | "why-flexible" | "why-planning" | "why-pricing" | "why-support" | "pangong" | "ladakh-monastery" | "khardung" | "udaipur" | "jodhpur" | "jaisalmer" | "pushkar" | "ranakpur" | "chittorgarh" | "dal-lake" | "bikaner" | "bundi" | "ranthambore" | "bharatpur" | "chambal" | "haridwar" | "rishikesh" | "khajuraho" | "orchha" | "varanasi" | "kanha" | "bandhavgarh" | "tadoba" | "kerala-backwaters" | "munnar" | "mysore" | "gir-lion" | "blackbuck" | "ahmedabad" | "gondal" | "abhaneri" | "nubra" | "manali-rohtang" | "mandawa" | "amritsar" | "mumbai" | "rann-wild-ass" | "periyar" | "ajmer" | "car-economy" | "car-luxury" | "car-suv" | "car-coach" | "car-tempo";
+export type ImageKey = "india-gate-night" | "hawa-mahal-night" | "hero-night-red-fort" | "hero-night-amber" | "hero-night-humayun" | "hero-taj-sunrise" | "taj-front" | "taj-reflection" | "taj-mehtab" | "agra-fort" | "agra-fort-moat" | "itimad" | "fatehpur" | "fatehpur-2" | "amber" | "amber-2" | "hawa-mahal" | "city-palace" | "city-palace-2" | "jantar-mantar" | "jaipur-bazaar" | "jaipur-street" | "qutub" | "india-gate" | "humayun" | "red-fort" | "chandni-chowk" | "jama-masjid" | "prem-mandir" | "banke-bihari" | "vishram-ghat" | "thali" | "thali-2" | "hero-taj-sunset" | "hero-red-fort" | "hero-humayun" | "hero-amber" | "hawa-mahal-hd" | "taj-hd" | "india-gate-hd" | "humayun-hd" | "red-fort-arcade" | "taj-side" | "itimad-hd" | "agra-fort-gate" | "amber-hd" | "city-palace-gate" | "why-local" | "why-flexible" | "why-planning" | "why-pricing" | "why-support" | "pangong" | "ladakh-monastery" | "khardung" | "udaipur" | "jodhpur" | "jaisalmer" | "pushkar" | "ranakpur" | "chittorgarh" | "dal-lake" | "bikaner" | "bundi" | "ranthambore" | "bharatpur" | "chambal" | "haridwar" | "rishikesh" | "khajuraho" | "orchha" | "varanasi" | "kanha" | "bandhavgarh" | "tadoba" | "kerala-backwaters" | "munnar" | "mysore" | "gir-lion" | "blackbuck" | "ahmedabad" | "gondal" | "abhaneri" | "nubra" | "manali-rohtang" | "mandawa" | "amritsar" | "mumbai" | "rann-wild-ass" | "periyar" | "ajmer" | "car-economy" | "car-luxury" | "car-suv" | "car-coach" | "car-tempo";
 
 export interface ImageAsset {
   src: string;
@@ -267,6 +267,51 @@ export const images: Record<ImageKey, ImageAsset> = {
           "author": "Muhammad Mahdi Karim, Stitching assisted by Benh",
           "license": "GFDL 1.2",
           "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Sunset.jpg"
+      }
+  },
+  "hero-night-red-fort": {
+      "src": "/images/hero-night-red-fort.webp",
+      "alt": "Lahori Gate of the Red Fort lit up at night",
+      "credit": {
+          "author": "Ronakshah1990",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lahori_Gate,_Red_Fort,_Delhi_-_Lit_up_at_night.jpg"
+      }
+  },
+  "india-gate-night": {
+      "src": "/images/india-gate-night.webp",
+      "alt": "India Gate floodlit at night in New Delhi",
+      "credit": {
+          "author": "Yash stealth",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:India_Gate_at_night_.JPG"
+      }
+  },
+  "hawa-mahal-night": {
+      "src": "/images/hawa-mahal-night.webp",
+      "alt": "Hawa Mahal in Jaipur lit orange against the night sky",
+      "credit": {
+          "author": "Rafatalam100",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_Jaipur_A_Night_View-1.jpg"
+      }
+  },
+  "hero-night-amber": {
+      "src": "/images/hero-night-amber.webp",
+      "alt": "Amber Fort glowing amber at night, mirrored in Maota Lake",
+      "credit": {
+          "author": "Devendracarpenter",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Amber_fort_in_night_and_reflection_of_it_in_water.jpg"
+      }
+  },
+  "hero-night-humayun": {
+      "src": "/images/hero-night-humayun.webp",
+      "alt": "Humayun's Tomb lit against the night sky",
+      "credit": {
+          "author": "Shagil Kannur",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Humayun%27s_Tomb_at_night_05.jpg"
       }
   },
   "hero-red-fort": {

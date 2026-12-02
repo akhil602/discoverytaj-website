@@ -41,8 +41,8 @@ export const coreTours: Tour[] = [
       "Experience the capital transformed under starlight. Glide past an illuminated India Gate, Rashtrapati Bhavan, Gurudwara Bangla Sahib's shimmering sarovar, and historic domes glowing against the night sky—cool, uncrowded, and atmospheric.",
     tags: ["Night experience", "Delhi"],
     highlights: ["Illuminated India Gate", "Rashtrapati Bhavan", "Gurudwara Bangla Sahib's sarovar", "Cool, uncrowded evening streets"],
-    image: "india-gate-hd",
-    gallery: ["india-gate-hd", "india-gate", "humayun-hd", "red-fort-arcade"],
+    image: "india-gate-night",
+    gallery: ["india-gate-night", "india-gate-hd", "humayun-hd", "red-fort-arcade"],
     itinerary: [stop("Evening", "Delhi after dark", "A four-hour night circuit of Lutyens' Delhi.", ["India Gate", "Rashtrapati Bhavan", "Gurudwara Bangla Sahib"])],
   }),
   core({
@@ -61,8 +61,8 @@ export const coreTours: Tour[] = [
       "Watch Jaipur's terracotta facades, Hawa Mahal's honeycombed windows, and Albert Hall Museum come alive in golden illumination. Includes a panoramic night overlook of the city lights and a stroll through vibrant evening bazaars.",
     tags: ["Night experience", "Jaipur"],
     highlights: ["Hawa Mahal lit at night", "Albert Hall Museum", "Panoramic night overlook", "Evening bazaar stroll"],
-    image: "hawa-mahal-hd",
-    gallery: ["hawa-mahal-hd", "hawa-mahal", "jaipur-bazaar", "city-palace-gate"],
+    image: "hawa-mahal-night",
+    gallery: ["hawa-mahal-night", "hawa-mahal-hd", "jaipur-bazaar", "city-palace-gate"],
     itinerary: [stop("Evening", "Jaipur after dark", "A four-hour night circuit of the Pink City.", ["Hawa Mahal", "Albert Hall Museum", "Night overlook", "Evening bazaars"])],
   }),
   core({

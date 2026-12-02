@@ -38,7 +38,7 @@ export function WhyUs() {
                   alt=""
                   focal={f.focal}
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="-z-20 transition-transform duration-[1400ms] [transition-timing-function:var(--ease-out-expo)] group-hover/f:scale-[1.07]"
+                  className="-z-20 transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/f:scale-[1.07]"
                 />
                 <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,13,18,0.35)_0%,rgba(11,13,18,0.15)_35%,rgba(11,13,18,0.88)_100%)]" />
                 <span className="grid size-12 place-items-center rounded-full border border-white/30 bg-black/35 text-gold backdrop-blur-sm transition-transform duration-500 group-hover/f:-rotate-6 group-hover/f:scale-110">

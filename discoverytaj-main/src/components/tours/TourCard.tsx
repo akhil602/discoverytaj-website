@@ -41,7 +41,7 @@ export function TourCard({ tour, variant = "default", priority, className }: Pro
             alt=""
             priority={priority}
             sizes={compact ? "(min-width: 1024px) 24vw, 80vw" : "(min-width: 1280px) 26vw, (min-width: 768px) 45vw, 100vw"}
-            className="transition-transform duration-[900ms] [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.07]"
+            className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.07]"
           />
         )}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />

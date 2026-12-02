@@ -3,7 +3,7 @@
 import Link from "@/components/common/Link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BedDouble, BookOpen, Car, Castle, ChevronDown, Compass, Handshake, Image as ImageIcon, Landmark, Mail, Map, MapPin, Menu, Mountain, PawPrint, Phone, Sparkles, Sun, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, BookOpen, Car, Castle, ChevronDown, Compass, Handshake, Image as ImageIcon, Landmark, Mail, Map, MapPin, Menu, MessageCircle, Mountain, PawPrint, Phone, Sparkles, Sun, UsersRound, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/config/site";
 import { cn } from "@/lib/cn";
@@ -75,21 +75,52 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4"
+        data-theme={overImage ? "dark" : undefined}
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-500",
+          overImage ? "bg-gradient-to-b from-black/65 via-black/25 to-transparent text-white" : "border-b border-gold/25 bg-bg/90 text-fg shadow-e2 backdrop-blur-xl",
+        )}
       >
+        {/* Utility bar: concierge contact, collapses once the page scrolls */}
         <div
-          data-theme={overImage ? "dark" : undefined}
           className={cn(
-            "mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 rounded-full px-4 transition-[background-color,border-color,box-shadow,color] duration-500 sm:px-6",
-            overImage ? "border border-white/10 bg-black/20 text-white" : "glass text-fg shadow-e2",
+            "hidden overflow-hidden border-b text-[0.8rem] transition-[max-height,opacity] duration-500 xl:block",
+            overImage ? "border-white/15" : "border-line",
+            scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
           )}
         >
+          <div className="mx-auto flex h-10 max-w-[1320px] items-center justify-between px-6">
+            <p className="hidden text-[0.7rem] uppercase tracking-[0.22em] opacity-80 2xl:block">Private journeys across India</p>
+            <div className="flex items-center gap-7">
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+                <Phone aria-hidden className="size-3.5 text-gold" /> {site.phone}
+              </a>
+              <a href={`tel:${site.alternatePhone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+                <Phone aria-hidden className="size-3.5 text-gold" /> {site.alternatePhone}
+              </a>
+              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+                <MessageCircle aria-hidden className="size-3.5 text-gold" /> WhatsApp
+              </a>
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+                <Mail aria-hidden className="size-3.5 text-gold" /> {site.email}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto flex h-[4.5rem] max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-6">
           <Logo />
 
-          <nav aria-label="Primary" className="hidden items-center gap-0.5 whitespace-nowrap xl:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1 whitespace-nowrap xl:flex">
             {nav.primary.map((item) => {
               const active = isActive(pathname, item.href);
               const hasChildren = "children" in item;
+              const underline = (
+                <span
+                  aria-hidden
+                  className={cn("absolute inset-x-3 bottom-1.5 h-px origin-left bg-gold transition-transform duration-300 group-hover/nav:scale-x-100", active ? "scale-x-100" : "scale-x-0")}
+                />
+              );
               return (
                 <div
                   key={item.label}
@@ -103,20 +134,20 @@ export function SiteHeader() {
                       aria-expanded={menu === item.label}
                       aria-haspopup="true"
                       onClick={() => setMenu(menu === item.label ? null : item.label)}
-                      className="relative flex min-h-11 items-center gap-1 rounded-full px-3 text-sm 2xl:px-4 font-medium"
+                      className="group/nav relative flex min-h-11 items-center gap-1 px-3 text-[0.9rem] font-medium tracking-wide 2xl:px-4"
                     >
-                      {active && <ActivePill />}
-                      <span className="relative">{item.label}</span>
-                      <ChevronDown aria-hidden className={cn("relative size-4 transition-transform duration-300", menu === item.label && "rotate-180")} />
+                      <span>{item.label}</span>
+                      <ChevronDown aria-hidden className={cn("size-3.5 opacity-70 transition-transform duration-300", menu === item.label && "rotate-180")} />
+                      {underline}
                     </button>
                   ) : (
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className="relative flex min-h-11 items-center rounded-full px-3 text-sm font-medium opacity-90 2xl:px-4 transition-opacity hover:opacity-100"
+                      className="group/nav relative flex min-h-11 items-center px-3 text-[0.9rem] font-medium tracking-wide 2xl:px-4"
                     >
-                      {active && <ActivePill />}
-                      <span className="relative">{item.label}</span>
+                      {item.label}
+                      {underline}
                     </Link>
                   )}
 
@@ -148,20 +179,14 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            <div className="hidden items-center gap-1.5 whitespace-nowrap xl:flex">
-              <Link
-                href="/ai-trip-planner/"
-                className={cn(
-                  "gradient-border group/ai inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors",
-                  overImage ? "hover:bg-white/10" : "hover:bg-fg/5",
-                )}
-              >
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="hidden items-center gap-3 whitespace-nowrap xl:flex">
+              <Link href="/ai-trip-planner/" className="group/ai inline-flex min-h-11 items-center gap-2 px-2 text-[0.9rem] font-medium tracking-wide transition-colors hover:text-gold">
                 <Sparkles aria-hidden className="size-4 text-gold transition-transform duration-500 group-hover/ai:rotate-12 group-hover/ai:scale-110" />
                 AI Trip Planner
               </Link>
               <Link href="/contact/?intent=book" className={buttonClass("primary", "sm")}>
-                Enquire Now
+                Request a Quote
               </Link>
             </div>
             <ThemeToggle />
@@ -174,30 +199,6 @@ export function SiteHeader() {
             >
               <Menu aria-hidden className="size-6" />
             </button>
-          </div>
-        </div>
-
-        {/* Contact strip under the navbar (desktop). Mirrors the nav's light/dark treatment. */}
-        <div className="mx-auto mt-2 hidden max-w-[1320px] justify-end pr-2 xl:flex">
-          <div
-            data-theme={overImage ? "dark" : undefined}
-            className={cn(
-              "flex items-center gap-5 rounded-full px-4 py-1.5 text-sm font-medium transition-[background-color,border-color,color] duration-500",
-              overImage ? "border border-white/10 bg-black/20 text-white" : "glass text-fg shadow-e1",
-            )}
-          >
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
-              <span aria-hidden className="grid size-6 place-items-center rounded-full bg-gold text-gold-fg">
-                <Phone className="size-3.5" />
-              </span>
-              {site.phone}
-            </a>
-            <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
-              <span aria-hidden className="grid size-6 place-items-center rounded-full bg-gold text-gold-fg">
-                <Mail className="size-3.5" />
-              </span>
-              {site.email}
-            </a>
           </div>
         </div>
       </header>
@@ -273,16 +274,5 @@ function DropdownPanel({ items, cta, onNavigate }: { items: readonly MenuItem[];
         </Link>
       )}
     </div>
-  );
-}
-
-function ActivePill() {
-  return (
-    <motion.span
-      layoutId="nav-active"
-      aria-hidden
-      className="absolute inset-0 rounded-full bg-current/10"
-      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-    />
   );
 }

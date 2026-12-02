@@ -18,7 +18,7 @@ export const site = {
   /** Offices named on the live About page. No addresses are published for them. */
   associateOffices: ["Khajuraho", "Varanasi", "Rajasthan"],
   /** Public TripAdvisor listing named on the reference website. */
-  tripadvisor: "https://www.tripadvisor.in/Attraction_Review-g297683-d10202899-Reviews-Discovery_Taj_India-Agra_Agra_District_Uttar_Pradesh.html",
+  tripadvisor: "https://www.tripadvisor.in/Attraction_Review-g297683-d10202899-Reviews-Discovery_Taj-Agra_Agra_District_Uttar_Pradesh.html",
   social: [
     { label: "Facebook", href: "https://www.facebook.com/DiscoveryTaj/", icon: "facebook" },
     { label: "X", href: "https://twitter.com/TajDiscovery", icon: "x" },
