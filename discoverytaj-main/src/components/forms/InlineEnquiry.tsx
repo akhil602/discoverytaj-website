@@ -8,8 +8,6 @@ import { Button } from "@/components/common/Button";
 import { DatePicker } from "@/components/common/DatePicker";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const HOTELS = ["Luxury hotel", "5-star hotel", "4-star hotel", "3-star hotel", "Budget hotel"];
-const CARS = ["Economy cars", "Luxury cars", "SUV / MUV car", "Tempo Traveller", "Coaches"];
 
 type Kind = "tour" | "car" | "hotel" | "service";
 
@@ -39,7 +37,7 @@ function F({ id, label, children, e }: { id: string; label: string; children: Re
  */
 export function InlineEnquiry({ subject, kind = "tour", className }: { subject: string; kind?: Kind; className?: string }) {
   const uid = useId();
-  const [v, setV] = useState({ name: "", email: "", phone: "", country: "", adults: "2", children: "0", date: "", hotel: "", carType: "", city: "", message: "" });
+  const [v, setV] = useState({ name: "", email: "", phone: "", adults: "2", date: "", message: "" });
   const [err, setErr] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -63,11 +61,6 @@ export function InlineEnquiry({ subject, kind = "tour", className }: { subject: 
         phone: v.phone.trim() || undefined,
         tour: subject,
         travelers: a,
-        children: Number(v.children) || undefined,
-        country: v.country.trim() || undefined,
-        hotelCategory: v.hotel || undefined,
-        carType: v.carType || undefined,
-        city: v.city.trim() || undefined,
         date: v.date || undefined,
         message: v.message.trim() || undefined,
       }),
@@ -85,9 +78,8 @@ export function InlineEnquiry({ subject, kind = "tour", className }: { subject: 
     );
   }
 
-  const showHotel = kind === "tour" || kind === "hotel";
   return (
-    <form onSubmit={onSubmit} noValidate aria-label={`Enquire about ${subject}`} className={cn("space-y-3.5", className)}>
+    <form onSubmit={onSubmit} noValidate aria-label={`Enquire about ${subject}`} className={cn("space-y-3", className)}>
       <F id={`${uid}-name`} label="Name *" e={err.name}>
         <input id={`${uid}-name`} autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} className={cn(field, err.name ? "border-danger" : "border-line-strong")} />
       </F>
@@ -98,46 +90,15 @@ export function InlineEnquiry({ subject, kind = "tour", className }: { subject: 
         <F id={`${uid}-phone`} label="Phone">
           <input id={`${uid}-phone`} type="tel" autoComplete="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} className={cn(field, "border-line-strong")} />
         </F>
-        <F id={`${uid}-country`} label="Country">
-          <input id={`${uid}-country`} autoComplete="country-name" value={v.country} onChange={(e) => set("country", e.target.value)} className={cn(field, "border-line-strong")} />
-        </F>
-        <F id={`${uid}-adults`} label="Adults *" e={err.adults}>
+        <F id={`${uid}-adults`} label="Travellers *" e={err.adults}>
           <input id={`${uid}-adults`} type="number" inputMode="numeric" min={1} max={50} value={v.adults} onChange={(e) => set("adults", e.target.value)} className={cn(field, err.adults ? "border-danger" : "border-line-strong")} />
-        </F>
-        <F id={`${uid}-children`} label="Children">
-          <input id={`${uid}-children`} type="number" inputMode="numeric" min={0} max={20} value={v.children} onChange={(e) => set("children", e.target.value)} className={cn(field, "border-line-strong")} />
         </F>
       </div>
       <F id={`${uid}-date`} label={kind === "hotel" ? "Check-in date" : kind === "car" ? "Start date" : "Tour start date"} e={err.date}>
         <DatePicker id={`${uid}-date`} value={v.date} onChange={(d) => set("date", d)} min={today()} invalid={!!err.date} />
       </F>
-      {showHotel && (
-        <F id={`${uid}-hotel`} label="Hotel category">
-          <select id={`${uid}-hotel`} value={v.hotel} onChange={(e) => set("hotel", e.target.value)} className={cn(field, "border-line-strong")}>
-            <option value="">No preference</option>
-            {HOTELS.map((h) => (
-              <option key={h}>{h}</option>
-            ))}
-          </select>
-        </F>
-      )}
-      {kind === "car" && (
-        <F id={`${uid}-car`} label="Car type">
-          <select id={`${uid}-car`} value={v.carType} onChange={(e) => set("carType", e.target.value)} className={cn(field, "border-line-strong")}>
-            <option value="">No preference</option>
-            {CARS.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </F>
-      )}
-      {(kind === "car" || kind === "hotel") && (
-        <F id={`${uid}-city`} label={kind === "car" ? "City you need the car" : "City you need the hotel"}>
-          <input id={`${uid}-city`} value={v.city} onChange={(e) => set("city", e.target.value)} className={cn(field, "border-line-strong")} />
-        </F>
-      )}
-      <F id={`${uid}-message`} label="More details">
-        <textarea id={`${uid}-message`} rows={3} maxLength={1500} value={v.message} onChange={(e) => set("message", e.target.value)} className={cn(field, "resize-y border-line-strong py-3")} />
+      <F id={`${uid}-message`} label="Message (optional)">
+        <textarea id={`${uid}-message`} rows={2} maxLength={1500} value={v.message} onChange={(e) => set("message", e.target.value)} className={cn(field, "resize-y border-line-strong py-3")} />
       </F>
 
       {result && !result.ok && (

@@ -30,7 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: t.title,
     description: t.summary,
-    openGraph: { title: t.title, description: t.summary, images: [img(t.image).src] },
+    alternates: { canonical: `/tours/${t.slug}/` },
+    openGraph: { title: t.title, description: t.summary, type: "website", url: `/tours/${t.slug}/`, images: [img(t.image).src] },
+    twitter: { card: "summary_large_image", title: t.title, description: t.summary, images: [img(t.image).src] },
   };
 }
 
@@ -45,6 +47,9 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
     "@type": "TouristTrip",
     name: tour.title,
     description: tour.summary,
+    url: `${site.url}/tours/${tour.slug}/`,
+    image: `${site.url}${img(tour.image).src}`,
+    provider: { "@type": "TravelAgency", name: site.name, url: site.url, telephone: site.phone, email: site.email },
     touristType: tour.styles,
     itinerary: tour.itinerary.map((i) => ({ "@type": "TouristAttraction", name: i.title })),
   };

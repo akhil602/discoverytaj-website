@@ -17,11 +17,6 @@ interface Values {
   phone: string;
   tour: string;
   travelers: string;
-  children: string;
-  country: string;
-  hotel: string;
-  city: string;
-  carType: string;
   date: string;
   message: string;
 }
@@ -29,8 +24,6 @@ type Errors = Partial<Record<keyof Values, string>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CUSTOM = "Custom / personalised journey";
-const HOTEL_CATEGORIES = ["Luxury hotel", "5-star hotel", "4-star hotel", "3-star hotel", "Budget hotel"];
-const CAR_TYPES = ["Economy cars", "Luxury cars", "SUV / MUV car", "Tempo Traveller", "Coaches"];
 
 function today() {
   const d = new Date();
@@ -71,11 +64,6 @@ export function EnquiryForm() {
     phone: "",
     tour: initialTour,
     travelers: String(Math.min(50, Math.max(1, Number(params.get("travelers")) || 2))),
-    children: "0",
-    country: "",
-    hotel: "",
-    city: "",
-    carType: "",
     date: "",
     message: params.get("days") ? `I'd like a ${params.get("days")}-day journey. Details from the AI Trip Planner demo:\n${params.get("summary")?.slice(0, 400) ?? ""}\n` : "",
   });
@@ -110,11 +98,6 @@ export function EnquiryForm() {
       phone: v.phone.trim() || undefined,
       tour: v.tour,
       travelers: Number(v.travelers),
-      children: Number(v.children) || undefined,
-      country: v.country.trim() || undefined,
-      hotelCategory: v.hotel || undefined,
-      city: v.city.trim() || undefined,
-      carType: v.carType || undefined,
       date: v.date || undefined,
       message: v.message.trim() || undefined,
     });
@@ -122,11 +105,6 @@ export function EnquiryForm() {
     setBusy(false);
   }
 
-  const isService = services.some((s) => s.enquiryLabel === v.tour);
-  const isCar = v.tour === getService("car-rental")?.enquiryLabel;
-  const isHotelSvc = v.tour === getService("hotel-booking")?.enquiryLabel;
-  const showCity = isCar || isHotelSvc;
-  const showHotel = !isService || isHotelSvc;
   const errorList = (Object.keys(errors) as (keyof Values)[]).filter((k) => errors[k]);
   const showErr = (k: keyof Values) => (touched[k] ? errors[k] : undefined);
 
@@ -141,7 +119,7 @@ export function EnquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Enquiry form" className="space-y-7">
+    <form onSubmit={onSubmit} noValidate aria-label="Enquiry form" className="space-y-5">
       <AnimatePresence>
         {errorList.length > 0 && Object.keys(touched).length > 0 && (
           <motion.div
@@ -169,7 +147,7 @@ export function EnquiryForm() {
         )}
       </AnimatePresence>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field id={`${uid}-name`} label="Full name" required error={showErr("name")}>
           <input id={`${uid}-name`} autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} onBlur={() => blur("name")} {...aria(`${uid}-name`, showErr("name"))} className={inputCls(!!showErr("name"))} />
         </Field>
@@ -199,51 +177,16 @@ export function EnquiryForm() {
             </optgroup>
           </select>
         </Field>
-        <Field id={`${uid}-country`} label="Country (optional)">
-          <input id={`${uid}-country`} autoComplete="country-name" value={v.country} onChange={(e) => set("country", e.target.value)} className={inputCls(false)} />
-        </Field>
         <Field id={`${uid}-travelers`} label="Number of travellers" required error={showErr("travelers")}>
           <input id={`${uid}-travelers`} type="number" inputMode="numeric" min={1} max={50} value={v.travelers} onChange={(e) => set("travelers", e.target.value)} onBlur={() => blur("travelers")} {...aria(`${uid}-travelers`, showErr("travelers"))} className={inputCls(!!showErr("travelers"))} />
         </Field>
-        <Field id={`${uid}-children`} label="Children (optional)">
-          <input id={`${uid}-children`} type="number" inputMode="numeric" min={0} max={20} value={v.children} onChange={(e) => set("children", e.target.value)} className={inputCls(false)} />
-        </Field>
-        {showHotel && (
-          <Field id={`${uid}-hotel`} label="Hotel category (optional)">
-            <select id={`${uid}-hotel`} value={v.hotel} onChange={(e) => set("hotel", e.target.value)} className={inputCls(false)}>
-              <option value="">No preference</option>
-              {HOTEL_CATEGORIES.map((h) => (
-                <option key={h} value={h}>
-                  {h}
-                </option>
-              ))}
-            </select>
-          </Field>
-        )}
-        {isCar && (
-          <Field id={`${uid}-car`} label="Car type (optional)">
-            <select id={`${uid}-car`} value={v.carType} onChange={(e) => set("carType", e.target.value)} className={inputCls(false)}>
-              <option value="">No preference</option>
-              {CAR_TYPES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </Field>
-        )}
-        {showCity && (
-          <Field id={`${uid}-city`} label={isCar ? "City you need the car" : "City you need the hotel"}>
-            <input id={`${uid}-city`} value={v.city} onChange={(e) => set("city", e.target.value)} className={inputCls(false)} />
-          </Field>
-        )}
         <Field id={`${uid}-date`} label="Preferred travel date" hint="Flexible? Leave blank." error={showErr("date")}>
           <DatePicker id={`${uid}-date`} value={v.date} onChange={(d) => set("date", d)} min={today()} invalid={!!showErr("date")} />
         </Field>
       </div>
 
-      <Field id={`${uid}-message`} label="Additional requirements" hint={`${v.message.length}/1500`} error={showErr("message")}>
-        <textarea id={`${uid}-message`} rows={5} value={v.message} onChange={(e) => set("message", e.target.value)} onBlur={() => blur("message")} {...aria(`${uid}-message`, showErr("message"), true)} className={cn(inputCls(!!showErr("message")), "min-h-36 resize-y py-4")} placeholder="Interests, dietary needs, mobility, celebrations…" />
+      <Field id={`${uid}-message`} label="Message (optional)" error={showErr("message")}>
+        <textarea id={`${uid}-message`} rows={3} value={v.message} onChange={(e) => set("message", e.target.value)} onBlur={() => blur("message")} {...aria(`${uid}-message`, showErr("message"), true)} className={cn(inputCls(!!showErr("message")), "min-h-24 resize-y py-3")} placeholder="Dates, interests, anything we should know" />
       </Field>
 
       <AnimatePresence>

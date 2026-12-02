@@ -31,7 +31,7 @@ export default function ContactPage() {
       />
       <div className="container-x grid gap-14 py-14 sm:py-20 lg:grid-cols-[1fr_380px] lg:gap-20">
         <div>
-          <Suspense fallback={<Skeleton className="h-[640px] rounded-lg" />}>
+          <Suspense fallback={<Skeleton className="h-[420px] rounded-lg" />}>
             <EnquiryForm />
           </Suspense>
         </div>
