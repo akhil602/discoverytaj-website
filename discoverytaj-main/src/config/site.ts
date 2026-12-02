@@ -8,17 +8,20 @@ export const site = {
   /** Business contact details, as published by Discovery Taj and confirmed by the site owner. */
   email: "info@discoverytaj.com",
   alternateEmail: "indiadiscoverytaj@gmail.com",
-  phone: "+91 78956 15836",
-  /** WhatsApp chat number (country code + number, digits only). Uses the primary mobile number; change if a different WhatsApp number is preferred. */
-  whatsapp: "917895615836",
+  phone: "+91 9997783182",
+  /** WhatsApp chat number (country code + number, digits only). Same number as the primary phone (concierge line). */
+  whatsapp: "919997783182",
   alternatePhone: "+91 98377 09602",
   address: "Shop No. 24, Neha Complex, Sewla Sarai, Gwalior Road, Agra 282001, Uttar Pradesh, India",
-  /** Second Agra office, as published on the live contact page. */
+  /** Google Maps listing for the Agra office, and its embeddable view of the same pin. */
+mapUrl: "https://maps.app.goo.gl/3nMz8FZPmAf7wb2h9",
+mapEmbed: "https://maps.google.com/maps?q=27.1554224,78.0605238&z=16&output=embed",
+/** Second Agra office, as published on the live contact page. */
   corporateOffice: "Shop No. 7, 2nd Floor, Prerna Plaza, opposite Courtyard by Marriott, near Trident Hotel, Fatehabad Road, Agra, India",
   /** Offices named on the live About page. No addresses are published for them. */
   associateOffices: ["Khajuraho", "Varanasi", "Rajasthan"],
   /** Public TripAdvisor listing named on the reference website. */
-  tripadvisor: "https://www.tripadvisor.in/Attraction_Review-g297683-d10202899-Reviews-Discovery_Taj_India-Agra_Agra_District_Uttar_Pradesh.html",
+  tripadvisor: "https://www.tripadvisor.in/Attraction_Review-g297683-d10202899-Reviews-Discovery_Taj-Agra_Agra_District_Uttar_Pradesh.html",
   social: [
     { label: "Facebook", href: "https://www.facebook.com/DiscoveryTaj/", icon: "facebook" },
     { label: "X", href: "https://twitter.com/TajDiscovery", icon: "x" },
@@ -35,7 +38,6 @@ export const nav = {
         { label: "Golden Triangle", href: "/tours/?category=golden-triangle", desc: "Delhi, Agra, Jaipur and extensions", icon: "landmark" },
         { label: "Rajasthan", href: "/tours/?category=rajasthan", desc: "Forts, palaces and desert towns", icon: "castle" },
         { label: "Same-day tours", href: "/tours/?category=day-tour", desc: "Agra, Delhi and Jaipur in a day", icon: "sun" },
-        { label: "Leh Ladakh & Kashmir", href: "/tours/?category=ladakh", desc: "High passes, lakes and monasteries", icon: "mountain" },
         { label: "Wildlife safaris", href: "/tours/?category=wildlife", desc: "Tigers, lions and national parks", icon: "paw" },
       ],
       cta: { label: "Design a custom journey", desc: "Tell us what you love and we'll plan it", href: "/ai-trip-planner/" },

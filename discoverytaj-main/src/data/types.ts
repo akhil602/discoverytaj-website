@@ -27,7 +27,7 @@ export type Interest =
   | "shopping"
   | "adventure";
 
-export type TourCategory = "golden-triangle" | "rajasthan" | "day-tour" | "ladakh" | "wildlife" | "city" | "spiritual" | "private";
+export type TourCategory = "golden-triangle" | "rajasthan" | "day-tour" | "wildlife" | "city" | "spiritual" | "private";
 
 export interface ItineraryStop {
   label: string; // "Day 1" or "05:30"
@@ -85,10 +85,12 @@ export interface Destination {
 
 export interface Experience {
   id: string;
+  /** Short pillar label, e.g. "Sunrise". */
   title: string;
+  headline: string;
+  /** Experiential copy shown on the card. */
   blurb: string;
   image: ImageKey;
-  size: "lg" | "md" | "sm";
   interest: Interest;
 }
 
@@ -99,7 +101,14 @@ export interface Article {
   category: string;
   readMinutes: number;
   image: ImageKey;
-  body: string[];
+  sections: ArticleSection[];
+}
+
+export interface ArticleSection {
+  heading: string;
+  paragraphs: string[];
+  image?: ImageKey;
+  alt?: string;
 }
 
 export interface Testimonial {

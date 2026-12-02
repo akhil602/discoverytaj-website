@@ -1,5 +1,8 @@
 import type { Tour } from "./types";
-import { sourceTours } from "./sourceTours";
+import { sourceTours as rawSourceTours } from "./sourceTours";
+import { coreTours } from "./coreTours";
+import { withTaxonomy } from "./tourTaxonomy";
+import { itineraryFills } from "./itineraryFills";
 
 const STD_INCLUDED = [
   "Private air-conditioned vehicle with driver",
@@ -335,8 +338,47 @@ const sampleTours: Tour[] = [
   },
 ];
 
-/** Canonical catalogue: tours published on discoverytaj.com first, then the sample tours. One record per tour. */
-export const tours: Tour[] = [...sourceTours, ...sampleTours];
+/** Prices are never published: priceFrom is dropped here so no listing, card, filter or search can show one. Visitors are sent to the contact page for a quote. */
+/** Golden Triangle extensions the client withdrew. Hidden from every listing, menu and search. Remove a slug to restore it. */
+const retiredSlugs = new Set([
+  "golden-triangle-with-ajmer-pushkar",
+  "golden-triangle-with-jodhpur",
+  "golden-triangle-with-haridwar",
+  "golden-triangle-with-orchha-khajuraho",
+  "golden-triangle-with-rajasthan",
+  // Royal Rajasthan (14 days) and Rural Rajasthan (18 days) are merged into the single 18-day tour below.
+  "exotic-rajasthan-14-days",
+]);
+
+/** Client copy overrides for tours that stay in the catalogue. */
+const copyOverrides: Record<string, Partial<Tour>> = {
+  // The 3 to 7 day circuits shared one collage; give each its own set of photographs.
+  "golden-triangle-3-days": { collage: ["india-gate-hd", "taj-hd", "hawa-mahal-hd"] },
+  "golden-triangle-4-days": { collage: ["red-fort-arcade", "taj-front", "amber-hd"] },
+  "golden-triangle-6-days": { collage: ["humayun-hd", "itimad-hd", "city-palace-gate"] },
+  "golden-triangle-7-days": { collage: ["qutub", "taj-side", "jantar-mantar"] },
+  "rural-rajasthan-18-days": {
+    slug: "royal-rajasthan-18-days",
+    title: "Royal Rajasthan: Forts, Palaces & Village Trails",
+    summary: "Eighteen days through painted havelis, desert ramparts, lake palaces and tiger country, with rural Rajasthan along the way.",
+    description:
+      "One definitive journey through Rajasthan, royal and rural. Begin in Delhi, then loop west through the frescoed havelis of Mandawa, the camel-country fort of Bikaner, the golden ramparts of Jaisalmer and the blue-washed old city of Jodhpur. Continue to the marble temples of Ranakpur and the lake palaces of Udaipur, the hill forts of Chittorgarh and Bundi, the sacred ghats of Pushkar and pink Jaipur, with a tiger safari at Ranthambore before the Taj Mahal in Agra.",
+    tags: ["Rajasthan", "Forts & palaces", "Village life"],
+  },
+  "golden-triangle-with-mandawa": {
+    title: "The Royal Golden Triangle & Mandawa Fresco Trail",
+    summary: "Imperial Delhi, the marble poetry of Agra, Jaipur's royal pink sandstone, and the open-air painted havelis of Shekhawati.",
+    description:
+      "Trace India's most iconic cultural circuit—elevated beyond the ordinary. Journey from the layered Mughal and colonial avenues of Delhi to sunrise over Agra's Taj Mahal and the hilltop citadels of Jaipur, before venturing off the classic trail into Mandawa, where 18th-century merchant havelis glow with intricate hand-painted frescoes and timeless desert charm.",
+  },
+};
+
+const sourceTours: Tour[] = rawSourceTours
+  .filter((t) => !retiredSlugs.has(t.slug))
+  .map((t) => ({ ...t, priceFrom: undefined, ...copyOverrides[t.slug] }));
+
+/** Canonical catalogue: the client's core tours first, then tours published on discoverytaj.com, then the sample tours. One record per tour. */
+export const tours: Tour[] = [...coreTours, ...sourceTours, ...sampleTours].map((t) => (itineraryFills[t.slug] ? { ...t, itinerary: itineraryFills[t.slug] } : t)).map(withTaxonomy);
 
 export const featuredTours = tours.filter((t) => t.featured);
 

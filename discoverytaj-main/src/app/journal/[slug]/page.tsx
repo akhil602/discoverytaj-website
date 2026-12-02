@@ -33,9 +33,24 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="relative mb-12 aspect-[16/9] overflow-hidden rounded-xl border border-line">
           <SafeImage name={a.image} priority sizes="(min-width: 768px) 768px, 100vw" />
         </div>
-        <div className="space-y-6 text-lg leading-relaxed text-muted">
-          {a.body.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+        <div className="space-y-14">
+          {a.sections.map((s) => (
+            <section key={s.heading}>
+              <h2 className="font-display text-3xl sm:text-4xl">{s.heading}</h2>
+              <div className="mt-5 space-y-5 text-lg leading-relaxed text-muted">
+                {s.paragraphs.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </div>
+              {s.image && (
+                <figure className="mt-8">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-line">
+                    <SafeImage name={s.image} alt={s.alt ?? s.heading} sizes="(min-width: 768px) 768px, 100vw" />
+                  </div>
+                  {s.alt && <figcaption className="mt-2 text-sm text-muted">{s.alt}</figcaption>}
+                </figure>
+              )}
+            </section>
           ))}
         </div>
         <div className="mt-14 flex flex-wrap gap-3">

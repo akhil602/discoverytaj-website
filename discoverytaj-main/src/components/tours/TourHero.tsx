@@ -4,14 +4,11 @@ import Link from "@/components/common/Link";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronRight, Clock, MapPin } from "lucide-react";
 import type { Tour } from "@/data/types";
-import { hasPrice, money } from "@/lib/format";
-import { useCurrency } from "@/lib/currencyStore";
 import { EASE_OUT } from "@/components/common/Reveal";
 import { SafeImage } from "@/components/common/SafeImage";
 import { Badge, Rating } from "@/components/common/primitives";
 
 export function TourHero({ tour }: { tour: Tour }) {
-  useCurrency();
   const reduce = useReducedMotion();
 
   const rise = (d: number) => ({
@@ -68,13 +65,7 @@ export function TourHero({ tour }: { tour: Tour }) {
             <Clock aria-hidden className="size-5 text-gold" /> {tour.durationLabel}
           </span>
           {tour.rating !== undefined && <Rating value={tour.rating} reviews={tour.reviews} className="text-white [&_span:last-child]:text-white/70" />}
-          {hasPrice(tour) ? (
-            <span>
-              From <span className="tabular font-display text-3xl text-gold">{money(tour.priceFrom)}</span> <span className="text-white/70">pp</span>
-            </span>
-          ) : (
-            <span className="text-gold">Request a quote</span>
-          )}
+          <a href={`/contact/?tour=${tour.slug}`} className="text-gold underline-offset-4 hover:underline">Request a quote</a>
         </motion.div>
       </div>
     </section>

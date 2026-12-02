@@ -37,7 +37,7 @@
   --border-strong: rgba(11, 13, 18, 0.22);
   --fg: #14161c;
   --fg-muted: #4a4e5a;
-  --gold: #8a6a2b;
+  --gold: #826327;
   --gold-fg: #ffffff;
   --rose: #b14753;
   --indigo: #3f45b0;
@@ -65,9 +65,9 @@
   --color-emerald: var(--emerald);
   --color-danger: var(--danger);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ff-body);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-display: var(--ff-display);
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -128,6 +128,12 @@ html {
   html { scroll-behavior: smooth; }
 }
 
+/* Typography: Cormorant Garamond (display) with Jost (body), approved by the client. */
+:root {
+  --ff-body: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --ff-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
@@ -151,6 +157,11 @@ body {
 
 button, a, [role="button"], summary, select, label[for] { cursor: pointer; }
 button, a, input, select, textarea { touch-action: manipulation; }
+/* Phones: no grey flash on tap, and no iOS zoom into fields (it zooms when text is under 16px). */
+html { -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) {
+  input, select, textarea { font-size: max(16px, 1em); }
+}
 
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -165,20 +176,20 @@ p { text-wrap: pretty; }
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  word-spacing: 0.06em;
-  line-height: 1.02;
+  font-weight: 500;
+  font-size-adjust: 0.5;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
 }
 
 @utility text-display {
-  font-size: clamp(2.75rem, 6.6vw, 5.5rem);
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
 }
 @utility text-h1 {
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-size: clamp(2.25rem, 4.8vw, 3.8rem);
 }
 @utility text-h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
 }
 
 @utility text-gradient {
@@ -355,3 +366,8 @@ p { text-wrap: pretty; }
 /* Brand logo: cream-text variant on dark theme, original navy-text variant on light theme. */
 .logo-on-dark { display: var(--logo-on-dark, block); }
 .logo-on-light { display: var(--logo-on-light, none); }
+
+@keyframes harry-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

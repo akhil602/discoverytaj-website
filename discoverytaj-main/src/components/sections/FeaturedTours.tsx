@@ -11,7 +11,7 @@ export function FeaturedTours() {
       <div className="container-x">
         <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
-            <SectionHeading eyebrow="Featured journeys" title={<>Explore Our Most <span className="italic text-gold">Loved</span> Journeys</>} lead="Private tours across Delhi, Agra, Jaipur, Ladakh and India's wildlife parks. Ask for a quote and we will tailor it to your dates." />
+            <SectionHeading eyebrow="Featured journeys" title={<>Explore Our Most <span className="italic text-gold">Loved</span> Journeys</>} lead="Private tours across Delhi, Agra, Jaipur, Rajasthan and India's wildlife parks. Ask for a quote and we will tailor it to your dates." />
           </Reveal>
           <Reveal delay={0.1}>
             <ButtonLink href="/tours/" variant="secondary">

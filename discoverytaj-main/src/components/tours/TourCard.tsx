@@ -4,8 +4,6 @@ import Link from "@/components/common/Link";
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import type { Tour } from "@/data/types";
 import { cn } from "@/lib/cn";
-import { hasPrice, money } from "@/lib/format";
-import { useCurrency } from "@/lib/currencyStore";
 import { SafeImage } from "@/components/common/SafeImage";
 import { DiagonalCollage } from "@/components/common/DiagonalCollage";
 import { Badge, Rating } from "@/components/common/primitives";
@@ -19,12 +17,11 @@ interface Props {
 
 /** Server-renderable card. All hover motion is CSS (transform/opacity only). */
 export function TourCard({ tour, variant = "default", priority, className }: Props) {
-  useCurrency();
   const compact = variant === "compact";
   return (
     <article
       className={cn(
-        "group/card relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-e1 transition-[transform,box-shadow,border-color] duration-500 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-e2 focus-within:-translate-y-1.5 focus-within:border-gold/50",
+        "group/card relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-e1 transition-[transform,box-shadow,border-color] duration-300 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-e2 focus-within:-translate-y-0.5 focus-within:border-gold/50",
         className,
       )}
     >
@@ -44,7 +41,7 @@ export function TourCard({ tour, variant = "default", priority, className }: Pro
             alt=""
             priority={priority}
             sizes={compact ? "(min-width: 1024px) 24vw, 80vw" : "(min-width: 1280px) 26vw, (min-width: 768px) 45vw, 100vw"}
-            className="transition-transform duration-[900ms] [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.07]"
+            className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.03]"
           />
         )}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -87,18 +84,12 @@ export function TourCard({ tour, variant = "default", priority, className }: Pro
         </ul>
 
         <div className="mt-auto flex items-end justify-between gap-4 pt-6">
-          {hasPrice(tour) ? (
-            <p>
-              <span className="block text-xs uppercase tracking-[0.14em] text-muted">From</span>
-              <span className="tabular font-display text-3xl leading-none">{money(tour.priceFrom)}</span>
-              <span className="ml-1 text-sm text-muted">/ person</span>
-            </p>
-          ) : (
-            <p>
-              <span className="block text-xs uppercase tracking-[0.14em] text-muted">Pricing</span>
-              <span className="whitespace-nowrap font-display text-[1.6rem] leading-none">Get a quote</span>
-            </p>
-          )}
+          <p>
+            <span className="block text-xs uppercase tracking-[0.14em] text-muted">Pricing</span>
+            <Link href={`/contact/?tour=${tour.slug}`} className="relative z-10 whitespace-nowrap font-display text-[1.6rem] leading-none hover:text-gold">
+              Get a quote
+            </Link>
+          </p>
           <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-gold">
             View Tour
             <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5" />

@@ -7,12 +7,11 @@ import { tours } from "@/data/tours";
 import { destinations } from "@/data/destinations";
 import type { DestinationId, Interest, TourCategory, TravelStyle } from "@/data/types";
 import { cn } from "@/lib/cn";
-import { money } from "@/lib/format";
 import { useCurrency } from "@/lib/currencyStore";
 import { Button } from "@/components/common/Button";
 import { TourCard } from "./TourCard";
 
-type Sort = "recommended" | "price-asc" | "price-desc" | "rating" | "duration";
+type Sort = "recommended" | "duration";
 type DurationBand = "any" | "1" | "2-3" | "4-5" | "6+";
 
 interface Filters {
@@ -20,23 +19,16 @@ interface Filters {
   destination: DestinationId | "all";
   duration: DurationBand;
   style: TravelStyle | "all";
-  maxPrice: number;
-  minRating: number;
   sort: Sort;
   category: TourCategory | "all";
   interest: Interest | "all";
 }
-
-const MAX_PRICE = Math.max(...tours.map((t) => t.priceFrom ?? 0));
-const PRICE_CEIL = Math.ceil(MAX_PRICE / 50) * 50;
 
 const DEFAULTS: Filters = {
   q: "",
   destination: "all",
   duration: "any",
   style: "all",
-  maxPrice: PRICE_CEIL,
-  minRating: 0,
   sort: "recommended",
   category: "all",
   interest: "all",
@@ -61,9 +53,6 @@ const DURATIONS: { v: DurationBand; l: string }[] = [
 ];
 const SORTS: { v: Sort; l: string }[] = [
   { v: "recommended", l: "Recommended" },
-  { v: "price-asc", l: "Price: low to high" },
-  { v: "price-desc", l: "Price: high to low" },
-  { v: "rating", l: "Top rated" },
   { v: "duration", l: "Shortest first" },
 ];
 
@@ -71,7 +60,6 @@ const CATEGORY_LABEL: Record<TourCategory, string> = {
   "golden-triangle": "Golden Triangle",
   rajasthan: "Rajasthan",
   "day-tour": "Same-day & day tours",
-  ladakh: "Leh Ladakh & Kashmir",
   wildlife: "Wildlife safaris",
   city: "City tours",
   spiritual: "Spiritual",
@@ -87,10 +75,6 @@ function parse(q: URLSearchParams): Filters {
   if (du && DURATIONS.some((x) => x.v === du)) f.duration = du as DurationBand;
   const st = q.get("style");
   if (st && STYLES.some((x) => x.v === st)) f.style = st as TravelStyle;
-  const mp = Number(q.get("max"));
-  if (mp > 0 && mp <= PRICE_CEIL) f.maxPrice = mp;
-  const mr = Number(q.get("rating"));
-  if ([4, 4.5, 4.8].includes(mr)) f.minRating = mr;
   const so = q.get("sort");
   if (so && SORTS.some((x) => x.v === so)) f.sort = so as Sort;
   const ca = q.get("category");
@@ -103,7 +87,7 @@ function parse(q: URLSearchParams): Filters {
 function toQuery(f: Filters) {
   const q = new URLSearchParams();
   (Object.keys(DEFAULTS) as (keyof Filters)[]).forEach((k) => {
-    if (f[k] !== DEFAULTS[k]) q.set(k === "maxPrice" ? "max" : k === "minRating" ? "rating" : k, String(f[k]));
+    if (f[k] !== DEFAULTS[k]) q.set(k, String(f[k]));
   });
   return q.toString();
 }
@@ -160,22 +144,19 @@ export function ToursExplorer() {
   const results = useMemo(() => {
     const q = f.q.trim().toLowerCase();
     const list = tours.filter((t) => {
-      if (q && !`${t.title} ${t.route} ${t.summary} ${t.tags.join(" ")}`.toLowerCase().includes(q)) return false;
+      if (q) {
+        const hay = `${t.title} ${t.route} ${(t.places ?? []).join(" ")} ${t.summary} ${t.tags.join(" ")} ${t.highlights.join(" ")}`.toLowerCase();
+        if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+      }
       if (f.destination !== "all" && !t.destinations.includes(f.destination)) return false;
       if (!inBand(t.days, f.duration)) return false;
       if (f.style !== "all" && !t.styles.includes(f.style)) return false;
-      // Quote-only tours (no published price/rating) cannot satisfy an active price or rating filter.
-      if (f.maxPrice < PRICE_CEIL && (t.priceFrom === undefined || t.priceFrom > f.maxPrice)) return false;
-      if (f.minRating > 0 && (t.rating === undefined || t.rating < f.minRating)) return false;
       if (f.category !== "all" && t.category !== f.category) return false;
       if (f.interest !== "all" && !t.interests.includes(f.interest)) return false;
       return true;
     });
     const by: Record<Sort, (a: (typeof tours)[number], b: (typeof tours)[number]) => number> = {
       recommended: (a, b) => Number(!!b.featured) - Number(!!a.featured) || (a.featured ? tours.indexOf(a) - tours.indexOf(b) : (b.reviews ?? 0) - (a.reviews ?? 0)),
-      "price-asc": (a, b) => (a.priceFrom ?? Infinity) - (b.priceFrom ?? Infinity),
-      "price-desc": (a, b) => (b.priceFrom ?? -1) - (a.priceFrom ?? -1),
-      rating: (a, b) => (b.rating ?? 0) - (a.rating ?? 0) || (b.reviews ?? 0) - (a.reviews ?? 0),
       duration: (a, b) => a.days - b.days,
     };
     return [...list].sort(by[f.sort]);
@@ -239,42 +220,6 @@ export function ToursExplorer() {
           {STYLES.map((s) => (
             <button key={s.v} type="button" aria-pressed={f.style === s.v} className={chip(f.style === s.v)} onClick={() => update("style", s.v)}>
               {s.l}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-
-      <div>
-        <div className="mb-3 flex items-center justify-between">
-          <label htmlFor={`${uid}-price`} className="text-sm font-medium">
-            Max starting price
-          </label>
-          <output htmlFor={`${uid}-price`} className="tabular text-sm text-gold">
-            {f.maxPrice >= PRICE_CEIL ? "Any" : money(f.maxPrice)}
-          </output>
-        </div>
-        <input
-          id={`${uid}-price`}
-          type="range"
-          min={50}
-          max={PRICE_CEIL}
-          step={10}
-          value={f.maxPrice}
-          onChange={(e) => update("maxPrice", Number(e.target.value))}
-          className="h-11 w-full cursor-pointer accent-[var(--gold)]"
-        />
-        <div className="flex justify-between text-xs text-muted tabular">
-          <span>{money(50)}</span>
-          <span>{money(PRICE_CEIL)}+</span>
-        </div>
-      </div>
-
-      <fieldset>
-        <legend className="mb-3 text-sm font-medium">Rating</legend>
-        <div className="flex flex-wrap gap-2">
-          {[0, 4, 4.5, 4.8].map((r) => (
-            <button key={r} type="button" aria-pressed={f.minRating === r} className={chip(f.minRating === r)} onClick={() => update("minRating", r)}>
-              {r === 0 ? "Any" : `${r}+`}
             </button>
           ))}
         </div>
@@ -368,7 +313,7 @@ export function ToursExplorer() {
         {results.length === 0 ? (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-dashed border-line-strong px-6 py-20 text-center">
             <p className="font-display text-4xl">Nothing matches yet</p>
-            <p className="mx-auto mt-3 max-w-[44ch] text-muted">Try widening the duration or price, or let the AI Trip Planner sketch something custom for you.</p>
+            <p className="mx-auto mt-3 max-w-[44ch] text-muted">Try widening the duration or style, or let the AI Trip Planner sketch something custom for you.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button onClick={clear}>Clear filters</Button>
               <a href="/ai-trip-planner/" className="inline-flex min-h-12 items-center rounded-full border border-line-strong px-6 text-[0.95rem] font-medium transition-colors hover:bg-fg/5">
