@@ -128,7 +128,8 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
 
 
             <div className="mt-auto pt-10 text-sm text-muted">
-              <p>{site.email}</p>
+              <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+              <p><a href={`mailto:${site.alternateEmail}`}>{site.alternateEmail}</a></p>
               <p><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></p>
               <p><a href={`tel:${site.alternatePhone.replace(/\s/g, "")}`}>{site.alternatePhone}</a></p>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">

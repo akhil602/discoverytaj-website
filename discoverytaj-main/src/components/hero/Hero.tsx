@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowDown, Moon, Pause, Play, Sparkles, Sun } from "lucide-react";
+import { ArrowDown, Pause, Play, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useVisibleFlag } from "@/hooks/useVisibleFlag";
 import { EASE_OUT } from "@/components/common/Reveal";
@@ -10,7 +10,7 @@ import { img, type ImageKey } from "@/config/images";
 import imageLoader from "@/lib/imageLoader";
 import { SafeImage } from "@/components/common/SafeImage";
 import { cn } from "@/lib/cn";
-import { setTheme, useTheme } from "@/lib/theme";
+import { useTheme } from "@/lib/theme";
 import { HeroSearch } from "./HeroSearch";
 
 type Slide = { key: ImageKey; place: string; focal?: string };
@@ -199,19 +199,6 @@ export function Hero() {
             <span className="hidden sm:inline" aria-live="off">
               {slide.place}
             </span>
-          </div>
-          <div role="group" aria-label="Time of day" className={cn("ml-auto flex rounded-full border p-1 backdrop-blur-sm", day ? "border-[#14161c]/15 bg-white" : "border-white/20 bg-black/30")}>
-            {([["light", "Sunrise", Sun], ["dark", "Night", Moon]] as const).map(([v, label, Icon]) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={theme === v}
-                onClick={() => setTheme(v)}
-                className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors", theme === v ? "bg-gold text-gold-fg" : day ? "text-[#3a3d48] hover:text-[#14161c]" : "text-white/80 hover:text-white")}
-              >
-                <Icon aria-hidden className="size-3.5" /> {label}
-              </button>
-            ))}
           </div>
           <a href="#featured" className={cn("hidden items-center gap-2 transition-colors sm:inline-flex", day ? "hover:text-[#14161c]" : "hover:text-white")}>
             Scroll <ArrowDown aria-hidden className="size-4 animate-float" />

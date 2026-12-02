@@ -37,11 +37,10 @@ export default function AboutPage() {
   return (
     <>
       <AboutHero />
+      <MeetHarry />
       <RouteMap />
       <DifferenceSwitcher />
       <SignatureSelector moods={moods} />
-
-      <MeetHarry />
 
       <Section tone="raised">
         <div className="container-x grid gap-6 md:grid-cols-2">

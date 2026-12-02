@@ -6,6 +6,10 @@ export interface Service {
   /** Label used in the enquiry form's "Tour / service" field. */
   enquiryLabel: string;
   summary: string;
+  /** One plain sentence on who the service suits. Advice only; it makes no claim about price or capacity. */
+  goodFor: string;
+  /** Short list of what the traveller can ask for, shown as chips on the services page. */
+  canRequest: string[];
   intro: string[];
   /** Facts published by Discovery Taj for this service. */
   points: { title: string; items: string[] }[];
@@ -26,6 +30,8 @@ export const services: Service[] = [
     title: "Car Rental in India",
     enquiryLabel: "Service: Car rental",
     summary: "Chauffeur-driven cars, SUVs, Tempo Travellers and coaches for your India journey.",
+    goodFor: "Families, couples and groups who want one vehicle for the whole trip, sized to suit the party.",
+    canRequest: ["Economy cars", "Luxury cars", "SUV / MUV cars", "Tempo Traveller", "Coaches"],
     intro: [
       "Discovery Taj arranges road transport for individual travellers, families and groups. Tell us your start date, the number of days you need a vehicle and the city, and we will respond with a quotation.",
       "Our transport fleet includes air-conditioned cars, air-conditioned mini buses and large air-conditioned coaches.",
@@ -49,6 +55,8 @@ export const services: Service[] = [
     title: "Hotel Booking",
     enquiryLabel: "Service: Hotel booking",
     summary: "Hotels from budget to luxury in the cities you are visiting.",
+    goodFor: "Travellers who want rooms matched to their route and their comfort level.",
+    canRequest: ["Luxury hotel", "5-star hotel", "4-star hotel", "3-star hotel", "Budget hotel"],
     intro: [
       "Tell us the city, your check-in and check-out dates, how many guests are travelling and the hotel category you prefer. We will reply with suitable options and a quotation.",
     ],
@@ -61,6 +69,8 @@ export const services: Service[] = [
     title: "Tour Guide",
     enquiryLabel: "Service: Tour guide",
     summary: "Travel experts who design and accompany tours across North and South India.",
+    goodFor: "First-time visitors who want a knowledgeable expert to bring the monuments and cities to life.",
+    canRequest: ["Taj heritage tours", "Same-day Agra tours", "Golden Triangle tours", "Luxury tours", "India by train or road"],
     intro: [
       "India is too large for one destination management company to cover alone. Discovery Taj has grown as a specialist operator for North India and South India tour packages, with travel experts who design tours for individuals, groups and corporate clients.",
       "Our specialities include Taj heritage tours, same-day Agra tours, Taj Mahal tours, Agra and Jaipur tours and Golden Triangle tours covering Delhi, Agra and Jaipur. We also offer luxury tours, India by train and India by road journeys.",
@@ -78,6 +88,8 @@ export const services: Service[] = [
     title: "Tour Escort",
     enquiryLabel: "Service: Tour escort",
     summary: "Travel support and escorted tours for individuals, groups and corporate travel.",
+    goodFor: "Individuals, groups and corporate parties who want someone to look after the journey from start to finish.",
+    canRequest: ["Individual travellers", "Groups", "Corporate travel"],
     intro: [
       "Discovery Taj's travel experts design and run tours for individuals, groups and corporate clients, and are established as a niche operator for North India and South India tour packages.",
       "Our commitment is a safe India tour, backed by practical travel tips from our experts for as long as you are in India.",
@@ -95,6 +107,8 @@ export const services: Service[] = [
     title: "Ground Handling in Agra",
     enquiryLabel: "Service: Ground handling",
     summary: "Ground handling in Agra for selected travel companies.",
+    goodFor: "Travel companies that need a dependable partner on the ground in Agra.",
+    canRequest: ["Ground handling in Agra", "Support for selected travel companies"],
     intro: [
       "Alongside our own tours, Discovery Taj provides ground handling services in Agra to a few selected Indian travel companies, several of which have won tourism awards.",
       "Our strength is our travel expert team and a wide network of Indian tour operators and travel agents committed to Indian tourism.",
