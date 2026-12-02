@@ -101,7 +101,14 @@ export interface Article {
   category: string;
   readMinutes: number;
   image: ImageKey;
-  body: string[];
+  sections: ArticleSection[];
+}
+
+export interface ArticleSection {
+  heading: string;
+  paragraphs: string[];
+  image?: ImageKey;
+  alt?: string;
 }
 
 export interface Testimonial {
