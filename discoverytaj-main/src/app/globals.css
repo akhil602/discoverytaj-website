@@ -157,6 +157,11 @@ body {
 
 button, a, [role="button"], summary, select, label[for] { cursor: pointer; }
 button, a, input, select, textarea { touch-action: manipulation; }
+/* Phones: no grey flash on tap, and no iOS zoom into fields (it zooms when text is under 16px). */
+html { -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) {
+  input, select, textarea { font-size: max(16px, 1em); }
+}
 
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
