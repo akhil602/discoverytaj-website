@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Compass, Handshake, Users } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
+import { AboutHero } from "@/components/about/AboutHero";
+import { RouteMap } from "@/components/about/RouteMap";
+import { DifferenceSwitcher } from "@/components/about/DifferenceSwitcher";
+import { SignatureSelector, type Mood } from "@/components/about/SignatureSelector";
+import { getTour } from "@/data/tours";
 import { ButtonLink } from "@/components/common/Button";
 import { SafeImage } from "@/components/common/SafeImage";
 import { Reveal } from "@/components/common/Reveal";
@@ -11,15 +15,31 @@ export const metadata: Metadata = {
   description: "Discovery Taj is an Agra-based travel company offering Same Day Agra Tours, Golden Triangle, Rajasthan and Wildlife Adventure tours, with offices across North India.",
 };
 
+/** Mood to tour slugs. Tours are resolved from the catalogue so titles and copy never drift. */
+const moodDefs: { id: string; label: string; slugs: string[] }[] = [
+  { id: "sunrise", label: "Sunrise & Architecture", slugs: ["sunrise-taj-mahal-tour-from-delhi", "same-day-taj-mahal-sunrise-tour-ex-agra", "private-taj-mahal-tour-from-delhi"] },
+  { id: "royal", label: "Royal Heritage Hotels", slugs: ["golden-triangle-with-mandawa", "udaipur-jawai-jodhpur-6-days", "golden-triangle-luxury-7-days"] },
+  { id: "food-night", label: "Street Food & Night Views", slugs: ["agra-street-food-tuk-tuk-safari", "delhi-night-view-tour", "jaipur-night-view-tour"] },
+  { id: "wild", label: "Wild Safaris & Village Life", slugs: ["udaipur-jawai-jodhpur-6-days", "village-tours-in-rajasthan", "rural-rajasthan-18-days"] },
+  { id: "spiritual", label: "Spiritual Trails", slugs: ["mathura-vrindavan-tour", "delhi-night-view-tour", "delhi-full-day-city-tour"] },
+];
+
+const moods: Mood[] = moodDefs.map((m) => ({
+  id: m.id,
+  label: m.label,
+  tours: m.slugs.flatMap((s) => {
+    const t = getTour(s);
+    return t ? [{ slug: t.slug, title: t.title, summary: t.summary, duration: t.durationLabel, image: t.image }] : [];
+  }),
+}));
+
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="About us"
-        title={<>Tours made with <span className="italic text-gold">memories</span></>}
-        lead="Discovery Taj gives you every possible service to make a tour you will remember."
-        crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
-      />
+      <AboutHero />
+      <RouteMap />
+      <DifferenceSwitcher />
+      <SignatureSelector moods={moods} />
 
       <Section>
         <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">

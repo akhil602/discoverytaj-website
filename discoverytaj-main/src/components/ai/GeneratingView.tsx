@@ -5,7 +5,7 @@ import { Check, Loader2, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 
-const STAGES = ["Reading your preferences", "Matching places to your interests", "Sequencing days and travel", "Estimating costs", "Choosing tours to recommend"];
+const STAGES = ["Reading your preferences", "Matching places to your interests", "Sequencing days and travel", "Choosing tours to recommend"];
 
 /** Staged progress while the (local, demo) planner runs. Stage timing is cosmetic. */
 export function GeneratingView({ minMs = 2600 }: { minMs?: number }) {

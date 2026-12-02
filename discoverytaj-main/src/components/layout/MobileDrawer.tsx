@@ -10,7 +10,6 @@ import { lockScroll, unlockScroll } from "@/lib/scroll";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/common/Logo";
 import { buttonClass } from "@/components/common/Button";
-import { CurrencySwitcher } from "@/components/common/CurrencySwitcher";
 
 const links = [
   { label: "Home", href: "/" },
@@ -127,7 +126,6 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
               </div>
             </div>
 
-            <CurrencySwitcher variant="grid" className="mt-8" />
 
             <div className="mt-auto pt-10 text-sm text-muted">
               <p>{site.email}</p>

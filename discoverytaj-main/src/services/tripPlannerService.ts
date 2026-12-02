@@ -396,16 +396,10 @@ export function generateTravelSuggestions(prefs: TripPreferences): Suggestion[] 
     body: `For your destination, ${ideal} gives a comfortable pace. You chose ${prefs.days}.`,
   });
 
-  const totalUsd = budgetToTotalUsd(prefs);
-  const cheaper = recommendTours({ ...prefs, style: "budget" }, 6).find(
-    (m) => m.tour.priceFrom !== undefined && m.tour.priceFrom * prefs.travelerCount < totalUsd && m.tour.priceFrom < 200,
-  );
   out.push({
     kind: "budget",
-    title: "Budget-friendly alternative",
-    body: cheaper
-      ? `Consider "${cheaper.tour.title}" from about $${cheaper.tour.priceFrom} per person to keep more of your budget for upgrades.`
-      : "Travel in the shoulder months (Feb–Mar or Oct) and choose a 3-star+ hotel with included breakfast to stretch your budget.",
+    title: "Timing tip",
+    body: "Travel in the shoulder months (Feb–Mar or Oct) for gentler weather and thinner crowds. Our team tailors hotels and pace when they send your quote.",
   });
 
   return out;
@@ -616,15 +610,13 @@ export const tripPlanner: TripPlannerProvider = mockTripPlanner;
 
 export function planToText(plan: TripPlan): string {
   const lines: string[] = [];
-  lines.push(`${plan.headline}  (DEMO plan, not a live quote)`);
+  lines.push(`${plan.headline}  (sketch plan, not a quote)`);
   lines.push("");
   for (const d of plan.days) {
     lines.push(`Day ${d.day} — ${d.title}`);
     for (const a of d.activities) lines.push(`  ${a.time}: ${a.title} — ${a.note}`);
   }
   lines.push("");
-  lines.push(`Estimated total: $${plan.estimate.totalUsd.toLocaleString("en-US")} for ${plan.prefs.travelerCount} traveller(s) (~$${plan.estimate.perPersonUsd} each)`);
-  for (const l of plan.estimate.lines) lines.push(`  ${l.label}: $${l.amountUsd.toLocaleString("en-US")}`);
   return lines.join("\n");
 }
 

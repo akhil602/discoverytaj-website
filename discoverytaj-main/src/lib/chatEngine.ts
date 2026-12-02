@@ -224,7 +224,7 @@ export function answer(message: string, memory: ChatMemory = {}): { reply: BotRe
   /* Price */
   if (has(q, /\b(price|prices|pricing|cost|costs|how much|rates?|fees?|budget|cheap|afford|expensive|quote)\b|\$|\busd\b|\binr\b|rupee/) && !has(q, /\b(rent|hire|car|cab|taxi)\b/)) {
     return out(
-      reply(`${faq(/pricing/) ?? "We don't publish fixed prices: every journey is private and quoted personally."} For a rough idea of costs, the AI Trip Planner can sketch a budget.`, {
+      reply(`${faq(/pricing/) ?? "We don't publish fixed prices: every journey is private and quoted personally."} Tell us your dates and group size on the contact page and our team will send a personal quote.`, {
         links: [TEAM, PLANNER],
         followUps: ["How do I book?", "Suggest a 5-day trip from Delhi"],
       }),

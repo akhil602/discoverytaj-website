@@ -1,21 +1,19 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Bookmark, BookmarkCheck, CalendarDays, Check, Clock, Copy, Lightbulb, Pencil, RefreshCw, Wallet, Users } from "lucide-react";
+import { Bookmark, BookmarkCheck, CalendarDays, Check, Copy, Lightbulb, Pencil, RefreshCw, Users, MessageSquareQuote } from "lucide-react";
 import Link from "@/components/common/Link";
 import { useMemo, useState } from "react";
 import { destinationById } from "@/data/destinations";
 import type { DestinationId } from "@/data/types";
 import { cn } from "@/lib/cn";
-import { money } from "@/lib/format";
 import { CITY_NAME, STYLE_LABEL, type DayPlan, type TripPlan } from "@/services/tripPlannerService";
 import { Button, buttonClass } from "@/components/common/Button";
 import { SafeImage } from "@/components/common/SafeImage";
 import { Badge } from "@/components/common/primitives";
 import { TourCard } from "@/components/tours/TourCard";
-import { BudgetBars, AnimatedMoney } from "./BudgetBars";
 
-type EditStep = 0 | 1 | 2 | 3 | 4 | 5;
+type EditStep = 0 | 1 | 2 | 3 | 4;
 
 interface Props {
   plan: TripPlan;
@@ -39,19 +37,15 @@ export function PlanResult({ plan, saved, copied, onEdit, onRegenerate, onSave, 
   const reduce = useReducedMotion();
   const { prefs } = plan;
   const [city, setCity] = useState<DestinationId | "all">("all");
-  const [view, setView] = useState<"estimate" | "budget">("estimate");
 
   const days = useMemo(() => (city === "all" ? plan.days : plan.days.filter((d) => d.city === city)), [plan.days, city]);
-  const delta = plan.estimate.totalUsd - plan.budget.totalUsd;
-  const cur = prefs.currency;
 
   const prefChips: { label: string; step: EditStep }[] = [
     { label: prefs.destination === "custom" ? prefs.customDestination?.trim() || "Custom" : prefs.destination === "golden-triangle" ? "Golden Triangle" : CITY_NAME[prefs.destination], step: 0 },
     { label: `${prefs.days} day${prefs.days > 1 ? "s" : ""}`, step: 1 },
     { label: `${prefs.travelerType}, ${prefs.travelerCount}`, step: 2 },
     { label: prefs.interests.join(", "), step: 3 },
-    { label: `${money(prefs.budgetMode === "per-person" ? plan.budget.totalUsd / prefs.travelerCount : plan.budget.totalUsd, cur)} ${prefs.budgetMode === "per-person" ? "pp" : "total"}`, step: 4 },
-    { label: STYLE_LABEL[prefs.style], step: 5 },
+    { label: STYLE_LABEL[prefs.style], step: 4 },
   ];
 
   // Carries the plan into the enquiry form so the team sees what the visitor was looking at.
@@ -59,7 +53,7 @@ export function PlanResult({ plan, saved, copied, onEdit, onRegenerate, onSave, 
     intent: "custom",
     days: String(prefs.days),
     travelers: String(prefs.travelerCount),
-    summary: `${plan.headline} | ${prefChips.map((c) => c.label).join(" | ")} | style: ${STYLE_LABEL[prefs.style]} | demo estimate ${money(plan.estimate.totalUsd, cur)}`.slice(0, 400),
+    summary: `${plan.headline} | ${prefChips.map((c) => c.label).join(" | ")} | style: ${STYLE_LABEL[prefs.style]}`.slice(0, 400),
   }).toString();
 
   return (
@@ -121,20 +115,11 @@ export function PlanResult({ plan, saved, copied, onEdit, onRegenerate, onSave, 
       )}
 
       {/* Summary */}
-      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-4 sm:grid-cols-3">
         {[
           { icon: CalendarDays, k: "Duration", v: `${prefs.days} day${prefs.days > 1 ? "s" : ""}` },
           { icon: Users, k: "Travellers", v: `${prefs.travelerCount}` },
-          { icon: Wallet, k: "Estimated total", v: <AnimatedMoney usd={plan.estimate.totalUsd} currency={cur} /> },
-          {
-            icon: Clock,
-            k: "Versus your budget",
-            v: (
-              <span className={cn(plan.withinBudget ? "text-emerald" : "text-danger")}>
-                {plan.withinBudget ? `${money(Math.abs(delta), cur)} under` : `${money(delta, cur)} over`}
-              </span>
-            ),
-          },
+          { icon: MessageSquareQuote, k: "Pricing", v: "On request" },
         ].map((s) => (
           <div key={s.k} className="rounded-lg border border-line bg-surface p-5">
             <dt className="flex items-center gap-2 text-sm text-muted">
@@ -177,7 +162,7 @@ export function PlanResult({ plan, saved, copied, onEdit, onRegenerate, onSave, 
         </div>
       </section>
 
-      {/* Timeline + budget */}
+      {/* Timeline + quote */}
       <div className="grid gap-12 lg:grid-cols-[1fr_400px]">
         <section aria-labelledby="days-h" className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -201,37 +186,14 @@ export function PlanResult({ plan, saved, copied, onEdit, onRegenerate, onSave, 
           </ol>
         </section>
 
-        <aside aria-label="Budget" className="lg:sticky lg:top-28 lg:self-start">
+        <aside aria-label="Quote" className="lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-lg border border-line bg-surface p-6 sm:p-7">
-            <div role="tablist" aria-label="Budget view" className="mb-6 inline-flex rounded-full border border-line-strong p-1">
-              {(
-                [
-                  ["estimate", "Plan estimate"],
-                  ["budget", "Your budget split"],
-                ] as const
-              ).map(([v, l]) => (
-                <button
-                  key={v}
-                  role="tab"
-                  aria-selected={view === v}
-                  onClick={() => setView(v)}
-                  className={cn("min-h-10 rounded-full px-4 text-sm transition-colors", view === v ? "bg-gold text-gold-fg" : "text-muted hover:text-fg")}
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-            <div role="tabpanel">
-              {view === "estimate" ? (
-                <BudgetBars lines={plan.estimate.lines} currency={cur} total={plan.estimate.totalUsd} />
-              ) : (
-                <>
-                  <BudgetBars lines={plan.budget.lines} currency={cur} total={plan.budget.totalUsd} />
-                  <p className="mt-5 rounded-md bg-surface-2 p-4 text-sm text-muted">About {money(plan.budget.perPersonPerDayUsd, cur)} per person per day. {plan.budget.advice}</p>
-                </>
-              )}
-            </div>
-            <p className="mt-5 text-xs text-muted">Estimates are demo figures based on typical rates per person and shared transport. Real quotes are itemised.</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-muted">Pricing</p>
+            <p className="mt-1 font-display text-4xl">Request a quote</p>
+            <p className="mt-3 text-sm text-muted">Every journey is private and priced personally. Send this plan to our team and we will reply with a quotation for your dates, group and hotel level.</p>
+            <Link href={`/contact/?${enquiryQuery}`} className={buttonClass("primary", "md", "mt-5 w-full")}>
+              Get a quote
+            </Link>
           </div>
         </aside>
       </div>
@@ -307,7 +269,6 @@ function DayCard({ day, reduce }: { day: DayPlan; reduce: boolean }) {
               <div>
                 <p className="font-medium">{a.title}</p>
                 <p className="text-sm text-muted">{a.note}</p>
-                {a.costUsd > 0 && <p className="mt-1 text-xs text-muted tabular">Entry ~{money(a.costUsd)} pp</p>}
               </div>
             </li>
           ))}

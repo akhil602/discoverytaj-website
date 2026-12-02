@@ -74,6 +74,16 @@ export interface Tour {
   featured?: boolean;
 }
 
+export interface HeritageHotel {
+  id: string;
+  name: string;
+  /** Short client-approved description. Omit until supplied. */
+  blurb?: string;
+  image: ImageKey;
+  /** Reserved slot: never rendered. Fill in the details and delete this flag once the client supplies the hotel. */
+  placeholder?: boolean;
+}
+
 export interface Destination {
   id: DestinationId;
   name: string;
@@ -85,10 +95,12 @@ export interface Destination {
 
 export interface Experience {
   id: string;
+  /** Short pillar label, e.g. "Sunrise". */
   title: string;
+  headline: string;
+  /** Experiential copy shown on the card. */
   blurb: string;
   image: ImageKey;
-  size: "lg" | "md" | "sm";
   interest: Interest;
 }
 

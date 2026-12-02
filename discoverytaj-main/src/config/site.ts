@@ -8,9 +8,9 @@ export const site = {
   /** Business contact details, as published by Discovery Taj and confirmed by the site owner. */
   email: "info@discoverytaj.com",
   alternateEmail: "indiadiscoverytaj@gmail.com",
-  phone: "+91 78956 15836",
-  /** WhatsApp chat number (country code + number, digits only). Uses the primary mobile number; change if a different WhatsApp number is preferred. */
-  whatsapp: "917895615836",
+  phone: "+91 9997783182",
+  /** WhatsApp chat number (country code + number, digits only). Same number as the primary phone (concierge line). */
+  whatsapp: "919997783182",
   alternatePhone: "+91 98377 09602",
   address: "Shop No. 24, Neha Complex, Sewla Sarai, Gwalior Road, Agra 282001, Uttar Pradesh, India",
   /** Second Agra office, as published on the live contact page. */

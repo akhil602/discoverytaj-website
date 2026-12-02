@@ -7,8 +7,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Interest } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { buildPlannerQuery } from "@/lib/plannerQuery";
-import { money } from "@/lib/format";
-import { useCurrency } from "@/lib/currencyStore";
 import { Magnetic } from "@/components/common/Button";
 
 const DESTS = [
@@ -17,13 +15,6 @@ const DESTS = [
   { v: "delhi", l: "Delhi" },
   { v: "jaipur", l: "Jaipur" },
   { v: "mathura-vrindavan", l: "Mathura & Vrindavan" },
-];
-/** Per-person daily budget bands in USD; labels are formatted in the visitor's currency. */
-const BUDGETS = [
-  { v: 60, l: () => `Up to ${money(60)} / day` },
-  { v: 120, l: () => `${money(60)} – ${money(120)} / day` },
-  { v: 220, l: () => `${money(120)} – ${money(220)} / day` },
-  { v: 350, l: () => `${money(220)}+ / day` },
 ];
 const PREFS: { v: Interest; l: string }[] = [
   { v: "history", l: "History" },
@@ -44,11 +35,9 @@ export function HeroSearch({ className, dropUp = false }: { className?: string; 
   const router = useRouter();
   const id = useId();
   const reduce = useReducedMotion();
-  useCurrency(); // re-render the budget labels when the currency changes
   const [dest, setDest] = useState("golden-triangle");
   const [days, setDays] = useState(5);
   const [travelers, setTravelers] = useState(2);
-  const [budget, setBudget] = useState(120);
   const [prefs, setPrefs] = useState<Interest[]>(["history", "photography"]);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const prefsRef = useRef<HTMLDivElement>(null);
@@ -71,9 +60,8 @@ export function HeroSearch({ className, dropUp = false }: { className?: string; 
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    // budgets above are per person per day; the planner takes a per-person total.
     router.push(
-      `/ai-trip-planner/?${buildPlannerQuery({ destination: dest, days, travelerCount: travelers, interests: prefs, budget: budget * days, budgetMode: "per-person", currency: "USD" })}#planner`,
+      `/ai-trip-planner/?${buildPlannerQuery({ destination: dest, days, travelerCount: travelers, interests: prefs })}#planner`,
     );
   };
 
@@ -85,7 +73,7 @@ export function HeroSearch({ className, dropUp = false }: { className?: string; 
       aria-label="Plan a trip"
       className={cn("glass-lite relative rounded-[28px] p-2 text-fg shadow-e3 lg:rounded-full", className)}
     >
-      <div className="grid divide-line sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1.2fr_1.1fr_auto] lg:items-center lg:divide-x">
+      <div className="grid divide-line sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1.2fr_auto] lg:items-center lg:divide-x">
         <label className={cn(fieldBase, "relative")} htmlFor={`${id}-dest`}>
           <span className={labelCls}>Destination</span>
           <span className="relative flex items-center">
@@ -153,24 +141,6 @@ export function HeroSearch({ className, dropUp = false }: { className?: string; 
           </span>
         </div>
 
-        <label className={fieldBase} htmlFor={`${id}-budget`}>
-          <span className={labelCls}>Budget</span>
-          <span className="relative flex items-center">
-            <select
-              id={`${id}-budget`}
-              value={budget}
-              onChange={(e) => setBudget(Number(e.target.value))}
-              className="w-full cursor-pointer appearance-none bg-transparent pr-6 text-[0.95rem] font-medium outline-none [&>option]:bg-surface [&>option]:text-fg"
-            >
-              {BUDGETS.map((b) => (
-                <option key={b.v} value={b.v}>
-                  {b.l()}
-                </option>
-              ))}
-            </select>
-            <ChevronDown aria-hidden className="pointer-events-none absolute right-0 size-4 text-muted" />
-          </span>
-        </label>
 
         <div ref={prefsRef} className={cn(fieldBase, "relative")}>
           <span className={labelCls} id={`${id}-pref`}>

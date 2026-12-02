@@ -4,32 +4,19 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Tour } from "@/data/types";
-import { hasPrice, money } from "@/lib/format";
-import { useCurrency } from "@/lib/currencyStore";
 import { buttonClass } from "@/components/common/Button";
 import { Rating } from "@/components/common/primitives";
 import { InlineEnquiry } from "@/components/forms/InlineEnquiry";
 
 export function BookingCard({ tour }: { tour: Tour }) {
-  useCurrency();
   return (
     <aside aria-label="Booking" className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-line bg-surface p-6 shadow-e2 gradient-border">
-      {hasPrice(tour) ? (
-        <>
-          <p className="text-xs uppercase tracking-[0.18em] text-muted">From</p>
-          <p className="mt-1 flex items-baseline gap-2">
-            <span className="tabular font-display text-5xl">{money(tour.priceFrom)}</span>
-            <span className="text-muted">per person</span>
-          </p>
-          <p className="mt-2 text-xs text-muted">Starting rate for two travellers. A written quote confirms the final price.</p>
-        </>
-      ) : (
-        <>
-          <p className="text-xs uppercase tracking-[0.18em] text-muted">Pricing</p>
-          <p className="mt-1 font-display text-4xl">Request a quote</p>
-          <p className="mt-2 text-xs text-muted">Tell us your dates, group size and hotel level and we will send a personalised quotation.</p>
-        </>
-      )}
+      <p className="text-xs uppercase tracking-[0.18em] text-muted">Pricing</p>
+      <p className="mt-1 font-display text-4xl">Request a quote</p>
+      <p className="mt-2 text-xs text-muted">Tell us your dates, group size and hotel level and we will send a personalised quotation.</p>
+      <a href={`/contact/?tour=${tour.slug}`} className={buttonClass("primary", "md", "mt-4 w-full")}>
+        Get a quote
+      </a>
       <div className="mt-5 flex items-center justify-between border-y border-line py-4">
         {tour.rating !== undefined ? <Rating value={tour.rating} reviews={tour.reviews} /> : <span />}
         <span className="inline-flex items-center gap-1.5 text-sm text-muted">
@@ -45,7 +32,6 @@ export function BookingCard({ tour }: { tour: Tour }) {
 
 /** Mobile/tablet sticky bar. Appears once the hero has scrolled away. */
 export function StickyBookingBar({ tour }: { tour: Tour }) {
-  useCurrency();
   const reduce = useReducedMotion();
   const [show, setShow] = useState(false);
 
@@ -69,18 +55,10 @@ export function StickyBookingBar({ tour }: { tour: Tour }) {
           <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
             <p className="min-w-0">
               <span className="block truncate text-sm font-medium">{tour.title}</span>
-              <span className="text-sm text-muted">
-                {hasPrice(tour) ? (
-                  <>
-                    from <span className="tabular text-fg">{money(tour.priceFrom)}</span> pp
-                  </>
-                ) : (
-                  "Request a quote"
-                )}
-              </span>
+              <span className="text-sm text-muted">Request a quote</span>
             </p>
-            <a href="#enquire" className={buttonClass("primary", "md", "shrink-0")}>
-              Enquire
+            <a href={`/contact/?tour=${tour.slug}`} className={buttonClass("primary", "md", "shrink-0")}>
+              Get a quote
             </a>
           </div>
         </motion.div>

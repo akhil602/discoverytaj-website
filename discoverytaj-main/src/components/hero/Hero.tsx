@@ -119,7 +119,7 @@ export function Hero() {
             </h1>
 
             <p className="mt-5 max-w-[52ch] text-lg text-white/80 sm:text-xl">
-              Explore extraordinary journeys across India, intelligently designed around your interests, travel style, and budget.
+              Explore extraordinary journeys across India, intelligently designed around your interests, travel style, and pace.
             </p>
 
             <motion.div

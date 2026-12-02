@@ -9,7 +9,7 @@ import { Section, SectionHeading } from "@/components/common/primitives";
 
 export const metadata: Metadata = {
   title: "Golden Triangle Tours",
-  description: "Golden Triangle tours from 3 to 14 days, from Delhi, Agra and Jaipur to Rajasthan, Varanasi, Khajuraho, Amritsar and wildlife extensions.",
+  description: "Golden Triangle tours from 3 to 14 days, from Delhi, Agra and Jaipur to the painted havelis of Mandawa, Rajasthan, Varanasi, Amritsar and wildlife extensions.",
 };
 
 export default function GoldenTrianglePage() {

@@ -1,5 +1,6 @@
 import type { Tour } from "./types";
-import { sourceTours } from "./sourceTours";
+import { sourceTours as rawSourceTours } from "./sourceTours";
+import { coreTours } from "./coreTours";
 
 const STD_INCLUDED = [
   "Private air-conditioned vehicle with driver",
@@ -335,8 +336,31 @@ const sampleTours: Tour[] = [
   },
 ];
 
-/** Canonical catalogue: tours published on discoverytaj.com first, then the sample tours. One record per tour. */
-export const tours: Tour[] = [...sourceTours, ...sampleTours];
+/** Prices are never published: priceFrom is dropped here so no listing, card, filter or search can show one. Visitors are sent to the contact page for a quote. */
+/** Golden Triangle extensions the client withdrew. Hidden from every listing, menu and search. Remove a slug to restore it. */
+const retiredSlugs = new Set([
+  "golden-triangle-with-ajmer-pushkar",
+  "golden-triangle-with-jodhpur",
+  "golden-triangle-with-haridwar",
+  "golden-triangle-with-orchha-khajuraho",
+]);
+
+/** Client copy overrides for tours that stay in the catalogue. */
+const copyOverrides: Record<string, Partial<Tour>> = {
+  "golden-triangle-with-mandawa": {
+    title: "The Royal Golden Triangle & Mandawa Fresco Trail",
+    summary: "Imperial Delhi, the marble poetry of Agra, Jaipur's royal pink sandstone, and the open-air painted havelis of Shekhawati.",
+    description:
+      "Trace India's most iconic cultural circuit—elevated beyond the ordinary. Journey from the layered Mughal and colonial avenues of Delhi to sunrise over Agra's Taj Mahal and the hilltop citadels of Jaipur, before venturing off the classic trail into Mandawa, where 18th-century merchant havelis glow with intricate hand-painted frescoes and timeless desert charm.",
+  },
+};
+
+const sourceTours: Tour[] = rawSourceTours
+  .filter((t) => !retiredSlugs.has(t.slug))
+  .map((t) => ({ ...t, priceFrom: undefined, ...copyOverrides[t.slug] }));
+
+/** Canonical catalogue: the client's core tours first, then tours published on discoverytaj.com, then the sample tours. One record per tour. */
+export const tours: Tour[] = [...coreTours, ...sourceTours, ...sampleTours];
 
 export const featuredTours = tours.filter((t) => t.featured);
 

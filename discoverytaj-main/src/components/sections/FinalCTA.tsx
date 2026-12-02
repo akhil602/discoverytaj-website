@@ -21,7 +21,7 @@ export function FinalCTA() {
               Taj Mahal at sunrise
             </div>
             <div className="glass-lite absolute right-[7%] top-[24%] flex animate-float items-center gap-2.5 rounded-full px-4 py-2.5 text-sm shadow-e2 [animation-delay:-2.5s]">
-              <Wallet className="size-4 text-gold" /> est. $640 pp
+              <Wallet className="size-4 text-gold" /> Quote on request
             </div>
             <div className="glass-lite absolute bottom-[20%] left-[10%] animate-float rounded-2xl rounded-bl-md px-4 py-2 shadow-e2 [animation-delay:-4s]">
               <TypingDots label="" />

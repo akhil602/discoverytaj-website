@@ -9,7 +9,6 @@ import { nav, site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/common/Logo";
 import { buttonClass } from "@/components/common/Button";
-import { CurrencySwitcher } from "@/components/common/CurrencySwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { MobileDrawer } from "./MobileDrawer";
 
@@ -165,7 +164,6 @@ export function SiteHeader() {
                 Enquire Now
               </Link>
             </div>
-            <CurrencySwitcher className="hidden xl:block" />
             <ThemeToggle />
             <button
               type="button"
