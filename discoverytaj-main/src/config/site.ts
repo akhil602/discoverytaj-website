@@ -13,7 +13,10 @@ export const site = {
   whatsapp: "919997783182",
   alternatePhone: "+91 98377 09602",
   address: "Shop No. 24, Neha Complex, Sewla Sarai, Gwalior Road, Agra 282001, Uttar Pradesh, India",
-  /** Second Agra office, as published on the live contact page. */
+  /** Google Maps listing for the Agra office, and its embeddable view of the same pin. */
+mapUrl: "https://maps.app.goo.gl/3nMz8FZPmAf7wb2h9",
+mapEmbed: "https://maps.google.com/maps?q=27.1554224,78.0605238&z=16&output=embed",
+/** Second Agra office, as published on the live contact page. */
   corporateOffice: "Shop No. 7, 2nd Floor, Prerna Plaza, opposite Courtyard by Marriott, near Trident Hotel, Fatehabad Road, Agra, India",
   /** Offices named on the live About page. No addresses are published for them. */
   associateOffices: ["Khajuraho", "Varanasi", "Rajasthan"],

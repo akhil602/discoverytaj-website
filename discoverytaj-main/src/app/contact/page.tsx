@@ -17,7 +17,7 @@ export default function ContactPage() {
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: Phone, label: "Phone / WhatsApp", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     { icon: Phone, label: "Second phone", value: site.alternatePhone, href: `tel:${site.alternatePhone.replace(/\s/g, "")}` },
-    { icon: MapPin, label: "Registered office", value: site.address },
+    { icon: MapPin, label: "Registered office", value: site.address, href: site.mapUrl, external: true },
     { icon: MapPin, label: "Corporate office", value: site.corporateOffice },
     { icon: MapPin, label: "Associate offices", value: site.associateOffices.join(", ") },
   ];
@@ -45,7 +45,7 @@ export default function ContactPage() {
                 <div>
                   <p className="text-xs uppercase tracking-[0.16em] text-muted">{r.label}</p>
                   {r.href ? (
-                    <a href={r.href} className="text-lg transition-colors hover:text-gold">
+                    <a href={r.href} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-lg transition-colors hover:text-gold">
                       {r.value}
                     </a>
                   ) : (
@@ -55,6 +55,18 @@ export default function ContactPage() {
               </li>
             ))}
           </ul>
+          <div className="overflow-hidden rounded-xl border border-line">
+            <iframe
+              title="Discovery Taj office in Agra on Google Maps"
+              src={site.mapEmbed}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block h-64 w-full border-0"
+            />
+          </div>
+          <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="-mt-4 inline-flex min-h-11 items-center text-sm text-gold underline underline-offset-4">
+            Open in Google Maps
+          </a>
           <p className="text-sm text-muted">
             Prefer to read what guests say first? See our{" "}
             <a href={site.tripadvisor} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4">
