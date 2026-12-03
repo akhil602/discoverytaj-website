@@ -10,7 +10,8 @@ import { InlineEnquiry } from "@/components/forms/InlineEnquiry";
 
 export function BookingCard({ tour }: { tour: Tour }) {
   return (
-    <aside aria-label="Booking" className="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-line bg-surface p-6 shadow-e2 gradient-border">
+    <aside aria-label="Booking" className="sticky top-28 rounded-xl border border-line bg-surface shadow-e2 gradient-border">
+     <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-xl p-6">
       <p className="text-xs uppercase tracking-[0.18em] text-muted">Quote</p>
       <p className="mt-1 font-display text-4xl">Request a quote</p>
       <p className="mt-2 text-xs text-muted">Tell us your dates, group size and hotel level and we will send a personalised quotation.</p>
@@ -26,6 +27,7 @@ export function BookingCard({ tour }: { tour: Tour }) {
       <h3 className="mt-5 font-display text-2xl">Enquire about this tour</h3>
       <p className="mb-4 mt-1 text-sm text-muted">Send your details here. We reply personally with a quotation.</p>
       <InlineEnquiry subject={tour.title} kind="tour" />
+     </div>
     </aside>
   );
 }
