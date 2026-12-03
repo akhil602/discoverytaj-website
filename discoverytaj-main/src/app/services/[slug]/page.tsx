@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   BedDouble,
@@ -93,7 +93,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </PageHeader>
 
       {/* Overview: 60 / 40 */}
-      <Section>
+      <Section className="py-12 sm:py-16">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <Reveal>
             <div className="space-y-5 text-lg text-muted">
@@ -128,9 +128,45 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </Section>
 
+      {/* Photo strip */}
+      <section aria-label={`${s.title} photographs`} className="pb-12 sm:pb-16">
+        <ul className="container-x grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {s.gallery.map((g) => (
+            <li key={g} className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line shadow-e1">
+              <SafeImage name={g} sizes="(min-width: 1024px) 24vw, 48vw" className="transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] hover:scale-[1.05]" />
+            </li>
+          ))}
+        </ul>
+      </section>
+      {/* Story */}
+      <Section tone="raised" className="py-12 sm:py-16">
+        <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line shadow-e3">
+              <SafeImage name={d.story.image} alt="" sizes="(min-width: 1024px) 45vw, 100vw" />
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">{d.story.eyebrow}</p>
+            <h2 className="mt-3 font-display text-3xl leading-tight sm:text-4xl">{d.story.heading}</h2>
+            <div className="mt-5 space-y-4 text-muted">
+              {d.story.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {d.story.points.map((p) => (
+                <li key={p} className="flex gap-2.5 text-sm">
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald" /> {p}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </Section>
       {/* Options: fleet, hotel categories */}
       {d.options.length > 0 && (
-        <Section>
+        <Section className="py-12 sm:py-16">
           <div className="container-x">
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">{d.optionsEyebrow}</p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl">{d.optionsHeading}</h2>
@@ -175,10 +211,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {/* Popular services / heritage stays */}
       {d.popular.length > 0 && (
-        <Section>
+        <Section className="py-12 sm:py-16">
           <div className="container-x">
             <h2 className="font-display text-3xl sm:text-4xl">{d.popularHeading}</h2>
-            <ul className={cn("mt-8 grid gap-6", d.popular.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3")}>
+            <ul className={cn("mt-8 grid gap-6", d.popular.length === 2 ? "md:grid-cols-2" : d.popular.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3")}>
               {d.popular.map((p) => (
                 <li key={p.title} className="rounded-xl border border-line bg-surface p-6">
                   <span className="grid size-12 place-items-center rounded-full bg-gold/10 text-gold">
@@ -193,8 +229,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Section>
       )}
 
+      {/* FAQ */}
+      <Section tone="raised" className="py-12 sm:py-16">
+        <div className="container-x max-w-3xl">
+          <h2 className="font-display text-3xl sm:text-4xl">Questions, answered</h2>
+          <div className="mt-8 divide-y divide-line rounded-xl border border-line bg-surface">
+            {d.faqs.map((f) => (
+              <details key={f.q} className="group px-5 py-4">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-xl [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span aria-hidden className="text-gold transition-transform duration-200 group-open:rotate-45">+</span>
+                </summary>
+                <p className="pb-2 pt-1 text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Section>
       {/* Quote: 5 / 7 */}
-      <Section>
+      <Section className="py-12 sm:py-16">
         <div className="container-x mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <h2 className="font-display text-3xl sm:text-4xl">{d.includedHeading}</h2>
