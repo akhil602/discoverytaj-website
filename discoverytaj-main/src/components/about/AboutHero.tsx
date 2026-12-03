@@ -1,123 +1,48 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { MessageCircle, Phone } from "lucide-react";
 import { site } from "@/config/site";
-import { TajIllustration } from "@/components/about/TajIllustration";
+import { TajLineArt } from "@/components/about/TajLineArt";
 import { buttonClass } from "@/components/common/Button";
-import { cn } from "@/lib/cn";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const C = 100; // centre of the 200 x 200 motif
-const ORIGIN = { transformOrigin: `${C}px ${C}px` };
-const LINE_ONE = ["Born", "in", "the", "shadow"];
-const LINE_TWO = ["of", "the"];
 
-/** Two overlapping squares make an eight-pointed star; each is centred on the motif so the picture stays symmetrical. */
-const SQUARE = "M30 30 H170 V170 H30 Z";
-const DIAMOND = "M100 1 L199 100 L100 199 L1 100 Z";
-
-/** Inlay-inspired frame around the illustration. The lines draw themselves in, then a dotted ring turns slowly with a small gold star orbiting. */
-function InlayMotif({ reduce }: { reduce: boolean }) {
-  const draw = (delay: number, duration = 2) =>
-    reduce ? {} : { initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1, opacity: 1 }, transition: { duration, delay, ease: EASE } };
-  const spin = (seconds: number) =>
-    reduce ? {} : { animate: { rotate: 360 }, transition: { duration: seconds, ease: "linear" as const, repeat: Infinity } };
-
-  return (
-    <svg viewBox="0 0 200 200" fill="none" stroke="var(--gold)" strokeWidth="0.8" className="size-full" aria-hidden>
-      <g>
-        <motion.path d={SQUARE} strokeLinejoin="round" {...draw(0.2, 2.4)} />
-        <motion.path d={DIAMOND} strokeLinejoin="round" {...draw(0.5, 2.4)} />
-      </g>
-      <motion.g style={ORIGIN} {...spin(100)}>
-        <motion.circle cx={C} cy={C} r="98" strokeDasharray="1.5 4.5" {...draw(0.1, 2.4)} />
-      </motion.g>
-      <motion.g style={ORIGIN} {...spin(28)}>
-        <circle cx={C} cy={C - 98} r="2.6" fill="var(--gold)" stroke="none" />
-      </motion.g>
-    </svg>
-  );
-}
-function Chip({ label, className, delay, reduce }: { label: string; className: string; delay: number; reduce: boolean }) {
-  return (
-    <motion.div
-      className={cn("absolute hidden items-center gap-1.5 rounded-full border border-gold/40 bg-bg/80 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-fg shadow-e2 backdrop-blur sm:inline-flex", className)}
-      {...(reduce ? {} : { initial: { opacity: 0, scale: 0.8 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.7, delay: 1.6 + delay, ease: EASE } })}
-    >
-      <motion.span
-        className="inline-flex"
-        {...(reduce ? {} : { animate: { y: [0, -5, 0] }, transition: { duration: 4 + delay, repeat: Infinity, ease: "easeInOut" as const } })}
-      >
-        <MapPin aria-hidden className="mr-1.5 size-3.5 text-gold" />
-        {label}
-      </motion.span>
-    </motion.div>
-  );
-}
+const facts = [
+  { k: "Head office", v: "Agra" },
+  { k: "Associate offices", v: "Khajuraho, Varanasi, Rajasthan" },
+  { k: "Signature journeys", v: "Four, each walked many times" },
+];
 
 const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello Discovery Taj, I'd like help planning a journey.")}`;
 
 export function AboutHero() {
   const reduce = !!useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const archY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -40]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 50]);
-
-  const word = (i: number) =>
-    reduce ? {} : { initial: { y: "110%" }, animate: { y: "0%" }, transition: { duration: 0.9, delay: 0.25 + i * 0.09, ease: EASE } };
   const rise = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: EASE } };
 
-  const renderWords = (words: string[], offset: number) =>
-    words.map((w, i) => (
-      <span key={`${w}-${i}`} className="mr-[0.25em] inline-block overflow-hidden pb-[0.12em] align-bottom">
-        <motion.span className="inline-block" {...word(offset + i)}>
-          {w}
-        </motion.span>
-      </span>
-    ));
-
   return (
-    <section ref={ref} className="relative overflow-hidden pb-16 pt-32 sm:pt-40 lg:pb-24">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-        <motion.div style={{ y: textY }}>
+    <section className="relative overflow-hidden pb-14 pt-32 sm:pt-40 lg:pb-20">
+      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="min-w-0">
           <motion.p {...rise(0)} className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-gold">
-            <motion.span
-              aria-hidden
-              className="block h-px w-10 origin-left bg-gold"
-              {...(reduce ? {} : { initial: { scaleX: 0 }, animate: { scaleX: 1 }, transition: { duration: 0.9, delay: 0.1, ease: EASE } })}
-            />
+            <span aria-hidden className="block h-px w-10 bg-gold" />
             About Discovery Taj
           </motion.p>
 
-          <h1 className="mt-5 font-display text-h1 leading-[1.08]" aria-label="Born in the shadow of the Taj Mahal">
-            <span aria-hidden>
-              {renderWords(LINE_ONE, 0)}
-              <br />
-              {renderWords(LINE_TWO, LINE_ONE.length)}
-              <span className="mr-[0.25em] inline-block overflow-hidden pb-[0.18em] align-bottom">
-                <motion.span className="inline-block italic text-gold" {...word(LINE_ONE.length + LINE_TWO.length)}>
-                  Taj Mahal
-                </motion.span>
-              </span>
-            </span>
-          </h1>
+          <motion.h1 {...rise(0.1)} className="mt-5 font-display text-h1 leading-[1.06]">
+            Born in the shadow of the <span className="italic text-gold">Taj&nbsp;Mahal</span>
+          </motion.h1>
 
-          <div className="relative mt-8 max-w-[52ch] pl-5">
-            <motion.span
-              aria-hidden
-              className="absolute inset-y-0 left-0 w-0.5 origin-top bg-gold/70"
-              {...(reduce ? {} : { initial: { scaleY: 0 }, animate: { scaleY: 1 }, transition: { duration: 1, delay: 0.9, ease: EASE } })}
-            />
-            <motion.p {...rise(1)} className="font-display text-2xl leading-snug text-fg/90 sm:text-3xl">
-              We craft unscripted journeys across India&apos;s royal heartland, where iconic monuments meet living local stories.
-            </motion.p>
-          </div>
+          <motion.p {...rise(0.25)} className="mt-7 max-w-[34ch] border-l-2 border-gold/70 pl-5 font-display text-2xl leading-snug text-fg/90 sm:text-3xl">
+            We don&apos;t sell tours. We show India the way a local shows a friend.
+          </motion.p>
 
-          <motion.div {...rise(1.25)} className="mt-10 flex flex-wrap gap-3">
+          <motion.p {...rise(0.35)} className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted">
+            Discovery Taj is an Agra-based travel company built by a man who spent years leading guests across the country. Same-day Agra tours, the Golden Triangle, Rajasthan and wild safaris: planned by people who have walked every mile, and looked after from the first pick-up to the last goodbye.
+          </motion.p>
+
+          <motion.div {...rise(0.45)} className="mt-9 flex flex-wrap gap-3">
             <a href={waHref} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "lg")}>
               <MessageCircle aria-hidden className="size-5" /> WhatsApp {site.phone}
             </a>
@@ -125,24 +50,19 @@ export function AboutHero() {
               <Phone aria-hidden className="size-5" /> Call {site.alternatePhone}
             </a>
           </motion.div>
-        </motion.div>
+        </div>
 
-        <motion.div style={{ y: archY }} className="relative mx-auto aspect-square w-full max-w-[34rem]">
-          <div className="absolute inset-0">
-            <InlayMotif reduce={reduce} />
-          </div>
+        <motion.div {...rise(0.2)} className="min-w-0">
+          <TajLineArt className="mx-auto h-auto w-full max-w-[34rem]" />
 
-          <motion.div
-            className="absolute inset-x-[22%] bottom-[8%] top-[12%] overflow-hidden rounded-t-[999px] rounded-b-2xl border border-gold/50 shadow-e3"
-            {...(reduce ? {} : { initial: { clipPath: "inset(100% 0% 0% 0%)" }, animate: { clipPath: "inset(0% 0% 0% 0%)" }, transition: { duration: 1.3, delay: 0.5, ease: EASE } })}
-          >
-            <TajIllustration />
-            
-          </motion.div>
-
-          <Chip label="Agra" delay={0} reduce={reduce} className="left-[2%] top-[34%]" />
-          <Chip label="Jaipur" delay={0.4} reduce={reduce} className="right-[0%] top-[22%]" />
-          <Chip label="Delhi" delay={0.8} reduce={reduce} className="bottom-[16%] right-[4%]" />
+          <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+            {facts.map((f) => (
+              <div key={f.k} className="bg-surface px-4 py-3.5">
+                <dt className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-gold">{f.k}</dt>
+                <dd className="mt-1 text-sm leading-snug">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
         </motion.div>
       </div>
     </section>

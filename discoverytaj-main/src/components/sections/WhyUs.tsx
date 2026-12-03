@@ -14,11 +14,11 @@ const features: {
   focal?: string;
   ai?: boolean;
 }[] = [
-  { icon: Compass, title: "Local Expertise", body: "Journeys shaped by people who live and work in India, so you see the real place behind every monument.", span: "lg:col-span-2", image: "why-local", focal: "60% 40%" },
-  { icon: Users, title: "Flexible Journeys", body: "Private, family, luxury or fully custom. Your journey bends to you, not the other way round.", span: "", image: "why-flexible", focal: "55% 50%" },
-  { icon: Sparkles, title: "AI-Powered Planning", body: "Tell us what moves you and get smart suggestions in seconds, ready for a human to refine.", span: "", image: "why-planning", focal: "55% 50%", ai: true },
-  { icon: BadgeCheck, title: "Transparent Pricing", body: "A clear personal quotation up front, so the price you see is the plan you agreed.", span: "lg:col-span-2", image: "why-pricing", focal: "50% 50%" },
-  { icon: HeartHandshake, title: "Personal Support", body: "A real person answers, plans and stays reachable. Never a script, never a ticket number.", span: "lg:col-span-2", image: "why-support", focal: "50% 45%" },
+  { icon: Compass, title: "Local Expertise", body: "Born here, planned here. Our team knows the lanes behind the landmarks, so you meet the real India, not just its postcards.", span: "lg:col-span-2", image: "why-local", focal: "60% 40%" },
+  { icon: Users, title: "Flexible Journeys", body: "Private, family, luxury or fully custom. Your pace, your interests, your itinerary, and never a fixed script.", span: "", image: "why-flexible", focal: "55% 50%" },
+  { icon: Sparkles, title: "AI-Powered Planning", body: "Tell us what moves you and get a first plan in seconds. A real expert then refines every detail.", span: "", image: "why-planning", focal: "55% 50%", ai: true },
+  { icon: BadgeCheck, title: "Transparent Pricing", body: "One clear quotation before you commit. No surprises on the road, no fine print after you land.", span: "lg:col-span-2", image: "why-pricing", focal: "50% 50%" },
+  { icon: HeartHandshake, title: "Personal Support", body: "A real person plans your trip and stays one message away. Never a script, never a ticket number.", span: "lg:col-span-2", image: "why-support", focal: "50% 45%" },
 ];
 
 export function WhyUs() {
