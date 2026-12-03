@@ -86,7 +86,7 @@ export function TourCard({ tour, variant = "default", priority, className }: Pro
         <div className="mt-auto flex items-end justify-between gap-4 pt-6">
           <p>
             <span className="block text-xs uppercase tracking-[0.14em] text-muted">Pricing</span>
-            <Link href={`/contact/?tour=${tour.slug}`} className="relative z-10 whitespace-nowrap font-display text-[1.6rem] leading-none hover:text-gold">
+            <Link href={`/contact/?tour=${tour.slug}`} className="relative z-10 inline-flex min-h-11 items-center whitespace-nowrap font-display text-[1.6rem] leading-none hover:text-gold">
               Get a quote
             </Link>
           </p>

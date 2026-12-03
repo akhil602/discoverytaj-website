@@ -30,13 +30,13 @@ export function TourHero({ tour }: { tour: Tour }) {
         <motion.nav {...rise(0.1)} aria-label="Breadcrumb" className="mb-8">
           <ol className="flex flex-wrap items-center gap-1 text-sm text-white/75">
             <li>
-              <Link href="/" className="inline-flex min-h-9 items-center hover:text-white">
+              <Link href="/" className="inline-flex min-h-11 min-w-11 items-center hover:text-white">
                 Home
               </Link>
             </li>
             <ChevronRight aria-hidden className="size-3.5" />
             <li>
-              <Link href="/tours/" className="inline-flex min-h-9 items-center hover:text-white">
+              <Link href="/tours/" className="inline-flex min-h-11 min-w-11 items-center hover:text-white">
                 Tours
               </Link>
             </li>

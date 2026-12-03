@@ -31,7 +31,7 @@ export function PageHeader({
               {crumbs.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-1">
                   {c.href ? (
-                    <Link href={c.href} className="inline-flex min-h-9 items-center transition-colors hover:text-fg">
+                    <Link href={c.href} className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-fg">
                       {c.label}
                     </Link>
                   ) : (
