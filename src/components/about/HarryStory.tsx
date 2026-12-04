@@ -9,16 +9,16 @@ interface Chapter {
   place: string;
   title: string;
   text: string;
-  /** Harry's own line. */
+  /** Hariom Sharma's own line. */
   quote: string;
 }
 
-/** Facts come from the published About copy; the words around them are written in Harry's voice. */
+/** Facts come from the published About copy; the words around them are written in Hariom Sharma's voice. */
 const CHAPTERS: Chapter[] = [
   {
     place: "Tour executive",
     title: "He learned India one city at a time",
-    text: "Before there was a company, there was the road. As a tour executive, Harry walked India city by city until the whole country became a map he carried in his head.",
+    text: "Before there was a company, there was the road. As a tour executive, Hariom Sharma walked India city by city until the whole country became a map he carried in his head.",
     quote: "I never wanted to be a guide who recites. I wanted to be the one who knows.",
   },
   {
@@ -36,13 +36,13 @@ const CHAPTERS: Chapter[] = [
   {
     place: "Discovery Taj",
     title: "Discovery Taj opens its doors in Agra",
-    text: "With his business partner, Harry built Discovery Taj around one promise: every service a traveller needs under one roof. Car rental, hotels, guides, escorts and ground handling, so a tour is full of memories and free of loose ends.",
+    text: "With his business partner, Hariom Sharma built Discovery Taj around one promise: every service a traveller needs under one roof. Car rental, hotels, guides, escorts and ground handling, so a tour is full of memories and free of loose ends.",
     quote: "A tour should be full of memories and free of loose ends.",
   },
   {
     place: "Guests return",
     title: "The road keeps bringing guests back",
-    text: "Today Harry has repeat guests from all over the world, and for him that is the only review that counts. The head office is in Agra, with associate offices in Khajuraho, Varanasi and Rajasthan.",
+    text: "Today Hariom Sharma has repeat guests from all over the world, and for him that is the only review that counts. The head office is in Agra, with associate offices in Khajuraho, Varanasi and Rajasthan.",
     quote: "Seeing the same faces again is the best review I know.",
   },
 ];
@@ -56,7 +56,7 @@ const SPAN = 0.94;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * The story is told along a winding road. As you scroll, the road draws itself forward with Harry walking its tip, and each
+ * The story is told along a winding road. As you scroll, the road draws itself forward with Hariom Sharma walking its tip, and each
  * chapter lands on a milestone. On a phone the road is a vertical line down the left edge. Only transform and stroke-dashoffset
  * change while scrolling, written straight to the elements from one rAF-throttled handler, so React renders only on a new chapter.
  */
@@ -155,7 +155,7 @@ export function HarryStory() {
           <h2 id="story-title" className="mt-4 font-display text-h2">
             The road that built <span className="italic text-gold">Discovery Taj</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-[56ch] text-lg text-muted">Walk it with Harry. Scroll, and the road unrolls ahead of him, one milestone at a time.</p>
+          <p className="mx-auto mt-4 max-w-[56ch] text-lg text-muted">Walk it with Hariom Sharma. Scroll, and the road unrolls ahead of him, one milestone at a time.</p>
         </div>
 
         <div ref={box} className="mx-auto mt-12 max-w-[72rem]">
@@ -193,7 +193,7 @@ export function HarryStory() {
                     );
                   })}
 
-                  {/* Harry, at the tip of the road */}
+                  {/* Hariom Sharma, at the tip of the road */}
                   <g ref={walker} transform={marks[0] ? `translate(${marks[0].x} ${marks[0].y})` : undefined}>
                     <circle r="28" fill="var(--gold)" opacity="0.2" />
                     <circle r="22" fill="var(--bg)" stroke="var(--gold)" strokeWidth="2.5" />
@@ -227,7 +227,7 @@ export function HarryStory() {
                     <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted sm:text-xl">{c.text}</p>
                     <p className="mt-7 max-w-[40ch] border-l-2 border-gold pl-5 font-display text-2xl italic leading-snug sm:text-3xl">
                       &ldquo;{c.quote}&rdquo;
-                      <span className="mt-2 block text-sm not-italic tracking-[0.2em] text-gold">&mdash; HARRY</span>
+                      <span className="mt-2 block text-sm not-italic tracking-[0.2em] text-gold">&mdash; HARIOM SHARMA</span>
                     </p>
                     {i === N - 1 && (
                       <div className="mt-9 flex flex-wrap gap-3">
