@@ -60,7 +60,7 @@ export default function AboutPage() {
       <Section tone="raised">
         <div className="container-x">
           <Reveal>
-            <SectionHeading align="center" eyebrow="What we stand for" title={<>Three promises. <span className="italic text-gold">Kept on every trip.</span></>} lead="Harry started Discovery Taj so a traveller never has to stitch a journey together alone." />
+            <SectionHeading align="center" eyebrow="What we stand for" title={<>Three promises. <span className="italic text-gold">Kept on every trip.</span></>} lead="Hariom Sharma started Discovery Taj so a traveller never has to stitch a journey together alone." />
           </Reveal>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
             {promises.map((p, i) => (

@@ -56,14 +56,14 @@ export function HarryIntro() {
               <Image
                 loader={({ width }) => (width <= 640 ? "/images/harry-w640.webp" : "/images/harry-w1200.webp")}
                 src="/images/harry.webp"
-                alt="Harry, founder of Discovery Taj, in a Discovery Taj polo shirt"
+                alt="Hariom Sharma, founder of Discovery Taj, in a Discovery Taj polo shirt"
                 fill
                 sizes="(min-width: 640px) 20rem, 17rem"
                 className="object-cover object-top"
               />
             </div>
             <div className="absolute -bottom-5 left-1/2 w-[85%] -translate-x-1/2 rounded-xl border border-gold/40 bg-bg/95 px-5 py-3 text-center shadow-e2 backdrop-blur">
-              <h2 id="harry-name" className="font-display text-2xl">Harry</h2>
+              <h2 id="harry-name" className="font-display text-2xl">Hariom Sharma</h2>
               <p className="text-xs uppercase tracking-[0.2em] text-gold">Founder &middot; Discovery Taj</p>
             </div>
           </div>
@@ -76,7 +76,7 @@ export function HarryIntro() {
               A tour executive who learned India one city at a time, and built the company he wished he could send his guests to.
             </p>
             <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
-              Harry founded Discovery Taj in Agra with his business partner, after friends and colleagues kept urging him to start a company of his own. Today he leads a team across Agra, Khajuraho, Varanasi and Rajasthan, and welcomes back repeat guests from all over the world.
+              Hariom Sharma founded Discovery Taj in Agra with his business partner, after friends and colleagues kept urging him to start a company of his own. Today he leads a team across Agra, Khajuraho, Varanasi and Rajasthan, and welcomes back repeat guests from all over the world.
             </p>
           </div>
         </Slam>
