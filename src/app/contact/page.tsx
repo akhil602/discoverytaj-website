@@ -20,7 +20,7 @@ export default function ContactPage() {
     { icon: Phone, label: "Second phone", value: site.alternatePhone, href: `tel:${site.alternatePhone.replace(/\s/g, "")}` },
     { icon: MapPin, label: "Registered office", value: site.address, href: site.mapUrl, external: true },
     { icon: MapPin, label: "Corporate office", value: site.corporateOffice },
-    { icon: MapPin, label: "Associate offices", value: site.associateOffices.join(", ") },
+    { icon: MapPin, label: "Associate office", value: site.associateOffices.join(", ") },
   ];
   return (
     <>

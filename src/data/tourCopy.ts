@@ -175,7 +175,7 @@ export const tourCopy: Record<string, Pick<Tour, "summary" | "description">> = {
     description:
       "Built for the lens. Full-day safaris under special permits with no zone restrictions, park entry 15 minutes ahead of other vehicles and an experienced tour leader and photographer on every drive. Look for tigers, leopards and sloth bears in Bandhavgarh and wild dogs and barasingha in Kanha. The best light, the best positions, the best chance of the shot you came for.",
   },
-  "golden-triangle-with-wildlife-india": {
+  "bandhavgarh-kanha-wildlife-tour": {
     summary: "Twelve days of private gypsy safaris in Bandhavgarh and Kanha, with full-day access under special permits.",
     description:
       "A wildlife journey for people who would rather spend the whole day in the forest. Full-day private gypsy safaris under special permits, with no zone limits and early park entry, take you through Bandhavgarh's tiger country and Kanha's sal forests and meadows. Quiet, unhurried and made for patient watchers.",

@@ -1,6 +1,7 @@
 import type { Tour } from "./types";
 import { sourceTours as rawSourceTours } from "./sourceTours";
 import { coreTours } from "./coreTours";
+import { rajasthanTours } from "./rajasthanTours";
 import { withTaxonomy } from "./tourTaxonomy";
 import { itineraryFills } from "./itineraryFills";
 import { tourCopy } from "./tourCopy";
@@ -347,6 +348,8 @@ const retiredSlugs = new Set([
   "golden-triangle-with-haridwar",
   "golden-triangle-with-orchha-khajuraho",
   "golden-triangle-with-rajasthan",
+  "golden-triangle-with-bharatpur",
+  "golden-triangle-with-chambal",
   // Royal Rajasthan (14 days) and Rural Rajasthan (18 days) are merged into the single 18-day tour below.
   "exotic-rajasthan-14-days",
 ]);
@@ -366,6 +369,11 @@ const copyOverrides: Record<string, Partial<Tour>> = {
       "One definitive journey through Rajasthan, royal and rural. Begin in Delhi, then loop west through the frescoed havelis of Mandawa, the camel-country fort of Bikaner, the golden ramparts of Jaisalmer and the blue-washed old city of Jodhpur. Continue to the marble temples of Ranakpur and the lake palaces of Udaipur, the hill forts of Chittorgarh and Bundi, the sacred ghats of Pushkar and pink Jaipur, with a tiger safari at Ranthambore before the Taj Mahal in Agra.",
     tags: ["Rajasthan", "Forts & palaces", "Village life"],
   },
+  // Not a Golden Triangle tour: Delhi, Bandhavgarh, Kanha, Delhi only. Client asked for the correct name.
+  "golden-triangle-with-wildlife-india": {
+    slug: "bandhavgarh-kanha-wildlife-tour",
+    title: "Bandhavgarh with Kanha Wildlife Tour",
+  },
   "golden-triangle-with-mandawa": {
     title: "The Royal Golden Triangle & Mandawa Fresco Trail",
     summary: "Imperial Delhi, the marble poetry of Agra, Jaipur's royal pink sandstone, and the open-air painted havelis of Shekhawati.",
@@ -379,12 +387,14 @@ const sourceTours: Tour[] = rawSourceTours
   .map((t) => ({ ...t, priceFrom: undefined, ...copyOverrides[t.slug] }));
 
 /** Canonical catalogue: the client's core tours first, then tours published on discoverytaj.com, then the sample tours. One record per tour. */
-export const tours: Tour[] = [...coreTours, ...sourceTours, ...sampleTours].map((t) => (tourCopy[t.slug] ? { ...t, ...tourCopy[t.slug] } : t)).map((t) => (itineraryFills[t.slug] ? { ...t, itinerary: itineraryFills[t.slug] } : t)).map(withTaxonomy);
+export const tours: Tour[] = [...coreTours, ...rajasthanTours, ...sourceTours, ...sampleTours].map((t) => (tourCopy[t.slug] ? { ...t, ...tourCopy[t.slug] } : t)).map((t) => (itineraryFills[t.slug] ? { ...t, itinerary: itineraryFills[t.slug] } : t)).map(withTaxonomy);
 
 export const featuredTours = tours.filter((t) => t.featured);
 
 export const dayTourSlugs = [
   "taj-mahal-sunrise-tour",
+  "delhi-night-view-tour",
+  "jaipur-night-view-tour",
   "agra-city-tour",
   "agra-fort-local-heritage",
   "fatehpur-sikri-tour",

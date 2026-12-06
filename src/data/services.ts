@@ -185,7 +185,7 @@ export const services: Service[] = [
         { q: "How do I get a price?", a: "No fixed prices are published, because they depend on the vehicle, days and route. Send your dates and city and a real person replies with a personal quotation." },
       ],
       form: {
-        subtext: "No fixed prices are published for this serviceâ€”every request is answered with a personalised, itemized quotation.",
+        subtext: "No fixed prices are published for this service—every request is answered with a personalised, itemized quotation.",
         optionKey: "carType",
         caption: "We reply with a detailed vehicle and fare breakdown within 2 hours.",
       },
@@ -203,8 +203,8 @@ export const services: Service[] = [
     ],
     points: [{ title: "Hotel categories you can request", items: ["Luxury hotel", "5-star hotel", "4-star hotel", "3-star hotel", "Budget hotel"] }],
     enquiryAsks: ["Check-in and check-out dates", "Adults and children", "Hotel category", "City where you need a hotel", "Any further details"],
-    image: "city-palace-gate",
-    gallery: ["city-palace", "udaipur", "mandawa", "jodhpur"],
+    image: "hotel-garden-court",
+    gallery: ["hotel-architecture", "hotel-courtyard", "hotel-modern", "hotel-interior"],
     detail: {
       eyebrow: "Stays across India",
       subtitle: "Hotels from budget to luxury in the cities on your route, chosen to match your dates, your comfort level and your itinerary.",
@@ -257,7 +257,7 @@ export const services: Service[] = [
           "Because the same team plans your tour, check-in times, early starts and late arrivals are all arranged together. You do not wait in a lobby with your luggage while the rest of the day waits for you.",
         ],
         points: ["Hotels chosen around your itinerary", "Budget, 3-star, 4-star, 5-star and heritage options", "Check-in and early starts planned with your tour", "Honest advice on location and value"],
-        image: "city-palace",
+        image: "hotel-courtyard",
       },
       faqs: [
         { q: "Can you book hotels without a tour?", a: "Yes. Share the city, dates, number of guests and the category you prefer and we reply with suitable options and a quotation." },
@@ -266,7 +266,7 @@ export const services: Service[] = [
         { q: "Are meals included?", a: "That depends on the hotel and the plan you choose. Your quotation states clearly what is included." },
       ],
       form: {
-        subtext: "No fixed prices are published for this serviceâ€”every request is answered with a personalised quotation.",
+        subtext: "No fixed prices are published for this service—every request is answered with a personalised quotation.",
         optionKey: "hotelCategory",
         caption: "A real person replies with suitable hotel options and a quotation.",
       },
@@ -284,7 +284,7 @@ export const services: Service[] = [
       "Our specialities include Taj heritage tours, same-day Agra tours, Taj Mahal tours, Agra and Jaipur tours and Golden Triangle tours covering Delhi, Agra and Jaipur. We also offer luxury tours, India by train and India by road journeys.",
     ],
     points: [
-      { title: "Where we work", items: ["Head office in Agra", "Associate offices in Khajuraho, Varanasi and Rajasthan"] },
+      { title: "Where we work", items: ["Head office in Agra", "Associate office in Adelaide, Australia"] },
       { title: "Specialities", items: ["Same-day Agra tours", "Golden Triangle tours", "Rajasthan tours", "Wildlife adventure tours"] },
       { title: "On your trip", items: ["A safe India tour", "Practical travel tips from our travel experts while you are in India"] },
     ],
@@ -350,7 +350,7 @@ export const services: Service[] = [
         { q: "Can I have a guide in more than one city?", a: "Yes. We arrange a guide in each city of your journey, from Delhi and Agra to Jaipur and beyond." },
       ],
       form: {
-        subtext: "No fixed prices are published for this serviceâ€”every request is answered with a personalised quotation.",
+        subtext: "No fixed prices are published for this service—every request is answered with a personalised quotation.",
         optionKey: "option",
         caption: "A travel expert replies personally with a quotation.",
       },
@@ -370,11 +370,11 @@ export const services: Service[] = [
     points: [
       { title: "Who we escort", items: ["Individual travellers", "Groups", "Corporate travel"] },
       { title: "Transport", items: ["AC cars", "AC mini buses", "Large AC coaches"] },
-      { title: "Network", items: ["Head office in Agra", "Associate offices in Khajuraho, Varanasi and Rajasthan", "A wide network of Indian tour operators and travel agents"] },
+      { title: "Network", items: ["Head office in Agra", "Associate office in Adelaide, Australia", "A wide network of Indian tour operators and travel agents"] },
     ],
     enquiryAsks: ["Your dates and route", "Group size and type of group", "Any special requirements"],
     image: "humayun-hd",
-    gallery: ["humayun-hd", "itimad-hd", "jaipur-bazaar", "india-gate-hd"],
+    gallery: ["humayun-hd", "itimad-hd", "india-gate-hd"],
     detail: {
       eyebrow: "Escorted journeys",
       subtitle: "Travel support and escorted tours for individuals, groups and corporate travel, with a safe India tour as our commitment.",
@@ -391,7 +391,7 @@ export const services: Service[] = [
         { icon: "users", title: "For Every Kind of Party", text: "Solo travellers to large groups" },
         { icon: "car", title: "The Right Transport", text: "AC cars, mini buses and large coaches" },
         { icon: "handshake", title: "A Wide Network", text: "Indian tour operators and travel agents" },
-        { icon: "map", title: "Rooted in Agra", text: "Head office in Agra, associate offices across North India" },
+        { icon: "map", title: "Rooted in Agra", text: "Head office in Agra, associate office in Adelaide, Australia" },
       ],
       optionsEyebrow: "Who we escort",
       optionsHeading: "Support shaped to your party",
@@ -434,7 +434,7 @@ export const services: Service[] = [
         { q: "How do I get a quotation?", a: "Send your dates, cities and group size. A real person replies with a personal quotation." },
       ],
       form: {
-        subtext: "No fixed prices are published for this serviceâ€”every request is answered with a personalised quotation.",
+        subtext: "No fixed prices are published for this service—every request is answered with a personalised quotation.",
         optionKey: "option",
         caption: "A real person replies personally with a quotation.",
       },
@@ -451,7 +451,7 @@ export const services: Service[] = [
       "Alongside our own tours, Discovery Taj provides ground handling services in Agra to a few selected Indian travel companies, several of which have won tourism awards.",
       "Our strength is our travel expert team and a wide network of Indian tour operators and travel agents committed to Indian tourism.",
     ],
-    points: [{ title: "Based in", items: ["Head office in Agra", "Associate offices in Khajuraho, Varanasi and Rajasthan"] }],
+    points: [{ title: "Based in", items: ["Head office in Agra", "Associate office in Adelaide, Australia"] }],
     enquiryAsks: ["Your company and the services you need", "Dates and group size", "Any further details"],
     image: "taj-side",
     gallery: ["taj-side", "agra-fort-gate", "taj-reflection", "itimad"],
@@ -515,7 +515,7 @@ export const services: Service[] = [
         { q: "How quickly can you reply?", a: "A real person replies personally with a quotation. For urgent requests, call or message us on WhatsApp." },
       ],
       form: {
-        subtext: "No fixed prices are published for this serviceâ€”every request is answered with a personalised quotation.",
+        subtext: "No fixed prices are published for this service—every request is answered with a personalised quotation.",
         optionKey: "option",
         caption: "A real person replies personally with a quotation.",
       },

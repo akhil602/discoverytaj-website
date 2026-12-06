@@ -1,4 +1,4 @@
-export type ImageKey = "india-gate-night" | "hawa-mahal-night" | "hero-night-red-fort" | "hero-night-amber" | "hero-night-humayun" | "hero-taj-sunrise" | "taj-front" | "taj-reflection" | "taj-mehtab" | "agra-fort" | "agra-fort-moat" | "itimad" | "fatehpur" | "fatehpur-2" | "amber" | "amber-2" | "hawa-mahal" | "city-palace" | "city-palace-2" | "jantar-mantar" | "jaipur-bazaar" | "jaipur-street" | "qutub" | "india-gate" | "humayun" | "red-fort" | "chandni-chowk" | "jama-masjid" | "prem-mandir" | "banke-bihari" | "vishram-ghat" | "thali" | "thali-2" | "hero-taj-sunset" | "hero-red-fort" | "hero-humayun" | "hero-amber" | "hawa-mahal-hd" | "taj-hd" | "india-gate-hd" | "humayun-hd" | "red-fort-arcade" | "taj-side" | "itimad-hd" | "agra-fort-gate" | "amber-hd" | "city-palace-gate" | "why-local" | "why-flexible" | "why-planning" | "why-pricing" | "why-support" | "udaipur" | "jodhpur" | "jaisalmer" | "pushkar" | "ranakpur" | "chittorgarh" | "bikaner" | "bundi" | "ranthambore" | "bharatpur" | "chambal" | "haridwar" | "rishikesh" | "khajuraho" | "orchha" | "varanasi" | "kanha" | "bandhavgarh" | "tadoba" | "kerala-backwaters" | "munnar" | "mysore" | "gir-lion" | "blackbuck" | "ahmedabad" | "gondal" | "abhaneri" | "mandawa" | "amritsar" | "mumbai" | "rann-wild-ass" | "periyar" | "ajmer" | "car-economy" | "car-luxury" | "car-suv" | "car-coach" | "car-tempo";
+export type ImageKey = "india-gate-night" | "hawa-mahal-night" | "hero-night-red-fort" | "hero-night-amber" | "hero-night-humayun" | "hero-taj-sunrise" | "taj-front" | "taj-reflection" | "taj-mehtab" | "agra-fort" | "agra-fort-moat" | "itimad" | "fatehpur" | "fatehpur-2" | "amber" | "amber-2" | "hawa-mahal" | "city-palace" | "city-palace-2" | "jantar-mantar" | "jaipur-bazaar" | "jaipur-street" | "qutub" | "india-gate" | "humayun" | "red-fort" | "chandni-chowk" | "jama-masjid" | "prem-mandir" | "banke-bihari" | "vishram-ghat" | "thali" | "thali-2" | "hero-taj-sunset" | "hero-red-fort" | "hero-humayun" | "hero-amber" | "hawa-mahal-hd" | "taj-hd" | "india-gate-hd" | "humayun-hd" | "red-fort-arcade" | "taj-side" | "itimad-hd" | "agra-fort-gate" | "amber-hd" | "city-palace-gate" | "why-local" | "why-flexible" | "why-planning" | "why-pricing" | "why-support" | "udaipur" | "jodhpur" | "jaisalmer" | "pushkar" | "ranakpur" | "chittorgarh" | "bikaner" | "bundi" | "ranthambore" | "bharatpur" | "chambal" | "haridwar" | "rishikesh" | "khajuraho" | "orchha" | "varanasi" | "kanha" | "bandhavgarh" | "tadoba" | "kerala-backwaters" | "munnar" | "mysore" | "gir-lion" | "blackbuck" | "ahmedabad" | "gondal" | "abhaneri" | "mandawa" | "amritsar" | "mumbai" | "rann-wild-ass" | "periyar" | "ajmer" | "car-economy" | "car-luxury" | "car-suv" | "car-coach" | "car-tempo" | "hotel-courtyard" | "hotel-architecture" | "hotel-modern" | "hotel-garden-court" | "hotel-interior";
 
 export interface ImageAsset {
   src: string;
@@ -430,6 +430,31 @@ export const images: Record<ImageKey, ImageAsset> = {
           "license": "CC BY-SA 4.0",
           "page": "https://commons.wikimedia.org/wiki/File:20191218_Gate,_City_Palace,_Jaipur,_1012_9069.jpg"
       }
+  },
+  "hotel-courtyard": {
+    "src": "/images/hotel-courtyard.webp",
+    "alt": "Garden courtyard of Rambagh Palace hotel, Jaipur",
+    "credit": { "author": "Chainwit.", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg" }
+  },
+  "hotel-architecture": {
+    "src": "/images/hotel-architecture.webp",
+    "alt": "Red-brick hotel architecture around a pool courtyard in Agra",
+    "credit": { "author": "Jpatokal (Wikivoyage Shared)", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Agra_Sheraton_Pool.JPG" }
+  },
+  "hotel-modern": {
+    "src": "/images/hotel-modern.webp",
+    "alt": "A modern hotel with a pool and gazebo in Agra",
+    "credit": { "author": "Gryffindor", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Tajview_Agra_2019_002.jpg" }
+  },
+  "hotel-garden-court": {
+    "src": "/images/hotel-garden-court.webp",
+    "alt": "Arcaded garden court of Rambagh Palace hotel, Jaipur",
+    "credit": { "author": "Sunnya343", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_Jaipur_courtyard,_July_2016.jpg" }
+  },
+  "hotel-interior": {
+    "src": "/images/hotel-interior.webp",
+    "alt": "Painted corridor inside Rambagh Palace hotel, Jaipur",
+    "credit": { "author": "Sunnya343", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_Jaipur_interior,_July_2016.jpg" }
   },
   "why-local": {
       "src": "/images/why-local.webp",

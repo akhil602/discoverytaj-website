@@ -10,7 +10,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const facts = [
   { k: "Head office", v: "Agra" },
-  { k: "Associate offices", v: "Khajuraho, Varanasi, Rajasthan" },
+  { k: "Associate office", v: "Adelaide, Australia" },
   { k: "Signature journeys", v: "Four, each walked many times" },
 ];
 
