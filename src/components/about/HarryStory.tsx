@@ -42,7 +42,7 @@ const CHAPTERS: Chapter[] = [
   {
     place: "Guests return",
     title: "The road keeps bringing guests back",
-    text: "Today Hariom Sharma has repeat guests from all over the world, and for him that is the only review that counts. The head office is in Agra, with associate offices in Khajuraho, Varanasi and Rajasthan.",
+    text: "Today Hariom Sharma has repeat guests from all over the world, and for him that is the only review that counts. The head office is in Agra, with an associate office in Adelaide, Australia.",
     quote: "Seeing the same faces again is the best review I know.",
   },
 ];

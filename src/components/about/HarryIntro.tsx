@@ -76,7 +76,7 @@ export function HarryIntro() {
               A tour executive who learned India one city at a time, and built the company he wished he could send his guests to.
             </p>
             <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
-              Hariom Sharma founded Discovery Taj in Agra with his business partner, after friends and colleagues kept urging him to start a company of his own. Today he leads a team across Agra, Khajuraho, Varanasi and Rajasthan, and welcomes back repeat guests from all over the world.
+              Hariom Sharma founded Discovery Taj in Agra with his business partner, after friends and colleagues kept urging him to start a company of his own. Today he leads a team in Agra with an associate office in Adelaide, Australia, and welcomes back repeat guests from all over the world.
             </p>
           </div>
         </Slam>
