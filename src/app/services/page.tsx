@@ -30,7 +30,7 @@ const STEPS = [
 
 /** Plain facts from the published About copy. */
 const PROMISES = [
-  { icon: MapPin, title: "Rooted in Agra", text: "Our head office sits in the shadow of the Taj, with associate offices in Khajuraho, Varanasi and Rajasthan, so help is always close." },
+  { icon: MapPin, title: "Rooted in Agra", text: "Our head office sits in the shadow of the Taj, with an associate office in Adelaide, Australia, so help is always close." },
   { icon: UsersRound, title: "Made for every traveller", text: "Solo travellers, families, groups and corporate clients all get the same care from the same expert team." },
   { icon: Handshake, title: "Ask once, get everything", text: "Transport, stays and guides are planned together, so nothing falls between the cracks." },
 ];

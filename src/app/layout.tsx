@@ -40,7 +40,7 @@ const orgJsonLd = {
   url: site.url,
   email: site.email,
   telephone: site.phone,
-  address: { "@type": "PostalAddress", streetAddress: "Shop No. 24, Neha Complex, Sewla Sarai, Gwalior Road", addressLocality: "Agra", postalCode: "282001", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+  address: { "@type": "PostalAddress", streetAddress: "38D|P5, Saraswati Vihar, Sewla, Gwalior Road", addressLocality: "Agra", postalCode: "282001", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
   sameAs: [...site.social.map((s) => s.href), site.tripadvisor],
 };
 
