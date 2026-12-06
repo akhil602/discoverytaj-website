@@ -373,6 +373,9 @@ const copyOverrides: Record<string, Partial<Tour>> = {
   "golden-triangle-with-wildlife-india": {
     slug: "bandhavgarh-kanha-wildlife-tour",
     title: "Bandhavgarh with Kanha Wildlife Tour",
+    // The itinerary runs Day 1 to Day 11 with ten nights; the source listing said 12 days.
+    days: 11,
+    durationLabel: "11 days / 10 nights",
   },
   "golden-triangle-with-mandawa": {
     title: "The Royal Golden Triangle & Mandawa Fresco Trail",
