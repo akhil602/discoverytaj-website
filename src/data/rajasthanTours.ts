@@ -2,8 +2,10 @@ import type { ItineraryStop, Tour } from "./types";
 
 /**
  * Rajasthan circuits supplied by the client (names, nights and routes as given). Quote-only: no price, rating or review.
- * Each itinerary day names its place in the title or stops, so the timeline picks that place's photograph automatically
- * (see DAY_PHOTOS in ItineraryTimeline). Destination and style filters are derived by withTaxonomy, not set here.
+ * Day plans describe the sights and the shape of each day, never fixed clock times, prices or named hotels, so they stay
+ * true when the operator adjusts timings. Drive times are approximate. Each day names its place in the title or stops, so
+ * the timeline picks that place's photograph automatically (see DAY_PHOTOS in ItineraryTimeline). Destination and style
+ * filters are derived by withTaxonomy, not set here.
  */
 const day = (n: number, title: string, summary: string, stops: string[], stay?: string): ItineraryStop => ({
   label: `Day ${n}`,
@@ -15,6 +17,28 @@ const day = (n: number, title: string, summary: string, stops: string[], stay?: 
 
 const QUOTE_NOTE = "No price is published for this tour. Send an enquiry with your dates, group size and hotel level to receive a quotation.";
 const TAJ_CLOSED = "The Taj Mahal is closed on Fridays; days are re-ordered around this.";
+
+/** Day plans shared by the circuits, so a city is described once and stays consistent. */
+const delhiArrival = (n: number) =>
+  day(n, "Arrive in Delhi", "Your representative meets you at the airport and takes you to your hotel. Rest after the journey, and use the evening to settle in or take a short walk nearby. Your guide or driver will confirm the plan for the days ahead.", ["Airport meet-and-greet", "Hotel check-in"], "Delhi");
+
+const delhiSights = (n: number) =>
+  day(n, "Old and New Delhi", "Start in Old Delhi at the Red Fort, built by Shah Jahan in the 17th century, then visit the Jama Masjid and ride a cycle-rickshaw through the lanes of Chandni Chowk. After lunch, see Humayun's Tomb, the garden tomb that inspired the Taj Mahal, drive past the grand avenues of Lutyens' Delhi and India Gate, and finish at the 73-metre Qutub Minar.", ["Red Fort", "Jama Masjid", "Chandni Chowk", "Humayun's Tomb", "India Gate", "Qutub Minar"], "Delhi");
+
+const agraArrival = (n: number, from = "Delhi") =>
+  day(n, `${from} to Agra`, `Drive to Agra, about four hours, with a break on the way. In the afternoon, visit Agra Fort, the red sandstone fortress of Akbar and Shah Jahan, where you look across the river to the Taj Mahal. As the day cools, see the Taj Mahal at sunset from Mehtab Bagh, the garden on the far bank of the Yamuna.`, ["Agra Fort", "Mehtab Bagh", "Taj Mahal view"], "Agra");
+
+const jaipurDay = (n: number) =>
+  day(n, "Jaipur: forts and palaces", "Begin at Amber Fort, the hilltop palace of the Kachwaha rulers, and walk through its courts, mirrored halls and gateways. Return to the Pink City for the City Palace, still home to the royal family, the stone observatory of Jantar Mantar and the honeycombed facade of the Hawa Mahal. End with an hour in the bazaars, known for block-printed textiles, jewellery and leather shoes.", ["Amber Fort", "City Palace", "Jantar Mantar", "Hawa Mahal", "Johari Bazaar"], "Jaipur");
+
+const udaipurDay = (n: number) =>
+  day(n, "Udaipur: City Palace and Lake Pichola", "Visit the City Palace, a cluster of courtyards, balconies and mirrored rooms built over four centuries above Lake Pichola. Then see the Jagdish Temple, still in daily use, and the Saheliyon ki Bari gardens. As the sun sets, take a boat on Lake Pichola, with the palaces and ghats lit up around you.", ["City Palace", "Jagdish Temple", "Saheliyon ki Bari", "Lake Pichola boat ride"], "Udaipur");
+
+const jodhpurFort = (n: number, stay?: string) =>
+  day(n, "Jodhpur: Mehrangarh Fort", "Spend the morning at Mehrangarh, the fort that rises 125 metres above the city, with its carved palaces, museum and ramparts that look out over the blue-washed houses of the old town. Visit Jaswant Thada, the white marble memorial nearby, then wander the Sardar Market around the clock tower, where spice, textile and handicraft stalls fill the lanes.", ["Mehrangarh Fort", "Jaswant Thada", "Clock Tower and Sardar Market"], stay);
+
+const jaisalmerFort = (n: number, stay?: string) =>
+  day(n, "Jaisalmer: the golden fort", "Walk through the gates of Jaisalmer Fort, a living fortress where families still live and work among the lanes and Jain temples. Visit the carved sandstone havelis, including Patwon Ki Haveli, and see Gadisar Lake, the old city's reservoir. In the late afternoon, ride out to the dunes for the sunset and the colours of the Thar Desert.", ["Jaisalmer Fort", "Patwon Ki Haveli", "Gadisar Lake", "Sam sand dunes"], stay);
 
 function circuit(
   t: Pick<Tour, "slug" | "title" | "route" | "days" | "durationLabel" | "summary" | "description" | "highlights" | "image" | "gallery" | "itinerary"> & {
@@ -60,16 +84,16 @@ export const rajasthanTours: Tour[] = [
     image: "jaipur-bazaar",
     gallery: ["jaipur-bazaar", "taj-hd", "amber-hd", "jodhpur", "udaipur", "pushkar", "hawa-mahal-hd", "ranakpur"],
     itinerary: [
-      day(1, "Arrive in Delhi", "Meet at the airport and transfer to your hotel. An easy evening to rest.", ["Airport meet-and-greet", "Delhi hotel"], "Delhi"),
-      day(2, "Delhi to Agra", "Drive to Agra. Visit Agra Fort in the afternoon and watch the Taj Mahal at sunset from Mehtab Bagh.", ["Agra Fort", "Mehtab Bagh", "Taj Mahal"], "Agra"),
-      day(3, "Agra to Jaipur", "See the Taj Mahal at opening, then drive to Jaipur by way of the abandoned Mughal city of Fatehpur Sikri.", ["Taj Mahal", "Fatehpur Sikri", "Jaipur"], "Jaipur"),
-      day(4, "Jaipur", "Amber Fort in the morning, then the City Palace, Jantar Mantar and Hawa Mahal, and an evening in the bazaars.", ["Amber Fort", "City Palace", "Jantar Mantar", "Hawa Mahal"], "Jaipur"),
-      day(5, "Jaipur to Jodhpur", "A long day's drive west to Jodhpur, the blue city. Evening at leisure in the old town.", ["Jodhpur old city"], "Jodhpur"),
-      day(6, "Jodhpur to Udaipur", "Visit Mehrangarh Fort, then drive to Udaipur, stopping at the marble Jain temples of Ranakpur on the way.", ["Mehrangarh Fort", "Ranakpur Jain temples", "Udaipur"], "Udaipur"),
-      day(7, "Udaipur", "The City Palace, the Jagdish Temple and a sunset boat ride on Lake Pichola.", ["City Palace", "Jagdish Temple", "Lake Pichola boat ride"], "Udaipur"),
-      day(8, "Udaipur to Pushkar", "Drive to Pushkar. Walk the ghats of the sacred lake and the Brahma Temple.", ["Pushkar Lake", "Brahma Temple", "Pushkar bazaar"], "Pushkar"),
-      day(9, "Pushkar to Delhi", "A morning at the lake, then the long drive back to Delhi.", ["Pushkar Lake", "Delhi"], "Delhi"),
-      day(10, "Departure", "Transfer to the airport for your onward flight.", ["Airport transfer"]),
+      delhiArrival(1),
+      agraArrival(2),
+      day(3, "Taj Mahal, Fatehpur Sikri and on to Jaipur", "Visit the Taj Mahal soon after it opens, when the white marble is at its softest, and hear the story of Shah Jahan and Mumtaz Mahal. Then drive to Jaipur, about five hours, stopping at Fatehpur Sikri, Akbar's red sandstone capital, abandoned after fourteen years. The Taj is closed on Fridays, so on that day the visit is moved to the previous day.", ["Taj Mahal", "Fatehpur Sikri", "Buland Darwaza"], "Jaipur"),
+      jaipurDay(4),
+      day(5, "Jaipur to Jodhpur", "Drive west to Jodhpur, about six hours, across the changing landscape of the Aravalli foothills and the edge of the Thar. Arrive in time to walk the old city at dusk, among the blue houses beneath the lit walls of Mehrangarh. A quiet evening after a long drive.", ["Jodhpur old city", "Brahmpuri blue houses"], "Jodhpur"),
+      day(6, "Mehrangarh and the road to Udaipur", "Visit Mehrangarh Fort in the morning, with its carved palaces, museum and views over the blue city. Then drive to Udaipur, about five hours, stopping at Ranakpur to see the 15th-century Jain temple, built of white marble with 1,444 carved pillars, no two alike.", ["Mehrangarh Fort", "Ranakpur Jain temple", "Udaipur"], "Udaipur"),
+      udaipurDay(7),
+      day(8, "Udaipur to Pushkar", "Drive to Pushkar, about five hours, a small pilgrimage town around a sacred lake. In the evening, walk down to the ghats at dusk, when pilgrims light lamps on the water, and visit the Brahma Temple, one of the very few in India. The lanes around the lake are good for silver jewellery, textiles and a simple dinner.", ["Pushkar Lake and ghats", "Brahma Temple", "Pushkar bazaar"], "Pushkar"),
+      day(9, "Pushkar to Delhi", "Spend the morning by the lake, then take the long drive back to Delhi, about eight hours, with stops on the way. Arrive in the evening and rest ahead of your flight. If you have time in the evening, your guide can suggest a last walk or dinner.", ["Pushkar Lake", "Drive to Delhi"], "Delhi"),
+      day(10, "Departure", "Your driver takes you to the airport in time for your onward flight, ending the journey where it began.", ["Airport transfer"]),
     ],
   }),
   circuit({
@@ -88,14 +112,14 @@ export const rajasthanTours: Tour[] = [
     image: "amber-hd",
     gallery: ["amber-hd", "red-fort-arcade", "taj-hd", "agra-fort-gate", "city-palace-gate", "udaipur", "hawa-mahal-hd", "chittorgarh"],
     itinerary: [
-      day(1, "Arrive in Delhi", "Airport meet-and-greet and transfer to your hotel.", ["Airport meet-and-greet", "Delhi hotel"], "Delhi"),
-      day(2, "Delhi", "Old and New Delhi: the Red Fort, Jama Masjid, Humayun's Tomb, Qutub Minar and India Gate.", ["Red Fort", "Humayun's Tomb", "Qutub Minar", "India Gate"], "Delhi"),
-      day(3, "Delhi to Agra", "Drive to Agra. Agra Fort in the afternoon and the Taj Mahal at sunset from Mehtab Bagh.", ["Agra Fort", "Mehtab Bagh", "Taj Mahal"], "Agra"),
-      day(4, "Agra to Jaipur", "The Taj Mahal at opening, then on to Jaipur via Fatehpur Sikri.", ["Taj Mahal", "Fatehpur Sikri", "Jaipur"], "Jaipur"),
-      day(5, "Jaipur", "Amber Fort, the City Palace, Jantar Mantar and the Hawa Mahal.", ["Amber Fort", "City Palace", "Jantar Mantar", "Hawa Mahal"], "Jaipur"),
-      day(6, "Jaipur to Udaipur", "The long drive south to Udaipur. A quiet evening by the lake.", ["Udaipur", "Lake Pichola"], "Udaipur"),
-      day(7, "Udaipur", "The City Palace, Jagdish Temple and a sunset boat ride on Lake Pichola.", ["City Palace", "Jagdish Temple", "Lake Pichola boat ride"], "Udaipur"),
-      day(8, "Departure", "Transfer to Udaipur airport for your onward flight.", ["Airport transfer"]),
+      delhiArrival(1),
+      delhiSights(2),
+      agraArrival(3),
+      day(4, "Taj Mahal, Fatehpur Sikri and on to Jaipur", "See the Taj Mahal soon after it opens, then continue to Jaipur, about five hours, with a stop at Fatehpur Sikri, the sandstone capital Akbar built and left within fourteen years. Arrive in the Pink City in the late afternoon. The Taj is closed on Fridays, so on that day the visit is moved to the previous day.",["Taj Mahal", "Fatehpur Sikri", "Jaipur"], "Jaipur"),
+      jaipurDay(5),
+      day(6, "Jaipur to Udaipur", "A full day's drive south to Udaipur, about eight hours, through the Aravalli hills, with stops for lunch and to stretch your legs. Arrive in the evening and take a short walk by Lake Pichola, where the City Palace and ghats glow in the dusk.", ["Drive to Udaipur", "Lake Pichola"], "Udaipur"),
+      udaipurDay(7),
+      day(8, "Departure", "A relaxed morning, with time for a last walk by the lake or a visit to the bazaars, before your driver takes you to Udaipur airport for your onward flight.", ["Airport transfer"]),
     ],
   }),
   circuit({
@@ -113,13 +137,13 @@ export const rajasthanTours: Tour[] = [
     image: "jaisalmer",
     gallery: ["jaisalmer", "jodhpur", "amber-hd", "udaipur", "city-palace-gate", "hawa-mahal-hd", "ranakpur"],
     itinerary: [
-      day(1, "Arrive in Jaipur", "Meet at the airport or station and transfer to your hotel. Evening in the Pink City.", ["Jaipur hotel"], "Jaipur"),
-      day(2, "Jaipur", "Amber Fort, the City Palace, Jantar Mantar and the Hawa Mahal.", ["Amber Fort", "City Palace", "Jantar Mantar", "Hawa Mahal"], "Jaipur"),
-      day(3, "Jaipur to Jodhpur", "Drive to Jodhpur. Visit Mehrangarh Fort and wander the blue old city.", ["Mehrangarh Fort", "Jodhpur old city"], "Jodhpur"),
-      day(4, "Jodhpur to Jaisalmer", "Drive west into the Thar Desert to Jaisalmer. Sunset over the golden fort.", ["Jaisalmer Fort"], "Jaisalmer"),
-      day(5, "Jaisalmer", "The living fort, the painted havelis and the Gadisar Lake, then dunes at sunset.", ["Jaisalmer Fort", "Patwon Ki Haveli", "Gadisar Lake", "Sam sand dunes"], "Jaisalmer"),
-      day(6, "Jaisalmer to Udaipur", "A long day's drive east to Udaipur, stopping at Ranakpur's Jain temples on the way.", ["Ranakpur Jain temples", "Udaipur"], "Udaipur"),
-      day(7, "Udaipur and departure", "A morning at the City Palace, then transfer to the airport for your onward flight.", ["City Palace", "Airport transfer"]),
+      day(1, "Arrive in Jaipur", "Your representative meets you at the airport or station and takes you to your hotel. Settle in, then, if you have the energy, take an evening walk toward the old walled city, painted pink in 1876 to welcome a royal visitor.", ["Airport or station meet-and-greet", "Hotel check-in"], "Jaipur"),
+      jaipurDay(2),
+      day(3, "Jaipur to Jodhpur", "Drive west to Jodhpur, about six hours, with a break on the way. In the late afternoon, visit Mehrangarh Fort or wander the blue-washed lanes of the old city, with the fort lit above you at dusk.", ["Drive to Jodhpur", "Mehrangarh Fort", "Jodhpur old city"], "Jodhpur"),
+      day(4, "Jodhpur to Jaisalmer", "Spend the morning at Mehrangarh and Jaswant Thada, then drive west into the Thar Desert to Jaisalmer, about five hours. The land turns from fields to scrub and sand, and the fort appears on its hill, the colour of honey in the afternoon sun.", ["Mehrangarh Fort", "Jaswant Thada", "Jaisalmer Fort"], "Jaisalmer"),
+      jaisalmerFort(5, "Jaisalmer"),
+      day(6, "Jaisalmer to Udaipur", "A very long day on the road, about ten hours with stops, back across Rajasthan to Udaipur. Break the drive with lunch, and stop at Ranakpur, if time allows, to see the 15th-century Jain temple and its 1,444 carved marble pillars. Arrive in Udaipur in the evening.", ["Ranakpur Jain temple", "Drive to Udaipur"], "Udaipur"),
+      day(7, "Udaipur and departure", "Visit the City Palace, with its courtyards, balconies and mirrored rooms above Lake Pichola, then transfer to the airport for your onward flight.", ["City Palace", "Airport transfer"]),
     ],
   }),
   circuit({
@@ -137,15 +161,15 @@ export const rajasthanTours: Tour[] = [
     image: "jodhpur",
     gallery: ["jodhpur", "jaisalmer", "pushkar", "udaipur", "amber-hd", "city-palace-gate", "ranakpur", "hawa-mahal-hd"],
     itinerary: [
-      day(1, "Arrive in Jaipur", "Meet at the airport or station and transfer to your hotel.", ["Jaipur hotel"], "Jaipur"),
-      day(2, "Jaipur", "Amber Fort, the City Palace, Jantar Mantar and the Hawa Mahal.", ["Amber Fort", "City Palace", "Jantar Mantar", "Hawa Mahal"], "Jaipur"),
-      day(3, "Jaipur to Pushkar", "Drive to Pushkar. Walk the ghats of the sacred lake and visit the Brahma Temple.", ["Pushkar Lake", "Brahma Temple"], "Pushkar"),
-      day(4, "Pushkar to Jodhpur", "Drive to Jodhpur. Visit Mehrangarh Fort and the old blue city.", ["Mehrangarh Fort", "Jodhpur old city"], "Jodhpur"),
-      day(5, "Jodhpur to Osian", "A short drive to Osian, a desert village of 8th-century temples. Camel ride across the dunes at sunset.", ["Osian temples", "Camel ride on the dunes"], "Osian"),
-      day(6, "Osian to Jaisalmer", "Drive on to Jaisalmer. Visit the fort and the painted havelis.", ["Jaisalmer Fort", "Patwon Ki Haveli"], "Jaisalmer"),
-      day(7, "Jaisalmer to Udaipur", "A long day's drive to Udaipur, with a stop at the Jain temples of Ranakpur.", ["Ranakpur Jain temples", "Udaipur"], "Udaipur"),
-      day(8, "Udaipur", "The City Palace, Jagdish Temple and a sunset boat ride on Lake Pichola.", ["City Palace", "Jagdish Temple", "Lake Pichola boat ride"], "Udaipur"),
-      day(9, "Departure", "Transfer to Udaipur airport for your onward flight.", ["Airport transfer"]),
+      day(1, "Arrive in Jaipur", "Your representative meets you at the airport or station and takes you to your hotel. Settle in and rest, or walk toward the old walled city in the evening to see the pink sandstone glow.", ["Airport or station meet-and-greet", "Hotel check-in"], "Jaipur"),
+      jaipurDay(2),
+      day(3, "Jaipur to Pushkar", "Drive to Pushkar, about three hours, stopping at Ajmer on the way if you wish. In the afternoon, walk down to the ghats of the sacred lake, and visit the Brahma Temple, one of very few in India. At dusk, pilgrims light lamps on the water.", ["Pushkar Lake and ghats", "Brahma Temple", "Pushkar bazaar"], "Pushkar"),
+      day(4, "Pushkar to Jodhpur", "Drive west to Jodhpur, about four hours. In the afternoon, visit Mehrangarh Fort, 125 metres above the city, with its carved palaces and museum, and look across the blue-washed houses of the old town. Walk through the market around the clock tower at the end of the day.", ["Mehrangarh Fort", "Jodhpur old city", "Clock Tower and Sardar Market"], "Jodhpur"),
+      day(5, "Jodhpur to Osian", "A short drive to Osian, about an hour and a half, a village on the edge of the Thar Desert with a group of 8th-century Hindu and Jain temples. Visit the temples, then ride a camel across the dunes at sunset and enjoy a quiet evening under the desert sky.", ["Osian temples", "Camel ride on the dunes"], "Osian"),
+      day(6, "Osian to Jaisalmer", "Drive deeper into the desert to Jaisalmer, about four hours. In the afternoon, walk through the gates of Jaisalmer Fort, a living fortress where families still live among the lanes, and see the carved sandstone havelis, including Patwon Ki Haveli.", ["Jaisalmer Fort", "Patwon Ki Haveli", "Gadisar Lake"], "Jaisalmer"),
+      day(7, "Jaisalmer to Udaipur", "A very long day on the road, about ten hours with stops, back across Rajasthan to Udaipur. Break the drive with lunch, and stop at Ranakpur, if time allows, to see its 15th-century Jain temple with 1,444 carved marble pillars. Arrive in Udaipur in the evening.", ["Ranakpur Jain temple", "Drive to Udaipur"], "Udaipur"),
+      udaipurDay(8),
+      day(9, "Departure", "A relaxed morning, with time for a last walk by the lake, before your driver takes you to Udaipur airport for your onward flight.", ["Airport transfer"]),
     ],
   }),
   circuit({
@@ -163,11 +187,11 @@ export const rajasthanTours: Tour[] = [
     image: "jaisalmer",
     gallery: ["jaisalmer", "jodhpur", "bikaner", "mandawa"],
     itinerary: [
-      day(1, "Arrive in Jodhpur", "Meet at the airport or station and transfer to your hotel. Evening in the old city.", ["Jodhpur old city"], "Jodhpur"),
-      day(2, "Jodhpur", "Mehrangarh Fort, Jaswant Thada and the spice and clock-tower markets.", ["Mehrangarh Fort", "Jaswant Thada", "Sardar Market"], "Jodhpur"),
-      day(3, "Jodhpur to Jaisalmer", "Drive across the desert to Jaisalmer. Visit the fort and the painted havelis.", ["Jaisalmer Fort", "Patwon Ki Haveli", "Gadisar Lake"], "Jaisalmer"),
-      day(4, "Jaisalmer to the Sam dunes", "Drive to the Sam sand dunes. Camel ride at sunset, then folk music and dinner at the camp.", ["Sam sand dunes", "Camel ride", "Desert camp"], "a desert camp at the Sam dunes"),
-      day(5, "Departure", "Sunrise over the dunes, then transfer to Jaisalmer for your onward journey.", ["Sam sand dunes", "Transfer"]),
+      day(1, "Arrive in Jodhpur", "Your representative meets you at the airport or station and takes you to your hotel. In the evening, walk the old city beneath the lit walls of Mehrangarh, among the blue houses and the lanes around the clock tower.", ["Airport or station meet-and-greet", "Jodhpur old city"], "Jodhpur"),
+      jodhpurFort(2, "Jodhpur"),
+      day(3, "Jodhpur to Jaisalmer", "Drive west across the desert to Jaisalmer, about five hours, with stops for chai and photographs. In the afternoon, walk through the gates of Jaisalmer Fort, a living fortress where families still live among the lanes, and visit Patwon Ki Haveli and the carved sandstone havelis. End the day at Gadisar Lake.", ["Jaisalmer Fort", "Patwon Ki Haveli", "Gadisar Lake"], "Jaisalmer"),
+      day(4, "Sam sand dunes and desert camp", "After a morning in Jaisalmer, drive to the Sam sand dunes, about 40 kilometres west, and ride a camel across the dunes at sunset. Spend the night in a desert camp, with folk music and dinner under a sky full of stars.", ["Sam sand dunes", "Camel ride", "Desert camp"], "a desert camp at the Sam dunes"),
+      day(5, "Departure", "Watch the sunrise over the dunes, have breakfast at the camp, then travel back to Jaisalmer for your onward journey by air, rail or road.", ["Sam sand dunes", "Transfer to Jaisalmer"]),
     ],
   }),
 ];
