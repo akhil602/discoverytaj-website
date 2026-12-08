@@ -1,15 +1,46 @@
 ﻿import nodemailer from "nodemailer";
+import { site } from "@/config/site";
+import { teamEnquiryEmail, visitorConfirmationEmail, type Message } from "@/lib/enquiryEmail";
 
 export const runtime = "nodejs";
 
-const esc = (s: unknown) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+interface Mail extends Message {
+  to: string[];
+  replyTo: string;
+}
+
+/** Sends one email. Gmail SMTP (sends from the Gmail address itself, to anyone) is preferred; Resend is the fallback. */
+async function deliver(mail: Mail): Promise<boolean> {
+  const { SMTP_USER, SMTP_PASS, RESEND_API_KEY, CONTACT_FROM_EMAIL } = process.env;
+  try {
+    if (SMTP_USER && SMTP_PASS) {
+      const transporter = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: SMTP_USER, pass: SMTP_PASS } });
+      await transporter.sendMail({ from: `${site.name} <${SMTP_USER}>`, to: mail.to, replyTo: mail.replyTo, subject: mail.subject, html: mail.html, text: mail.text });
+      return true;
+    }
+    // Resend REST API: no SDK needed. CONTACT_FROM_EMAIL is the full sender, e.g. "Discovery Taj <info@your-verified-domain>".
+    // Without a verified domain it falls back to onboarding@resend.dev, which only delivers to the Resend account owner.
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: CONTACT_FROM_EMAIL?.trim() || `${site.name} <onboarding@resend.dev>`,
+        to: mail.to,
+        reply_to: mail.replyTo,
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
 
 export async function POST(request: Request) {
-  const { SMTP_USER, SMTP_PASS, RESEND_API_KEY, MAIL_TO, CONTACT_FROM_EMAIL } = process.env;
-  // Gmail SMTP (sends from the Gmail address itself, to anyone) is preferred; Resend is the fallback.
-  const useSmtp = !!(SMTP_USER && SMTP_PASS);
-  if (!MAIL_TO || (!useSmtp && !RESEND_API_KEY)) {
+  const { SMTP_USER, SMTP_PASS, RESEND_API_KEY, MAIL_TO } = process.env;
+  if (!MAIL_TO || (!(SMTP_USER && SMTP_PASS) && !RESEND_API_KEY)) {
     return Response.json({ error: "Email not configured" }, { status: 503 });
   }
 
@@ -29,33 +60,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid email" }, { status: 400 });
   }
 
-  const rows = Object.entries(fields)
-    .slice(0, 20)
-    .filter(([, v]) => v !== undefined && v !== "")
-    .map(([k, v]): [string, string] => [k.slice(0, 40), String(v).slice(0, 4000)])
-    .map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`)
-    .join("");
-
-  const subject = `New ${kind} from ${String(fields.name ?? email)}`.replace(/[\r\n]/g, " ");
-  const html = `<table cellpadding="6">${rows}</table>`;
   const to = MAIL_TO.split(",").map((a) => a.trim());
+  const sent = await deliver({ ...teamEnquiryEmail({ ...fields, email }, kind), to, replyTo: email });
+  if (!sent) return Response.json({ error: "Send failed" }, { status: 502 });
 
-  try {
-    if (useSmtp) {
-      const transporter = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: SMTP_USER, pass: SMTP_PASS } });
-      await transporter.sendMail({ from: `Discovery Taj Website <${SMTP_USER}>`, to, replyTo: email, subject, html });
-    } else {
-      // Resend REST API: no SDK needed. CONTACT_FROM_EMAIL is the full sender, e.g. "Discovery Taj <info@your-verified-domain>".
-      // Without a verified domain it falls back to onboarding@resend.dev, which only delivers to the Resend account owner.
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: CONTACT_FROM_EMAIL?.trim() || "Discovery Taj Website <onboarding@resend.dev>", to, reply_to: email, subject, html }),
-      });
-      if (!res.ok) return Response.json({ error: "Send failed" }, { status: 502 });
-    }
-  } catch {
-    return Response.json({ error: "Send failed" }, { status: 502 });
+  // Auto-reply is best-effort: the team already has the enquiry, so a failure here must not fail the request.
+  if (kind === "enquiry") {
+    await deliver({ ...visitorConfirmationEmail({ ...fields, email }), to: [email], replyTo: site.email });
   }
   return Response.json({ ok: true });
 }
