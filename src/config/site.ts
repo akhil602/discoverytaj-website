@@ -11,7 +11,7 @@ export const site = {
   phone: "+91 9997783182",
   /** WhatsApp chat number (country code + number, digits only). Same number as the primary phone (concierge line). */
   whatsapp: "919997783182",
-  alternatePhone: "+91 7895615386",
+  alternatePhone: "+91 7895615836",
   address: "38D|P5, Saraswati Vihar, Sewla, Gwalior Road, Agra 282001, Uttar Pradesh, India",
   /** Google Maps listing for the Agra office, and its embeddable view of the same pin. */
 mapUrl: "https://maps.app.goo.gl/3nMz8FZPmAf7wb2h9",
