@@ -24,6 +24,8 @@ mapEmbed: "https://maps.google.com/maps?q=27.1554224,78.0605238&z=16&output=embe
   tripadvisor: "https://www.tripadvisor.in/Attraction_Review-g297683-d10202899-Reviews-Discovery_Taj-Agra_Agra_District_Uttar_Pradesh.html",
   social: [
     { label: "Facebook", href: "https://www.facebook.com/DiscoveryTaj/", icon: "facebook" },
+    { label: "Instagram", href: "https://www.instagram.com/hariom_talks", icon: "instagram" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/hariom-sharma-84ab0b19/", icon: "linkedin" },
     { label: "X", href: "https://twitter.com/TajDiscovery", icon: "x" },
   ],
 } as const;
