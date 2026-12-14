@@ -1,4 +1,4 @@
-export type ImageKey = "india-gate-night" | "hawa-mahal-night" | "hero-night-red-fort" | "hero-night-amber" | "hero-night-humayun" | "hero-taj-sunrise" | "taj-front" | "taj-reflection" | "taj-mehtab" | "agra-fort" | "agra-fort-moat" | "itimad" | "fatehpur" | "fatehpur-2" | "amber" | "amber-2" | "hawa-mahal" | "city-palace" | "city-palace-2" | "jantar-mantar" | "jaipur-bazaar" | "jaipur-street" | "qutub" | "india-gate" | "humayun" | "red-fort" | "chandni-chowk" | "jama-masjid" | "prem-mandir" | "banke-bihari" | "vishram-ghat" | "thali" | "thali-2" | "hero-taj-sunset" | "hero-red-fort" | "hero-humayun" | "hero-amber" | "hawa-mahal-hd" | "taj-hd" | "india-gate-hd" | "humayun-hd" | "red-fort-arcade" | "taj-side" | "itimad-hd" | "agra-fort-gate" | "amber-hd" | "city-palace-gate" | "why-local" | "why-flexible" | "why-planning" | "why-pricing" | "why-support" | "udaipur" | "jodhpur" | "jaisalmer" | "pushkar" | "ranakpur" | "chittorgarh" | "bikaner" | "bundi" | "ranthambore" | "bharatpur" | "chambal" | "haridwar" | "rishikesh" | "khajuraho" | "orchha" | "varanasi" | "kanha" | "bandhavgarh" | "tadoba" | "kerala-backwaters" | "munnar" | "mysore" | "gir-lion" | "blackbuck" | "ahmedabad" | "gondal" | "abhaneri" | "mandawa" | "amritsar" | "mumbai" | "rann-wild-ass" | "periyar" | "ajmer" | "car-economy" | "car-luxury" | "car-suv" | "car-coach" | "car-tempo" | "hotel-courtyard" | "hotel-architecture" | "hotel-modern" | "hotel-garden-court" | "hotel-interior";
+export type ImageKey = "india-gate-night" | "hawa-mahal-night" | "hero-night-red-fort" | "hero-night-amber" | "hero-night-humayun" | "hero-taj-sunrise" | "taj-front" | "taj-reflection" | "taj-mehtab" | "agra-fort" | "agra-fort-moat" | "itimad" | "fatehpur" | "fatehpur-2" | "amber" | "amber-2" | "hawa-mahal" | "city-palace" | "city-palace-2" | "jantar-mantar" | "jaipur-bazaar" | "jaipur-street" | "qutub" | "india-gate" | "humayun" | "red-fort" | "chandni-chowk" | "jama-masjid" | "prem-mandir" | "banke-bihari" | "vishram-ghat" | "thali" | "thali-2" | "hero-taj-sunset" | "hero-red-fort" | "hero-humayun" | "hero-amber" | "hawa-mahal-hd" | "taj-hd" | "india-gate-hd" | "humayun-hd" | "red-fort-arcade" | "taj-side" | "itimad-hd" | "agra-fort-gate" | "amber-hd" | "city-palace-gate" | "why-local" | "why-flexible" | "why-planning" | "why-pricing" | "why-support" | "udaipur" | "jodhpur" | "jaisalmer" | "pushkar" | "ranakpur" | "chittorgarh" | "bikaner" | "bundi" | "ranthambore" | "jawai-leopard" | "jawai-hills" | "bharatpur" | "chambal" | "haridwar" | "rishikesh" | "khajuraho" | "orchha" | "varanasi" | "kanha" | "bandhavgarh" | "tadoba" | "kerala-backwaters" | "munnar" | "mysore" | "gir-lion" | "blackbuck" | "ahmedabad" | "gondal" | "abhaneri" | "mandawa" | "amritsar" | "mumbai" | "rann-wild-ass" | "periyar" | "ajmer" | "car-economy" | "car-luxury" | "car-suv" | "car-coach" | "car-tempo" | "hotel-courtyard" | "hotel-architecture" | "hotel-modern" | "hotel-garden-court" | "hotel-interior";
 
 export interface ImageAsset {
   src: string;
@@ -580,6 +580,24 @@ export const images: Record<ImageKey, ImageAsset> = {
       "author": "Giles Laurent",
       "license": "CC BY-SA 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:080_Bengal_tiger_in_Ranthambore_National_Park_Photo_by_Giles_Laurent.jpg"
+    }
+  },
+  "jawai-leopard": {
+    "src": "/images/jawai-leopard.webp",
+    "alt": "Indian leopard resting on a granite boulder at Jawai, Rajasthan",
+    "credit": {
+      "author": "Tisha Mukherjee",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Indian_leopard_in_Jawai_Bandh_April_2025_by_Tisha_Mukherjee_02.jpg"
+    }
+  },
+  "jawai-hills": {
+    "src": "/images/jawai-hills.webp",
+    "alt": "Granite hills and the lake at Jawai, Rajasthan",
+    "credit": {
+      "author": "Namita07",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Breathtaking_Jawai.jpg"
     }
   },
   "bharatpur": {

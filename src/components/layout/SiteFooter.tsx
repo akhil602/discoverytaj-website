@@ -73,7 +73,7 @@ export function SiteFooter() {
                   aria-label={`View certificate: ${c.title}`}
                   className="group block"
                 >
-                  <Image src={c.src} alt={c.alt} width={c.width} height={c.height} sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 100vw" loading="lazy" className="h-auto w-full" />
+                  <Image src={c.src} alt={c.alt} width={c.width} height={c.height} sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 100vw" loading="lazy" unoptimized className="h-auto w-full" />
                   <span className="mt-3 block text-sm text-muted transition-colors group-hover:text-gold">
                     {c.title}
                   </span>
