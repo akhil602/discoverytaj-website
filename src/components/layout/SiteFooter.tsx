@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "@/components/common/Link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { footerLinks, site } from "@/config/site";
@@ -5,6 +6,23 @@ import { TripAdvisorLogo } from "@/components/common/TripAdvisorLogo";
 import { Logo } from "@/components/common/Logo";
 import { SocialIcon } from "@/components/common/primitives";
 import { Newsletter } from "@/components/forms/Newsletter";
+
+const certificates = [
+  {
+    src: "/certificates/ata-citizen-of-alliance.webp",
+    title: "Agra Tourism Alliance · ATA-1002",
+    alt: "Agra Tourism Alliance Citizen of Alliance certificate issued to Discovery Taj (India), Tour Operator, membership ATA-1002",
+    width: 1536,
+    height: 1024,
+  },
+  {
+    src: "/certificates/iatte-membership.webp",
+    title: "IATTE Membership · IATTE/20-21/108",
+    alt: "Indian Association of Travel & Tourism Experts certificate of membership issued to Discovery Taj",
+    width: 1600,
+    height: 1132,
+  },
+] as const;
 
 function Col({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
   return (
@@ -44,7 +62,28 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-4 border-t border-line pt-8 text-sm text-muted sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-label="Accreditations and memberships" className="mt-14 border-t border-line pt-8">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:max-w-3xl">
+            {certificates.map((c) => (
+              <li key={c.src}>
+                <a
+                  href={c.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View certificate: ${c.title}`}
+                  className="group block"
+                >
+                  <Image src={c.src} alt={c.alt} width={c.width} height={c.height} sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 100vw" loading="lazy" className="h-auto w-full" />
+                  <span className="mt-3 block text-sm text-muted transition-colors group-hover:text-gold">
+                    {c.title}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mt-10 grid gap-4 border-t border-line pt-8 text-sm text-muted sm:grid-cols-2 lg:grid-cols-3">
           <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-fg">
             <Mail aria-hidden className="size-4 text-gold" /> {site.email}
           </a>
