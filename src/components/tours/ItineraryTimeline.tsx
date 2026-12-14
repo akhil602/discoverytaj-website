@@ -41,7 +41,8 @@ const DAY_PHOTOS: [RegExp, ImageKey][] = [
   [/kanha/i, "kanha"],
   [/bandhavgarh/i, "bandhavgarh"],
   [/tadoba/i, "tadoba"],
-  [/jawai/i, "ranthambore"],
+  [/leopard/i, "jawai-leopard"],
+  [/jawai/i, "jawai-hills"],
 ];
 
 function dayPhoto(it: ItineraryStop): ImageKey | undefined {
