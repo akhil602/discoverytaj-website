@@ -217,6 +217,13 @@ export function SocialIcon({ name, className }: { name: string; className?: stri
           <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8Z" />
         </svg>
       );
+    case "linkedin":
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M8 10.5V16M8 7.8v.2M12 16v-5.5M12 13c0-1.7 1-2.5 2.3-2.5S16 11.3 16 13v3" />
+        </svg>
+      );
     case "youtube":
       return (
         <svg {...common}>
