@@ -102,14 +102,14 @@ export function SiteFooter() {
           <a href={site.tripadvisor} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-fg sm:col-span-2 lg:col-span-3">
             Review us on <TripAdvisorLogo className="text-fg" markClassName="size-6" />
           </a>
+          <Link href="/credits/" className="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-fg sm:col-span-2 lg:col-span-3">
+            Photo credits
+          </Link>
         </div>
 
         <div className="mt-10 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
           <p className="text-sm text-muted">
-            © {new Date().getFullYear()} {site.name}.{" "}
-            <Link href="/credits/" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-fg">
-              Photo credits
-            </Link>
+            © {new Date().getFullYear()} {site.name}. All rights reserved. Designed and developed by Techentiz LLP.
           </p>
           <ul className="flex gap-2">
             {site.social.map((s) => (
