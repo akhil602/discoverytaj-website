@@ -28,10 +28,10 @@ function Col({ title, links }: { title: string; links: readonly { label: string;
   return (
     <nav aria-label={title}>
       <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-muted">{title}</h2>
-      <ul className="space-y-1">
+      <ul className="space-y-0">
         {links.map((l) => (
           <li key={l.label}>
-            <Link href={l.href} className="inline-flex min-h-11 items-center text-[0.95rem] transition-colors hover:text-gold">
+            <Link href={l.href} className="inline-flex min-h-8 items-center text-[0.95rem] transition-colors hover:text-gold">
               {l.label}
             </Link>
           </li>
@@ -83,31 +83,31 @@ export function SiteFooter() {
           </ul>
         </section>
 
-        <div className="mt-10 grid gap-4 border-t border-line pt-8 text-sm text-muted sm:grid-cols-2 lg:grid-cols-3">
-          <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-fg">
+        <div className="mt-8 grid gap-x-4 gap-y-0 border-t border-line pt-8 text-sm text-muted sm:grid-cols-2 lg:grid-cols-3">
+          <a href={`mailto:${site.email}`} className="inline-flex min-h-8 items-center gap-3 transition-colors hover:text-fg">
             <Mail aria-hidden className="size-4 text-gold" /> {site.email}
           </a>
-          <a href={`mailto:${site.alternateEmail}`} className="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-fg">
+          <a href={`mailto:${site.alternateEmail}`} className="inline-flex min-h-8 items-center gap-3 transition-colors hover:text-fg">
             <Mail aria-hidden className="size-4 text-gold" /> {site.alternateEmail}
           </a>
-          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-fg">
+          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex min-h-8 items-center gap-3 transition-colors hover:text-fg">
             <Phone aria-hidden className="size-4 text-gold" /> {site.phone}
           </a>
-          <a href={`tel:${site.alternatePhone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-fg">
+          <a href={`tel:${site.alternatePhone.replace(/\s/g, "")}`} className="inline-flex min-h-8 items-center gap-3 transition-colors hover:text-fg">
             <Phone aria-hidden className="size-4 text-gold" /> {site.alternatePhone}
           </a>
           <p className="inline-flex items-center gap-3">
             <MapPin aria-hidden className="size-4 text-gold" /> {site.address}
           </p>
-          <a href={site.tripadvisor} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-fg sm:col-span-2 lg:col-span-3">
+          <a href={site.tripadvisor} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-3 transition-colors hover:text-fg sm:col-span-2 lg:col-span-3">
             Review us on <TripAdvisorLogo className="text-fg" markClassName="size-6" />
           </a>
-          <Link href="/credits/" className="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-fg sm:col-span-2 lg:col-span-3">
+          <Link href="/credits/" className="inline-flex min-h-8 items-center underline underline-offset-4 transition-colors hover:text-fg sm:col-span-2 lg:col-span-3">
             Photo credits
           </Link>
         </div>
 
-        <div className="mt-10 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
           <p className="text-sm text-muted">
             © {new Date().getFullYear()} {site.name}. All rights reserved. Designed and developed by Techentiz LLP.
           </p>
