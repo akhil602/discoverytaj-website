@@ -107,7 +107,7 @@ export function SiteFooter() {
           </Link>
         </div>
 
-        <div className="mt-10 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
           <p className="text-sm text-muted">
             © {new Date().getFullYear()} {site.name}. All rights reserved. Designed and developed by Techentiz LLP.
           </p>
